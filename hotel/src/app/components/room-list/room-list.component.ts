@@ -10,7 +10,7 @@ import {Router} from "@angular/router";
 })
 export class RoomListComponent implements OnInit {
 
-  roomListItems: Array<RoomListItemModel>;
+  roomListItems: Array<RoomListItemModel> = [];
 
   constructor(private roomService: RoomService,
               private router: Router) {
