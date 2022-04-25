@@ -9,7 +9,7 @@
  * Any dispute or claim arising out of the breach of these provisions shall be governed by and construed in accordance with the laws of Hungary.
  */
 
-package com.progmasters.hotel.exception;
+package hu.progmasters.hotel.exception;
 
 public class ApiError {
     private String errorCode;

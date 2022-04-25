@@ -1,6 +1,6 @@
-package com.progmasters.hotel.repository;
+package hu.progmasters.hotel.repository;
 
-import com.progmasters.hotel.domain.Reservation;
+import hu.progmasters.hotel.domain.Reservation;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

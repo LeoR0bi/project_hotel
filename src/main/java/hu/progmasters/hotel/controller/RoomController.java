@@ -1,9 +1,9 @@
-package com.progmasters.hotel.controller;
+package hu.progmasters.hotel.controller;
 
-import com.progmasters.hotel.dto.RoomDetails;
-import com.progmasters.hotel.dto.RoomForm;
-import com.progmasters.hotel.dto.RoomListItem;
-import com.progmasters.hotel.service.HotelService;
+import hu.progmasters.hotel.dto.RoomDetails;
+import hu.progmasters.hotel.dto.RoomForm;
+import hu.progmasters.hotel.dto.RoomListItem;
+import hu.progmasters.hotel.service.HotelService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

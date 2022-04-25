@@ -1,4 +1,4 @@
-package com.progmasters.hotel.domain;
+package hu.progmasters.hotel.domain;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;

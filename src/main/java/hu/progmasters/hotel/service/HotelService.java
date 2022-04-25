@@ -1,10 +1,10 @@
-package com.progmasters.hotel.service;
+package hu.progmasters.hotel.service;
 
-import com.progmasters.hotel.domain.Room;
-import com.progmasters.hotel.dto.RoomDetails;
-import com.progmasters.hotel.dto.RoomForm;
-import com.progmasters.hotel.dto.RoomListItem;
-import com.progmasters.hotel.repository.RoomRepository;
+import hu.progmasters.hotel.domain.Room;
+import hu.progmasters.hotel.dto.RoomDetails;
+import hu.progmasters.hotel.dto.RoomForm;
+import hu.progmasters.hotel.dto.RoomListItem;
+import hu.progmasters.hotel.repository.RoomRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,6 @@
-package com.progmasters.hotel.domain;
+package hu.progmasters.hotel.domain;
 
-import com.progmasters.hotel.dto.RoomForm;
+import hu.progmasters.hotel.dto.RoomForm;
 
 import javax.persistence.*;
 import javax.validation.constraints.Max;

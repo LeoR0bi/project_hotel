@@ -9,7 +9,7 @@
  * Any dispute or claim arising out of the breach of these provisions shall be governed by and construed in accordance with the laws of Hungary.
  */
 
-package com.progmasters.hotel.config;
+package hu.progmasters.hotel.config;
 
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;

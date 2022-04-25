@@ -1,4 +1,4 @@
-package com.progmasters.hotel.dto;
+package hu.progmasters.hotel.dto;
 
 import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;

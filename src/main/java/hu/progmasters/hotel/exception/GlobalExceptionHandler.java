@@ -1,4 +1,4 @@
-package com.progmasters.hotel.exception;/*
+package hu.progmasters.hotel.exception;/*
  * Copyright © Progmasters (QTC Kft.), 2018.
  * All rights reserved. No part or the whole of this Teaching Material (TM) may be reproduced, copied, distributed,
  * publicly performed, disseminated to the public, adapted or transmitted in any form or by any means, including
