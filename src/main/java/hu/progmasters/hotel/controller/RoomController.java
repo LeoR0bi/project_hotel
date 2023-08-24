@@ -3,7 +3,7 @@ package hu.progmasters.hotel.controller;
 import hu.progmasters.hotel.dto.RoomDetails;
 import hu.progmasters.hotel.dto.RoomForm;
 import hu.progmasters.hotel.dto.RoomListItem;
-import hu.progmasters.hotel.service.HotelService;
+import hu.progmasters.hotel.service.RoomService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,26 +19,26 @@ import java.util.List;
 @RequestMapping("/api/rooms")
 public class RoomController {
 
-    private HotelService hotelService;
+    private RoomService roomService;
 
     @Autowired
-    public RoomController(HotelService hotelService) {
-        this.hotelService = hotelService;
+    public RoomController(RoomService roomService) {
+        this.roomService = roomService;
     }
 
     @GetMapping
     public List<RoomListItem> rooms() {
-        return hotelService.getRoomList();
+        return roomService.getRoomList();
     }
 
     @GetMapping("/{id}")
     public RoomDetails roomDetail(@PathVariable("id") Long id) {
-        return hotelService.getRoomDetails(id);
+        return roomService.getRoomDetails(id);
     }
 
     @PostMapping
     public ResponseEntity createRoom(@RequestBody @Valid RoomForm roomForm) {
-        hotelService.createRoom(roomForm);
+        roomService.createRoom(roomForm);
         return new ResponseEntity(HttpStatus.CREATED);
     }
 

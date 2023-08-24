@@ -4,7 +4,6 @@ import hu.progmasters.hotel.domain.Room;
 import hu.progmasters.hotel.dto.RoomDetails;
 import hu.progmasters.hotel.dto.RoomForm;
 import hu.progmasters.hotel.dto.RoomListItem;
-import hu.progmasters.hotel.repository.RoomRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,12 +15,13 @@ import java.util.Optional;
  * Created by szfilep.
  */
 @Service
-public class HotelService {
+public class RoomService {
 
+    /*
     private RoomRepository roomRepository;
 
     @Autowired
-    public HotelService(RoomRepository roomRepository) {
+    public RoomService(RoomRepository roomRepository) {
         this.roomRepository = roomRepository;
     }
 
@@ -63,5 +63,5 @@ public class HotelService {
         item.setNumberOfBeds(room.getNumberOfBeds());
         item.setPricePerNight(room.getPricePerNight());
         item.setImageUrl(room.getImageUrl());
-    }
+    }*/
 }
