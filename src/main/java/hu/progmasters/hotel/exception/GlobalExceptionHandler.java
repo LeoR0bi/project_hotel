@@ -30,5 +30,12 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(validationErrors, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(EndDayNotValidException.class)
+    public ResponseEntity<List<ValidationError>> handleEndDayNotValid(EndDayNotValidException exception) {
+        return new ResponseEntity<>(
+                List.of(new ValidationError("endDay", "End day: " + exception.getEndDay()
+                        + " must be after start day!")), HttpStatus.BAD_REQUEST);
+    }
+
 }
 
