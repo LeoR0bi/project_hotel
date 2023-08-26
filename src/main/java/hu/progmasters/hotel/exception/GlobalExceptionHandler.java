@@ -24,67 +24,23 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
-    private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
-    private final MessageSource messageSource;
-
-    @Autowired
-    public GlobalExceptionHandler(MessageSource messageSource) {
-        this.messageSource = messageSource;
-    }
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    protected ResponseEntity<ValidationError> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {
-        logger.error("A validation error occurred: ", ex);
-        BindingResult result = ex.getBindingResult();
-        List<FieldError> fieldErrors = result.getFieldErrors();
-
-        return new ResponseEntity<>(processFieldErrors(fieldErrors), HttpStatus.BAD_REQUEST);
+    public ResponseEntity<List<ValidationError>> handleValidationError(MethodArgumentNotValidException exception) {
+        List<ValidationError> validationErrors = exception.getFieldErrors()
+                .stream()
+                .map(fieldError -> new ValidationError(fieldError.getField(), fieldError.getDefaultMessage()))
+                .collect(Collectors.toList());
+        return new ResponseEntity<>(validationErrors, HttpStatus.BAD_REQUEST);
     }
-
-    private ValidationError processFieldErrors(List<FieldError> fieldErrors) {
-        ValidationError validationError = new ValidationError();
-
-        for (FieldError fieldError : fieldErrors) {
-            validationError.addFieldError(fieldError.getField(), messageSource.getMessage(fieldError, Locale.getDefault()));
-        }
-
-        return validationError;
+    @ExceptionHandler(ReservationNotFoundException.class)
+    public ResponseEntity<List<ValidationError>> handleBeeNotFound(ReservationNotFoundException exception) {
+        ValidationError validationError = new ValidationError("reservationId",
+                "Reservation not found by id: " + exception.getId());
+        return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
     }
-
-    @ExceptionHandler(JsonParseException.class)
-    public ResponseEntity<ApiError> handleJsonParseException(JsonParseException ex) {
-        logger.error("Request JSON could no be parsed: ", ex);
-        HttpStatus status = HttpStatus.BAD_REQUEST;
-
-        ApiError body = new ApiError("JSON_PARSE_ERROR", "The request could not be parsed as a valid JSON.", ex.getLocalizedMessage());
-
-        return new ResponseEntity<>(body, status);
-
-    }
-
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ApiError> handleIllegalArgumentException(IllegalArgumentException ex) {
-        logger.error("Illegal argument error: ", ex);
-        HttpStatus status = HttpStatus.BAD_REQUEST;
-
-        ApiError body = new ApiError("ILLEGAL_ARGUMENT_ERROR", "An illegal argument has been passed to the method.", ex.getLocalizedMessage());
-
-        return new ResponseEntity<>(body, status);
-    }
-
-    @ExceptionHandler(Throwable.class)
-    public ResponseEntity<ApiError> defaultErrorHandler(Throwable t) {
-        logger.error("An unexpected error occurred: ", t);
-        HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
-
-        ApiError body = new ApiError("UNCLASSIFIED_ERROR", "Oh, snap! Something really unexpected occurred.", t.getLocalizedMessage());
-
-        return new ResponseEntity<>(body, status);
-    }
-
 }
-
