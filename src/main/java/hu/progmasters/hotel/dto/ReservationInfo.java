@@ -10,6 +10,8 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ReservationInfo {
+
+    private String guestName;
     private LocalDate startDay;
     private LocalDate endDay;
 }
