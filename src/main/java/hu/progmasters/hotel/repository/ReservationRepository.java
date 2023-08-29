@@ -18,15 +18,12 @@ public class ReservationRepository {
 
     public void delete(Reservation reservation) {
         entityManager.remove(reservation);
-
-@Repository
-public class ReservationRepository {
-
-    @PersistenceContext
-    private EntityManager entityManager;
-
-    public Reservation saveReservation(Reservation toSave) {
-        entityManager.persist(toSave);
-        return toSave;
     }
-}
+
+            public Reservation saveReservation(Reservation toSave) {
+                entityManager.persist(toSave);
+                return toSave;
+            }
+        }
+
+
