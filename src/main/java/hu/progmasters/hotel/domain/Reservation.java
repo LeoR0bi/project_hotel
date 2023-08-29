@@ -8,7 +8,6 @@ import javax.persistence.*;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.time.LocalDate;
-import java.util.List;
 
 /**
  * Created by szfilep.
@@ -35,9 +34,6 @@ public class Reservation {
 
     @ManyToOne
     private Room room;
-
-    @OneToMany(mappedBy = "reservation")
-    private List<Reservation> reservations;
 
 
 }

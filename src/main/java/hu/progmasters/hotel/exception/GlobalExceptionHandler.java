@@ -43,9 +43,17 @@ public class GlobalExceptionHandler {
                 "Reservation not found by id: " + exception.getId());
         return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
     }
+
     public ResponseEntity<List<ValidationError>> handleRoomNotFound(RoomNotFoundException exception) {
         ValidationError validationError = new ValidationError("roomId",
                 "Room not found with id: " + exception.getRoomId());
         return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(ReservationAlreadyPresentException.class)
+    public ResponseEntity<List<ValidationError>> handleReservationAlreadyPresent() {
+        return new ResponseEntity<>(
+                List.of(new ValidationError("reservation", "Reservation already present.")),
+                HttpStatus.BAD_REQUEST);
     }
 }

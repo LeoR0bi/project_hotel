@@ -1,24 +1,33 @@
 package hu.progmasters.hotel.service;
 
 import hu.progmasters.hotel.domain.Reservation;
+import hu.progmasters.hotel.dto.ReservationCreateCommand;
 import hu.progmasters.hotel.dto.ReservationInfo;
 import hu.progmasters.hotel.dto.ReservationUpdate;
+import hu.progmasters.hotel.dto.RoomInfo;
+import hu.progmasters.hotel.exception.ReservationAlreadyPresentException;
 import hu.progmasters.hotel.exception.ReservationNotFoundException;
 import hu.progmasters.hotel.repository.ReservationRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
 @Transactional
 public class ReservationService {
     private ModelMapper modelMapper;
+
+    private RoomService roomService;
+
     private ReservationRepository reservationRepository;
 
-    public ReservationService(ModelMapper modelMapper, ReservationRepository reservationRepository) {
+    public ReservationService(ModelMapper modelMapper, RoomService roomService, ReservationRepository reservationRepository) {
         this.modelMapper = modelMapper;
+        this.roomService = roomService;
         this.reservationRepository = reservationRepository;
     }
 
@@ -37,7 +46,38 @@ public class ReservationService {
     }
 
     public void delete(Long id) {
-        Reservation reservation=findReservationById(id);
+        Reservation reservation = findReservationById(id);
         reservationRepository.delete(reservation);
+    }
+
+    public ReservationInfo saveReservation(ReservationCreateCommand command) {
+        List<RoomInfo> roomInfos = roomService.listRooms();
+        checkReservation(roomInfos, command);
+        Reservation reservationToSave = modelMapper.map(command, Reservation.class);
+        Reservation saved = reservationRepository.saveReservation(reservationToSave);
+        return modelMapper.map(saved, ReservationInfo.class);
+    }
+
+    private void checkReservation(List<RoomInfo> roomInfos, ReservationCreateCommand command) {
+        for (RoomInfo info : roomInfos) {
+            List<ReservationInfo> reservationsToRoom = info.getReservationInfos();
+            for (ReservationInfo reservation : reservationsToRoom) {
+                if (reservation.getGuestName().equals(command.getGuestName())
+                        && reservation.getStartDate().equals(command.getStartDay())
+                        && reservation.getEndDate().equals(command.getEndDay())) {
+                    throw new ReservationAlreadyPresentException();
+                }
+            }
+        }
+    }
+
+    public List<ReservationInfo> listAllReservations() {
+        List<Reservation> reservations = reservationRepository.listAllReservations();
+        List<ReservationInfo> reservationInfos = new ArrayList<>();
+        for (Reservation reservation : reservations) {
+            ReservationInfo reservationInfo = modelMapper.map(reservation, ReservationInfo.class);
+            reservationInfos.add(reservationInfo);
+        }
+        return reservationInfos;
     }
 }
