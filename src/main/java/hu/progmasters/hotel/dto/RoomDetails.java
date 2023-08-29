@@ -15,7 +15,7 @@ public class RoomDetails {
 
     private String description;
 
-    private String imageUrl;
+
 
     public Long getId() {
         return id;
@@ -57,11 +57,4 @@ public class RoomDetails {
         this.description = description;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
-    }
-
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
-    }
 }

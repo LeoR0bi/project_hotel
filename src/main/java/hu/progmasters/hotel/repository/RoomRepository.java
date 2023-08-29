@@ -1,0 +1,33 @@
+package hu.progmasters.hotel.repository;
+
+import hu.progmasters.hotel.domain.Room;
+import org.springframework.stereotype.Repository;
+
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class RoomRepository {
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    public Room roomSave(Room toSave) {
+        entityManager.persist(toSave);
+        return toSave;
+    }
+
+    public List<Room> findAll() {
+        return entityManager.createQuery("SELECT r FROM Room r", Room.class)
+                .getResultList();
+    }
+
+    public Optional<Room> findById(Integer id) {
+        return Optional.ofNullable(entityManager.find(Room.class, id));
+    }
+
+    public void delete(Room delete) {
+        entityManager.remove(delete);
+    }
+}

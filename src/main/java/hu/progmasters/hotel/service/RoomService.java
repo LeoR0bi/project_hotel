@@ -1,67 +1,70 @@
 package hu.progmasters.hotel.service;
 
 import hu.progmasters.hotel.domain.Room;
-import hu.progmasters.hotel.dto.RoomDetails;
-import hu.progmasters.hotel.dto.RoomForm;
-import hu.progmasters.hotel.dto.RoomListItem;
-import org.springframework.beans.factory.annotation.Autowired;
+import hu.progmasters.hotel.dto.RoomCreateCommand;
+import hu.progmasters.hotel.dto.RoomInfo;
+import hu.progmasters.hotel.exception.RoomNotFoundException;
+import hu.progmasters.hotel.repository.RoomRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Created by szfilep.
  */
 @Service
+@Transactional
 public class RoomService {
 
-    /*
+
     private RoomRepository roomRepository;
+    private ModelMapper modelMapper;
 
-    @Autowired
-    public RoomService(RoomRepository roomRepository) {
+    public RoomService(RoomRepository roomRepository, ModelMapper modelMapper) {
         this.roomRepository = roomRepository;
+        this.modelMapper = modelMapper;
     }
 
-    public List<RoomListItem> getRoomList() {
-        List<RoomListItem> roomListItems = new ArrayList<>();
+    public RoomInfo saveRoom(RoomCreateCommand roomCreateCommand) {
+        Room toSave = modelMapper.map(roomCreateCommand, Room.class);
+        Room saved = roomRepository.roomSave(toSave);
+        return modelMapper.map(saved, RoomInfo.class);
+    }
+
+    public List<RoomInfo> listRooms() {
         List<Room> rooms = roomRepository.findAll();
+        List<RoomInfo> roomInfoList = new ArrayList<>();
         for (Room room : rooms) {
-            RoomListItem item = new RoomListItem();
-            updateRoomListItemValues(item, room);
-            roomListItems.add(item);
+            RoomInfo roomInfo = modelMapper.map(room, RoomInfo.class);
+            List<ReservationInfo> reservationInfos = Room.getReservation().stream()
+                    .map(reservation -> modelMapper.map(reservation, ReservationInfo.class))
+                    .collect(Collectors.toList());
+            roomInfo.setReservation(reservationInfos);
+            roomInfoList.add(roomInfo);
         }
-        return roomListItems;
+        return roomInfoList;
+
     }
 
-    public void createRoom(RoomForm roomForm) {
-        roomRepository.save(new Room(roomForm));
+    public void delete(Integer id) {
+        Room toUpdate = findRoomById(id);
+        roomRepository.delete(toUpdate);
     }
 
-    public RoomDetails getRoomDetails(Long roomId) {
-        RoomDetails roomDetails = new RoomDetails();
-
-        Optional<Room> room = roomRepository.findById(roomId);
-        if (room.isPresent()) {
-            roomDetails.setId(room.get().getId());
-            roomDetails.setName(room.get().getName());
-            roomDetails.setNumberOfBeds(room.get().getNumberOfBeds());
-            roomDetails.setPricePerNight(room.get().getPricePerNight());
-            roomDetails.setDescription(room.get().getDescription());
-            roomDetails.setImageUrl(room.get().getImageUrl());
-        } else {
-            throw new IllegalArgumentException("There is no Room for this id:" + roomId);
+    private Room findRoomById(Integer id) {
+        Optional<Room> roomOptional = roomRepository.findById(id);
+        if (roomOptional.isEmpty()) {
+            throw new RoomNotFoundException(id);
         }
-        return roomDetails;
+        return roomOptional.get();
     }
 
-    private void updateRoomListItemValues(RoomListItem item, Room room) {
-        item.setId(room.getId());
-        item.setName(room.getName());
-        item.setNumberOfBeds(room.getNumberOfBeds());
-        item.setPricePerNight(room.getPricePerNight());
-        item.setImageUrl(room.getImageUrl());
-    }*/
+    public RoomInfo findById(Integer id) {
+        return modelMapper.map(findRoomById(id), RoomInfo.class);
+    }
 }

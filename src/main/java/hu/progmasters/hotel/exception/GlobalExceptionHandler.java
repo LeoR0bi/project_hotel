@@ -29,6 +29,12 @@ public class GlobalExceptionHandler {
                 .collect(Collectors.toList());
         return new ResponseEntity<>(validationErrors, HttpStatus.BAD_REQUEST);
     }
+    @ExceptionHandler(RoomNotFoundException.class)
 
+    public ResponseEntity<List<ValidationError>> handleRoomNotFound(RoomNotFoundException exception) {
+        ValidationError validationError = new ValidationError("roomId",
+                "Room not found with id: " + exception.getRoomId());
+        return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
+    }
 }
 

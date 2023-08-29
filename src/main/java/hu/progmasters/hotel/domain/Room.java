@@ -1,6 +1,5 @@
 package hu.progmasters.hotel.domain;
 
-import hu.progmasters.hotel.dto.RoomForm;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -39,8 +38,6 @@ public class Room {
 
     @Column(columnDefinition = "TEXT")
     private String description;
-
-    private String imageUrl;
 
     @OneToMany(mappedBy = "room")
     private List<Reservation> reservations;
