@@ -9,20 +9,14 @@ package hu.progmasters.hotel.exception;/*
  * Any dispute or claim arising out of the breach of these provisions shall be governed by and construed in accordance with the laws of Hungary.
  */
 
-import com.fasterxml.jackson.core.JsonParseException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
@@ -30,6 +24,20 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<List<ValidationError>> handleValidationError(MethodArgumentNotValidException exception) {
+        List<ValidationError> validationErrors = exception.getFieldErrors()
+                .stream()
+                .map(fieldError -> new ValidationError(fieldError.getField(), fieldError.getDefaultMessage()))
+                .collect(Collectors.toList());
+        return new ResponseEntity<>(validationErrors, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(EndDayNotValidException.class)
+    public ResponseEntity<List<ValidationError>> handleEndDayNotValid(EndDayNotValidException exception) {
+        return new ResponseEntity<>(
+                List.of(new ValidationError("endDay", "End day: " + exception.getEndDay()
+                        + " must be after start day!")), HttpStatus.BAD_REQUEST);
+    }
     public ResponseEntity<List<ValidationError>> handleValidationError(MethodArgumentNotValidException exception) {
         List<ValidationError> validationErrors = exception.getFieldErrors()
                 .stream()
