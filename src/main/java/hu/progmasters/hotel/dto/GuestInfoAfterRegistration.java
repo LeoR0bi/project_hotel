@@ -4,17 +4,18 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class GuestInfo {
+public class GuestInfoAfterRegistration {
 
     private String email;
     private String firstName;
-    private String surName;
+    private String lastName;
     private Integer phoneNumber;
     private String address;
-    private Date birthDate;
+    private LocalDate birthDate;
+//    private List<ReservationInfo> reservations;
 }

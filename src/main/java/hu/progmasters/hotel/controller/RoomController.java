@@ -19,27 +19,27 @@ import java.util.List;
 @RequestMapping("/api/rooms")
 public class RoomController {
 
-    private RoomService roomService;
-
-    @Autowired
-    public RoomController(RoomService roomService) {
-        this.roomService = roomService;
-    }
-
-    @GetMapping
-    public List<RoomListItem> rooms() {
-        return roomService.getRoomList();
-    }
-
-    @GetMapping("/{id}")
-    public RoomDetails roomDetail(@PathVariable("id") Long id) {
-        return roomService.getRoomDetails(id);
-    }
-
-    @PostMapping
-    public ResponseEntity createRoom(@RequestBody @Valid RoomForm roomForm) {
-        roomService.createRoom(roomForm);
-        return new ResponseEntity(HttpStatus.CREATED);
-    }
+//    private RoomService roomService;
+//
+//    @Autowired
+//    public RoomController(RoomService roomService) {
+//        this.roomService = roomService;
+//    }
+//
+//    @GetMapping
+//    public List<RoomListItem> rooms() {
+//        return roomService.getRoomList();
+//    }
+//
+//    @GetMapping("/{id}")
+//    public RoomDetails roomDetail(@PathVariable("id") Long id) {
+//        return roomService.getRoomDetails(id);
+//    }
+//
+//    @PostMapping
+//    public ResponseEntity createRoom(@RequestBody @Valid RoomForm roomForm) {
+//        roomService.createRoom(roomForm);
+//        return new ResponseEntity(HttpStatus.CREATED);
+//    }
 
 }

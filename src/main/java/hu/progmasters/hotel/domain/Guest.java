@@ -8,6 +8,7 @@ import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Past;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 
@@ -28,13 +29,13 @@ public class Guest {
 
     private String firstName;
 
-    private String surName;
+    private String lastName;
 
     private Integer phoneNumber;
 
     private String address;
 
-    private Date birthDate;
+    private LocalDate birthDate;
 
     @OneToMany(mappedBy = "reservation")
     private List<Reservation> reservations;
