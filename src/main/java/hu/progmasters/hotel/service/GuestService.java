@@ -1,0 +1,50 @@
+package hu.progmasters.hotel.service;
+
+import hu.progmasters.hotel.domain.Guest;
+import hu.progmasters.hotel.dto.GuestCreateCommand;
+import hu.progmasters.hotel.dto.GuestInfoAfterRegistration;
+import hu.progmasters.hotel.dto.GuestUpdateCommand;
+import hu.progmasters.hotel.exception.GuestNotFoundException;
+import hu.progmasters.hotel.repository.GuestRepository;
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
+
+@Service
+@Transactional
+public class GuestService {
+    private GuestRepository guestRepository;
+    private ModelMapper modelMapper;
+
+    public GuestService(GuestRepository guestRepository, ModelMapper modelMapper) {
+        this.guestRepository = guestRepository;
+        this.modelMapper = modelMapper;
+    }
+
+    public GuestInfoAfterRegistration saveGuest(GuestCreateCommand command) {
+        Guest guestToSave = modelMapper.map(command, Guest.class);
+        Guest savedGuest = guestRepository.save(guestToSave);
+        return modelMapper.map(savedGuest, GuestInfoAfterRegistration.class);
+    }
+
+    public GuestInfoAfterRegistration updateGuestData(Long guestID, GuestUpdateCommand command) {
+        Guest guestToUpdate = findGuestById(guestID);
+        modelMapper.map(command, guestToUpdate);
+        return modelMapper.map(guestToUpdate, GuestInfoAfterRegistration.class);
+    }
+
+    public Guest findGuestById(Long guestID) {
+        Optional<Guest> guestOptional = guestRepository.findById(guestID);
+        if (guestOptional.isEmpty()) {
+            throw new GuestNotFoundException(guestID);
+        }
+        return guestOptional.get();
+    }
+
+    public void deleteGuest(Long id) {
+        Guest toUpdate = findGuestById(id);
+        guestRepository.delete(toUpdate);
+    }
+}

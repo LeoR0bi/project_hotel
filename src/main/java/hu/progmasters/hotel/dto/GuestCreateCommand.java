@@ -1,0 +1,50 @@
+package hu.progmasters.hotel.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import javax.validation.constraints.*;
+import java.time.LocalDate;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class GuestCreateCommand {
+
+
+    @NotBlank(message = "must not be blank")
+//    @Size(min = 3, max = 200)
+    @Email
+    @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
+    private String email;
+
+    @NotBlank(message = "must not be blank")
+    @Size(min = 8, max = 50)
+    private String password;
+
+    @NotBlank(message = "must not be blank")
+    @Size(min = 1, max = 200)
+    private String firstName;
+
+    @NotBlank(message = "must not be blank")
+    @Size(min = 1, max = 200)
+    private String lastName;
+
+    @NotNull(message = "must not be null")
+    @Min(1)
+    @Max(30)
+    private Integer phoneNumber;
+
+    @NotBlank(message = "must not be blank")
+    @Size(max = 200)
+    private String address;
+
+    @NotNull(message = "must not be null")
+    @Past
+    @DateTimeFormat
+    private LocalDate birthDate;
+
+}
+

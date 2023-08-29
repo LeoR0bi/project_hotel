@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
@@ -31,10 +33,28 @@ public class GlobalExceptionHandler {
     }
     @ExceptionHandler(RoomNotFoundException.class)
 
+    @ExceptionHandler(EndDayNotValidException.class)
+    public ResponseEntity<List<ValidationError>> handleEndDayNotValid(EndDayNotValidException exception) {
+        return new ResponseEntity<>(
+                List.of(new ValidationError("endDay", "End day: " + exception.getEndDay()
+                        + " must be after start day!")), HttpStatus.BAD_REQUEST);
+    }
+    public ResponseEntity<List<ValidationError>> handleValidationError(MethodArgumentNotValidException exception) {
+        List<ValidationError> validationErrors = exception.getFieldErrors()
+                .stream()
+                .map(fieldError -> new ValidationError(fieldError.getField(), fieldError.getDefaultMessage()))
+                .collect(Collectors.toList());
+        return new ResponseEntity<>(validationErrors, HttpStatus.BAD_REQUEST);
+    }
+    @ExceptionHandler(ReservationNotFoundException.class)
+    public ResponseEntity<List<ValidationError>> handleBeeNotFound(ReservationNotFoundException exception) {
+        ValidationError validationError = new ValidationError("reservationId",
+                "Reservation not found by id: " + exception.getId());
+        return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
+    }
     public ResponseEntity<List<ValidationError>> handleRoomNotFound(RoomNotFoundException exception) {
         ValidationError validationError = new ValidationError("roomId",
                 "Room not found with id: " + exception.getRoomId());
         return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
     }
 }
-
