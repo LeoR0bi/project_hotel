@@ -1,6 +1,7 @@
 package hu.progmasters.hotel.service;
 
 import hu.progmasters.hotel.domain.Room;
+import hu.progmasters.hotel.dto.ReservationInfo;
 import hu.progmasters.hotel.dto.RoomCreateCommand;
 import hu.progmasters.hotel.dto.RoomInfo;
 import hu.progmasters.hotel.exception.RoomNotFoundException;
@@ -41,10 +42,10 @@ public class RoomService {
         List<RoomInfo> roomInfoList = new ArrayList<>();
         for (Room room : rooms) {
             RoomInfo roomInfo = modelMapper.map(room, RoomInfo.class);
-            List<ReservationInfo> reservationInfos = Room.getReservation().stream()
+            List<ReservationInfo> reservationInfos = room.getReservations().stream()
                     .map(reservation -> modelMapper.map(reservation, ReservationInfo.class))
                     .collect(Collectors.toList());
-            roomInfo.setReservation(reservationInfos);
+            roomInfo.setReservationInfos(reservationInfos);
             roomInfoList.add(roomInfo);
         }
         return roomInfoList;
