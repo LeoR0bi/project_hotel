@@ -37,6 +37,6 @@ public class Guest {
 
     private LocalDate birthDate;
 
-    @OneToMany(mappedBy = "reservation")
+    @OneToMany(mappedBy = "guest")
     private List<Reservation> reservations;
 }

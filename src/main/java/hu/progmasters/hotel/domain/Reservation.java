@@ -34,6 +34,7 @@ public class Reservation {
 
     @ManyToOne
     private Room room;
-
+    @ManyToOne
+    private Guest guest;
 
 }
