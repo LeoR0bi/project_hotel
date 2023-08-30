@@ -29,7 +29,7 @@ public class GuestController {
 
     @PostMapping("/registration")
     public ResponseEntity<GuestInfoAfterRegistration> saveGuestRegistration(@Valid @RequestBody GuestCreateCommand command) {
-        LOGGER.info("HTTP POST /api/guests, command: " + command);
+        LOGGER.info("HTTP POST /api/guests/registration, command: " + command);
         GuestInfoAfterRegistration saved = guestService.saveGuest(command);
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
     }
