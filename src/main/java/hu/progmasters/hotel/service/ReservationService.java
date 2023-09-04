@@ -20,24 +20,26 @@ import java.util.Optional;
 @Transactional
 public class ReservationService {
     private ModelMapper modelMapper;
-
     private RoomService roomService;
-
     private ReservationRepository reservationRepository;
+    private EmailService emailService;
+    private GuestService guestService;
 
-    public ReservationService(ModelMapper modelMapper, RoomService roomService, ReservationRepository reservationRepository) {
+    public ReservationService(ModelMapper modelMapper, RoomService roomService, ReservationRepository reservationRepository, EmailService emailService, GuestService guestService) {
         this.modelMapper = modelMapper;
         this.roomService = roomService;
         this.reservationRepository = reservationRepository;
+        this.emailService = emailService;
+        this.guestService = guestService;
     }
 
-    public ReservationInfo update(Long id, ReservationUpdate command) {
+    public ReservationInfo update(Integer id, ReservationUpdate command) {
         Reservation toUpdate = findReservationById(id);
         modelMapper.map(command, toUpdate);
         return modelMapper.map(toUpdate, ReservationInfo.class);
     }
 
-    public Reservation findReservationById(Long id) {
+    public Reservation findReservationById(Integer id) {
         Optional<Reservation> reservationOptional = reservationRepository.findById(id);
         if (reservationOptional.isEmpty()) {
             throw new ReservationNotFoundException(id);
@@ -45,7 +47,7 @@ public class ReservationService {
         return reservationOptional.get();
     }
 
-    public void delete(Long id) {
+    public void delete(Integer id) {
         Reservation reservation = findReservationById(id);
         reservationRepository.delete(reservation);
     }
@@ -55,6 +57,7 @@ public class ReservationService {
         checkReservation(roomInfos, command);
         Reservation reservationToSave = modelMapper.map(command, Reservation.class);
         Reservation saved = reservationRepository.saveReservation(reservationToSave);
+        emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us!");
         return modelMapper.map(saved, ReservationInfo.class);
     }
 
@@ -62,7 +65,7 @@ public class ReservationService {
         for (RoomInfo info : roomInfos) {
             List<ReservationInfo> reservationsToRoom = info.getReservationInfos();
             for (ReservationInfo reservation : reservationsToRoom) {
-                if (reservation.getGuestName().equals(command.getGuestName())
+                if (reservation.getEmail().equals(command.getEmail())
                         && reservation.getStartDate().equals(command.getStartDay())
                         && reservation.getEndDate().equals(command.getEndDay())) {
                     throw new ReservationAlreadyPresentException();

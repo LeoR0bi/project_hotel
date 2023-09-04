@@ -19,17 +19,14 @@ import java.time.LocalDate;
 public class Reservation {
 
     @Id
+    @Column
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @NotNull
-    @Size(min = 3, max = 100)
-    private String guestName;
-
-    @NotNull
+    private Integer id;
+    @Column
+    private String email;
+    @Column
     private LocalDate startDate;
-
-    @NotNull
+    @Column
     private LocalDate endDate;
 
     @ManyToOne

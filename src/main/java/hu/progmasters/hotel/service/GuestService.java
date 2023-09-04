@@ -17,6 +17,7 @@ import java.util.Optional;
 public class GuestService {
     private GuestRepository guestRepository;
     private ModelMapper modelMapper;
+    private EmailService emailService;
 
     public GuestService(GuestRepository guestRepository, ModelMapper modelMapper) {
         this.guestRepository = guestRepository;
@@ -26,6 +27,7 @@ public class GuestService {
     public GuestInfoAfterRegistration saveGuest(GuestCreateCommand command) {
         Guest guestToSave = modelMapper.map(command, Guest.class);
         Guest savedGuest = guestRepository.save(guestToSave);
+        emailService.notifyUser(command.getEmail(), "Registration is successful!", "Welcome to Hotel Coder!, Enjoy, life, relax!");
         return modelMapper.map(savedGuest, GuestInfoAfterRegistration.class);
     }
 
@@ -48,3 +50,5 @@ public class GuestService {
         guestRepository.delete(toUpdate);
     }
 }
+
+

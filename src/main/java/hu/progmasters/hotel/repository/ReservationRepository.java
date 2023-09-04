@@ -13,7 +13,7 @@ public class ReservationRepository {
     @PersistenceContext
     private EntityManager entityManager;
 
-    public Optional<Reservation> findById(Long id) {
+    public Optional<Reservation> findById(Integer id) {
         return Optional.ofNullable(entityManager.find(Reservation.class, id));
     }
 

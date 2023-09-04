@@ -6,6 +6,18 @@ server:
       enabled: true
       force: true
 spring:
+  mail:
+    host: 127.0.0.1
+    port: 1025
+    username:
+    password:
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
   datasource:
     url: jdbc:mysql://localhost:3318/hotel_db?serverTimezone=UTC&characterEncoding=utf8
     username: root
@@ -28,3 +40,7 @@ logging:
     org.hibernate: error
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+
+
+
