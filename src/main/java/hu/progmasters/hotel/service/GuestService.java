@@ -23,9 +23,10 @@ public class GuestService {
     private ModelMapper modelMapper;
     private EmailService emailService;
 
-    public GuestService(GuestRepository guestRepository, ModelMapper modelMapper) {
+    public GuestService(GuestRepository guestRepository, ModelMapper modelMapper, EmailService emailService) {
         this.guestRepository = guestRepository;
         this.modelMapper = modelMapper;
+        this.emailService = emailService;
     }
 
     public GuestInfo saveGuest(GuestCreateCommand command) {
