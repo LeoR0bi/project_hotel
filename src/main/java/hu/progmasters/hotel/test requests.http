@@ -1,5 +1,7 @@
 POST http://localhost:8080/api/guests/registration
-Content-Type: application/json
+
+Content-Type:
+application/json
 
 {
     "email": "helyesvagy@email.hu",
