@@ -38,6 +38,7 @@ public class Guest {
     private String address;
 
     private LocalDate birthDate;
+
     @OneToMany(mappedBy = "guest")
     private List<Reservation> reservations;
 }
