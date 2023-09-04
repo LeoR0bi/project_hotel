@@ -9,12 +9,12 @@ import java.time.LocalDate;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class GuestInfoAfterRegistration {
+public class GuestInfo {
 
     private String email;
     private String firstName;
     private String lastName;
-    private Integer phoneNumber;
+    private String phoneNumber;
     private String address;
     private LocalDate birthDate;
 //    private List<ReservationInfo> reservations;
