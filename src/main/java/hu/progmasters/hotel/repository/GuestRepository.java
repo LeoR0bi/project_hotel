@@ -5,6 +5,7 @@ import org.springframework.stereotype.Repository;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -27,5 +28,12 @@ public class GuestRepository {
         entityManager.remove(guest);
     }
 
+    public Optional<Guest> findByEmail(String email) {
+        return Optional.ofNullable(entityManager.find(Guest.class, email));
+    }
 
+    public List<Guest> getAllGuests() {
+        return entityManager.createQuery("select g from Guest g", Guest.class)
+                .getResultList();
+    }
 }

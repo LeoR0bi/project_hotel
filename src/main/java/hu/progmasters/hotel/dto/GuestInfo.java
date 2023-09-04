@@ -9,7 +9,7 @@ import java.time.LocalDate;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class GuestInfoAfterRegistration {
+public class GuestInfo {
 
     private String email;
 
