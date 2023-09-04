@@ -29,7 +29,7 @@ public class GuestController {
 
     @PostMapping("/registration")
     public ResponseEntity<GuestInfoAfterRegistration> saveGuestRegistration(@Valid @RequestBody GuestCreateCommand command) {
-        LOGGER.info("HTTP POST /api/guests, command: " + command);
+        LOGGER.info("HTTP POST /api/guests, command: " + command.toString());
         GuestInfoAfterRegistration saved = guestService.saveGuest(command);
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
     }
@@ -40,7 +40,7 @@ public class GuestController {
 //    }
 
     @PutMapping("/update/{guestId}")
-    public ResponseEntity<GuestInfoAfterRegistration> modifyGuestData(@PathVariable("guestId") Long guestID,
+    public ResponseEntity<GuestInfoAfterRegistration> modifyGuestData(@PathVariable("guestId") Integer guestID,
                                                                       @Valid @RequestBody GuestUpdateCommand command) {
         LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID + " data with: " + command);
         GuestInfoAfterRegistration updatedGuestData = guestService.updateGuestData(guestID, command);
@@ -48,7 +48,7 @@ public class GuestController {
     }
 
     @DeleteMapping("/{guestId}")
-    public ResponseEntity<Void> deleteGuestById(@PathVariable("guestId") Long guestId) {
+    public ResponseEntity<Void> deleteGuestById(@PathVariable("guestId") Integer guestId) {
         LOGGER.info("HTTP DELETE /api/guests, delete guest: {}", guestId);
         guestService.deleteGuest(guestId);
         return new ResponseEntity<>(HttpStatus.OK);

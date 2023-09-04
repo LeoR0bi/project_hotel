@@ -22,7 +22,7 @@ public class ReservationController {
         this.reservationService = reservationService;
     }
 
-    @PostMapping
+    @PostMapping("/reservation")
     public ResponseEntity<ReservationInfo> saveReservation(@Valid @RequestBody ReservationCreateCommand command) {
         log.info("Http request, POST /api/reservation command: " + command);
         ReservationInfo savedReseervation = reservationService.saveReservation(command);
@@ -48,7 +48,7 @@ public class ReservationController {
     @DeleteMapping("/{reservationId}")
     public ResponseEntity<Void> delete(@PathVariable("reservationId") Integer id) {
         log.info("Http request, DELETE /api/reservation/{reservationId} with variable: " + id);
-        reservationService.delete(id);
+        reservationService.deleteReservation(id);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 }

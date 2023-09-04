@@ -19,9 +19,10 @@ public class GuestService {
     private ModelMapper modelMapper;
     private EmailService emailService;
 
-    public GuestService(GuestRepository guestRepository, ModelMapper modelMapper) {
+    public GuestService(GuestRepository guestRepository, ModelMapper modelMapper, EmailService emailService) {
         this.guestRepository = guestRepository;
         this.modelMapper = modelMapper;
+        this.emailService = emailService;
     }
 
     public GuestInfoAfterRegistration saveGuest(GuestCreateCommand command) {
@@ -31,13 +32,13 @@ public class GuestService {
         return modelMapper.map(savedGuest, GuestInfoAfterRegistration.class);
     }
 
-    public GuestInfoAfterRegistration updateGuestData(Long guestID, GuestUpdateCommand command) {
+    public GuestInfoAfterRegistration updateGuestData(Integer guestID, GuestUpdateCommand command) {
         Guest guestToUpdate = findGuestById(guestID);
         modelMapper.map(command, guestToUpdate);
         return modelMapper.map(guestToUpdate, GuestInfoAfterRegistration.class);
     }
 
-    public Guest findGuestById(Long guestID) {
+    public Guest findGuestById(Integer guestID) {
         Optional<Guest> guestOptional = guestRepository.findById(guestID);
         if (guestOptional.isEmpty()) {
             throw new GuestNotFoundException(guestID);
@@ -45,7 +46,7 @@ public class GuestService {
         return guestOptional.get();
     }
 
-    public void deleteGuest(Long id) {
+    public void deleteGuest(Integer id) {
         Guest toUpdate = findGuestById(id);
         guestRepository.delete(toUpdate);
     }

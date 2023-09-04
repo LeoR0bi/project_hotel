@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class ReservationInfo {
 
-    private Long id;
+    private Integer id;
     private String email;
     private LocalDate startDate;
     private LocalDate endDate;

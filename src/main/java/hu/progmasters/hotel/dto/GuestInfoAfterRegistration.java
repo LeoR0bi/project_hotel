@@ -12,10 +12,17 @@ import java.time.LocalDate;
 public class GuestInfoAfterRegistration {
 
     private String email;
+
+    private String password;
+
     private String firstName;
+
     private String lastName;
-    private Integer phoneNumber;
+
+    private String phoneNumber;
+
     private String address;
+
     private LocalDate birthDate;
 //    private List<ReservationInfo> reservations;
 }

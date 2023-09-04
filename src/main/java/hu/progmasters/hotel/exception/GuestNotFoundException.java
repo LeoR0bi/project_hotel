@@ -2,13 +2,13 @@ package hu.progmasters.hotel.exception;
 
 public class GuestNotFoundException extends RuntimeException {
 
-    private final Long guestId;
+    private final Integer guestId;
 
-    public GuestNotFoundException(Long guestId) {
+    public GuestNotFoundException(Integer guestId) {
         this.guestId = guestId;
     }
 
-    public Long getGuestId() {
+    public Integer getGuestId() {
         return guestId;
     }
 }

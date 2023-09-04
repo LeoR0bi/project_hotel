@@ -33,7 +33,7 @@ public class reservationDeleteTest {
     @Test
     void test_deleteSuccessful() throws Exception {
         saveTestReservation();
-        Reservation reservation = entityManager.find(Reservation.class, 1);
+        Reservation reservation = entityManager.find(Reservation.class,  1);
         assertTrue(reservation != null && !Objects.equals(reservation.getEmail(), ""));
         mockMvc.perform(delete("/api/reservation/1")
                         .accept(MediaType.APPLICATION_JSON_VALUE))
