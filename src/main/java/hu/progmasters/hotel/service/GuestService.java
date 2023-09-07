@@ -48,6 +48,7 @@ public class GuestService {
 
     public void deleteGuest(Integer id) {
         Guest toUpdate = findGuestById(id);
+        emailService.notifyUser(findGuestById(id).getEmail(), "Sorry, I miss you", "We are sorry, that your deleted account.");
         guestRepository.delete(toUpdate);
     }
 }

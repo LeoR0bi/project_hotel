@@ -1,6 +1,7 @@
 package hu.progmasters.hotel.reservationTest;
 
 import hu.progmasters.hotel.domain.Reservation;
+import org.junit.Before;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -8,15 +9,18 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 
 import java.util.Objects;
 
+import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -30,6 +34,7 @@ public class reservationDeleteTest {
     @Autowired
     private EntityManager entityManager;
 
+
     @Test
     void test_deleteSuccessful() throws Exception {
         saveTestReservation();
@@ -40,7 +45,15 @@ public class reservationDeleteTest {
                 .andExpect(status().isOk());
         assertNull(entityManager.find(Reservation.class, 1));
     }
-
+    @Test
+    void test_reservationNotExists() throws Exception {
+        saveTestReservation();
+        mockMvc.perform(delete("/api/reservation/2")
+                .accept(MediaType.APPLICATION_JSON_VALUE))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$[0].field", is("reservationId")))
+                .andExpect(jsonPath("$[0].errorMessage", is("Reservation not found by id: 2")));
+    }
     private void saveTestReservation() {
         entityManager.createNativeQuery(
                         "INSERT INTO reservation (email, start_date, end_date) VALUES ('ugyiskitorlom@gmail.com', '2023-10-12', '2023-10-24'); ")
