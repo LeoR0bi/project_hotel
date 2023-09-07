@@ -81,46 +81,8 @@ DELETE http://localhost:8080/api/reservation/2
 Content-Type: application/json
 
 ####
-#PUT http://localhost:8080/api/guests/update/1
-#Content-Type: application/json
-#
-#{
-#"email": "helyesvagy@email.hu",
-#  "password": "ddhhhhhhddddd445",
-#  "firstName": "Gabor",
-#  "lastName": "Nagy",
-#  "phoneNumber": 36301234567,
-#  "address":"1171 Budapest",
-#  "birthDate": "1988-10-12"
-#}
-
-####
-#PUT http://localhost:8080/api/guests/update/1
-#Content-Type: application/json
-#
-#{
-#"email": "helyesvagy@email.hu",
-#  "password": "ddhhhhhhddddd445",
-#  "firstName": "fvfvf",
-#  "lastName": "fvbfbfb",
-#  "phoneNumber": 36301234567,
-#  "address": "1171Budapest",
-#  "birthDate": "1988-10-12"
-#}
-
-####
-#PUT http://localhost:8080/api/guests/update/1
-#Content-Type: application/json
-#
-#{
-#"email": "helyesvagy@email.hu",
-#  "password": "ddhhhhhhddddd445",
-#  "firstName": "Gabor",
-#  "lastName": "Nagy",
-#  "phoneNumber": 36301234567,
-#  "address":"1171 Budapest",
-#  "birthDate": "1988-10-12"
-#}
+PUT http://localhost:8080/api/guests/update/1
+Content-Type: application/json
 
 ####
 GET http://localhost:8080/api/guests/listGuests
