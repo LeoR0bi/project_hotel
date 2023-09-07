@@ -16,8 +16,7 @@ Content-Type: application/json
 #Accept: application/json
 #
 ####
-
-POST http://localhost:8080/api/reservation
+POST http://localhost:8080/api/reservation/reservation
 Content-Type: application/json
 
 {
@@ -28,24 +27,10 @@ Content-Type: application/json
 
 ####
 
-#POST http://localhost:8080//api/rooms
-#Content-Type: application/json
-#
-#{
-#  "name": "Double bed",
-#  "numberOfBeds": "2",
-#  "pricePerNight": "123",
-#  "description": "Renovated"
-#}
+DELETE http://localhost:8080/api/reservation/2
+Content-Type: application/json
 
-###
-#GET http://localhost:8080/api/hive
-#Accept: application/json
-
-#DELETE http://localhost:8080/api/reservation/2
-#Content-Type: application/json
-#
-#####
+####
 PUT http://localhost:8080/api/guests/update/1
 Content-Type: application/json
 
