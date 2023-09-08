@@ -85,9 +85,9 @@ Content-Type: application/json
 {
 "email": "helyesvagy@email.hu",
   "password": "ddhhhhhhddddd445",
-  "firstName": "fvfvf",
-  "lastName": "fvbfbfb",
+  "firstName": "Gabor",
+  "lastName": "Nagy",
   "phoneNumber": 36301234567,
-  "address": "1171Budapest",
+  "address":"1171 Budapest",
   "birthDate": "1988-10-12"
 }
