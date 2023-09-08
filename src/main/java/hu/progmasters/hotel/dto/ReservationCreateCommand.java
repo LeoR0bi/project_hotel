@@ -30,5 +30,4 @@ public class ReservationCreateCommand {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate endDate;
 
-
 }
