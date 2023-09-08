@@ -3,7 +3,7 @@ package hu.progmasters.hotel.service;
 import hu.progmasters.hotel.domain.Reservation;
 import hu.progmasters.hotel.dto.ReservationCreateCommand;
 import hu.progmasters.hotel.dto.ReservationInfo;
-import hu.progmasters.hotel.dto.ReservationUpdate;
+import hu.progmasters.hotel.dto.ReservationUpdateCommand;
 import hu.progmasters.hotel.dto.RoomInfo;
 import hu.progmasters.hotel.exception.ReservationAlreadyPresentException;
 import hu.progmasters.hotel.exception.ReservationNotFoundException;
@@ -33,7 +33,7 @@ public class ReservationService {
         this.guestService = guestService;
     }
 
-    public ReservationInfo update(Integer id, ReservationUpdate command) {
+    public ReservationInfo update(Integer id, ReservationUpdateCommand command) {
         Reservation toUpdate = findReservationById(id);
         modelMapper.map(command, toUpdate);
         return modelMapper.map(toUpdate, ReservationInfo.class);

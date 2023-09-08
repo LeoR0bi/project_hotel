@@ -2,7 +2,7 @@ package hu.progmasters.hotel.controller;
 
 import hu.progmasters.hotel.dto.ReservationCreateCommand;
 import hu.progmasters.hotel.dto.ReservationInfo;
-import hu.progmasters.hotel.dto.ReservationUpdate;
+import hu.progmasters.hotel.dto.ReservationUpdateCommand;
 import hu.progmasters.hotel.service.ReservationService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -38,7 +38,7 @@ public class ReservationController {
 
     @PutMapping("/{reservationId}")
     public ResponseEntity<ReservationInfo> update(@PathVariable("reservationId") Integer id,
-                                                  @Valid @RequestBody ReservationUpdate command) {
+                                                  @Valid @RequestBody ReservationUpdateCommand command) {
         log.info("Http request, PUT /api/reservation/{reservationId}" + command.toString() +
                 " with variable: " + id);
         ReservationInfo updated = reservationService.update(id, command);
