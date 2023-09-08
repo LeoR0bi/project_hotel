@@ -16,8 +16,9 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class ReservationCreateCommand {
 
-    @NotBlank(message = "Must not be blank!")
-    @Size(min = 3, max = 100)
+//    @NotBlank(message = "Must not be blank!")
+//    @Size(min = 3, max = 100)
+    @NotNull
     private String email;
 
     @Future
@@ -29,10 +30,5 @@ public class ReservationCreateCommand {
 //    @NotNull(message = "Must not be null!")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate endDate;
-
-    private Integer guestId;
-
-    private Integer roomId;
-
 
 }
