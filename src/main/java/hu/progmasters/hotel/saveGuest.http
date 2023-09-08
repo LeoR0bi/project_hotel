@@ -3,18 +3,38 @@ Content-Type: application/json
 
 {
   "email": "helyesvagy@email.hu",
-  "password": "ddhhhhhhddddd445",
+  "password": "1Pipi_5u",
   "firstName": "fvfvf",
   "lastName": "fvbfbfb",
-  "phoneNumber": 36301234567,
+  "phoneNumber": "+36301234567",
   "address": "1171Budapest",
   "birthDate": "1988-10-12"
 }
 
 ####
-#GET http://localhost:8080/api/bee
-#Accept: application/json
-#
+
+POST http://localhost:8080/api/guests/registration
+Content-Type: application/json
+
+{
+  "email": "pimpike@email.hu",
+  "password": "1Pipi_6u",
+  "firstName": "Pim",
+  "lastName": "Pike",
+  "phoneNumber": "+36301234567",
+  "address": "1171Budapest",
+  "birthDate": "1987-04-12"
+}
+
+####
+POST http://localhost:8080/api/guests/login
+Content-Type: application/json
+
+{
+  "email": "helyesvagy@email.hu",
+  "password": "1Pipi_5u"
+}
+
 ####
 POST http://localhost:8080/api/reservation
 Content-Type: application/json
@@ -26,6 +46,7 @@ Content-Type: application/json
 }
 
 ####
+DELETE http://localhost:8080/api/reservation/2
 
 DELETE http://localhost:8080/api/reservation/2
 Content-Type: application/json
@@ -34,12 +55,21 @@ Content-Type: application/json
 PUT http://localhost:8080/api/guests/update/1
 Content-Type: application/json
 
-{
-"email": "helyesvagy@email.hu",
-  "password": "ddhhhhhhddddd445",
-  "firstName": "fvfvf",
-  "lastName": "fvbfbfb",
-  "phoneNumber": 36301234567,
-  "address": "1171Budapest",
-  "birthDate": "1988-10-12"
-}
+####
+#PUT http://localhost:8080/api/guests/update/1
+#Content-Type: application/json
+#
+#{
+#"email": "helyesvagy@email.hu",
+#  "password": "ddhhhhhhddddd445",
+#  "firstName": "Gabor",
+#  "lastName": "Nagy",
+#  "phoneNumber": 36301234567,
+#  "address":"1171 Budapest",
+#  "birthDate": "1988-10-12"
+#}
+
+####
+GET http://localhost:8080/api/guests/listGuests
+
+####
