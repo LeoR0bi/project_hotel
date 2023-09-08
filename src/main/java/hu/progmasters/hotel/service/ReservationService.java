@@ -67,8 +67,8 @@ public class ReservationService {
             List<ReservationInfo> reservationsToRoom = info.getReservationInfos();
             for (ReservationInfo reservation : reservationsToRoom) {
                 if (reservation.getEmail().equals(command.getEmail())
-                        && reservation.getStartDate().equals(command.getStartDay())
-                        && reservation.getEndDate().equals(command.getEndDay())) {
+                        && reservation.getStartDate().equals(command.getStartDate())
+                        && reservation.getEndDate().equals(command.getEndDate())) {
                     throw new ReservationAlreadyPresentException();
                 }
             }
