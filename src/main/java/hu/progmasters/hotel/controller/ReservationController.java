@@ -22,7 +22,7 @@ public class ReservationController {
         this.reservationService = reservationService;
     }
 
-    @PostMapping("/reservation")
+    @PostMapping
     public ResponseEntity<ReservationInfo> saveReservation(@Valid @RequestBody ReservationCreateCommand command) {
         log.info("Http request, POST /api/reservation command: " + command.toString());
         ReservationInfo savedReseervation = reservationService.saveReservation(command);
