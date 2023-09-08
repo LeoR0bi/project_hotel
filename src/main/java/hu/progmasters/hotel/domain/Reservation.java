@@ -20,15 +20,16 @@ public class Reservation {
     @Column
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @Column
+
     private String email;
-    @Column
+
     private LocalDate startDate;
-    @Column
+
     private LocalDate endDate;
 
     @ManyToOne
     private Room room;
+
     @ManyToOne
     private Guest guest;
 
