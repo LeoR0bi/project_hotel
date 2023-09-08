@@ -5,8 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
 import java.time.LocalDate;
 
 /**
@@ -22,15 +20,16 @@ public class Reservation {
     @Column
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @Column
+
     private String email;
-    @Column
+
     private LocalDate startDate;
-    @Column
+
     private LocalDate endDate;
 
     @ManyToOne
     private Room room;
+
     @ManyToOne
     private Guest guest;
 

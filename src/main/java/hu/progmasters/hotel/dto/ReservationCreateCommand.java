@@ -23,11 +23,16 @@ public class ReservationCreateCommand {
     @Future
 //    @NotNull(message = "Must not be null!")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private LocalDate startDay;
+    private LocalDate startDate;
 
     @Future
 //    @NotNull(message = "Must not be null!")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private LocalDate endDay;
+    private LocalDate endDate;
+
+    private Integer guestId;
+
+    private Integer roomId;
+
 
 }

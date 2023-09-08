@@ -57,7 +57,7 @@ public class RoomService {
         roomRepository.delete(toUpdate);
     }
 
-    private Room findRoomById(Integer id) {
+    public Room findRoomById(Integer id) {
         Optional<Room> roomOptional = roomRepository.findById(id);
         if (roomOptional.isEmpty()) {
             throw new RoomNotFoundException(id);

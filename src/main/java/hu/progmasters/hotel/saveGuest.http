@@ -16,25 +16,41 @@ Content-Type: application/json
 #Accept: application/json
 #
 ####
-POST http://localhost:8080/api/reservation/reservation
+
+POST http://localhost:8080/api/reservation
 Content-Type: application/json
 
 {
   "email": "hehe@gmail.com",
-  "startDay": "2023-10-01",
-  "endDay": "2023-10-11"
+  "startDate": "2023-10-01",
+  "endDate": "2023-10-11",
+  "guestId": 1,
+  "roomId": 1
 }
 
 ####
+
+#POST http://localhost:8080//api/rooms
+#Content-Type: application/json
+#
+#{
+#  "name": "Double bed",
+#  "numberOfBeds": "2",
+#  "pricePerNight": "123",
+#  "description": "Renovated"
+#}
+
+###
 #GET http://localhost:8080/api/hive
 #Accept: application/json
 
-DELETE http://localhost:8080/api/reservation/2
-Content-Type: application/json
-
-####
+#DELETE http://localhost:8080/api/reservation/2
+#Content-Type: application/json
+#
+#####
 PUT http://localhost:8080/api/guests/update/1
 Content-Type: application/json
+
 {
 "email": "helyesvagy@email.hu",
   "password": "ddhhhhhhddddd445",
