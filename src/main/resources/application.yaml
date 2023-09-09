@@ -33,13 +33,15 @@ spring:
         dialect: org.hibernate.dialect.MySQL8Dialect
     generate-ddl: true
 
-logging:
-  level:
-    com.progmasters: debug
-    org.springframework.web: info
-    org.hibernate: error
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+#logging:
+#  level:
+#    root:
+#    org.springframework: Info
+#  file:
+#    name: myLogs.log
+#  logback:
+#    rolling policy:
+#      clean-history-on-start: true
 
 
 
