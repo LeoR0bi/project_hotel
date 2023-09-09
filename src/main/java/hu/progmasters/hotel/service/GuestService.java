@@ -35,6 +35,7 @@ public class GuestService {
         } else {
             Guest guestToSave = modelMapper.map(command, Guest.class);
             Guest savedGuest = guestRepository.save(guestToSave);
+            emailService.notifyUser(command.getEmail(), "Save guest", "Congratulástion " + command.getFirstName() + "! Your registration was successful!");
             return modelMapper.map(savedGuest, GuestInfo.class);
         }
     }
@@ -78,11 +79,11 @@ public class GuestService {
 
     private Guest findGuestByEmail(String email) {
 
-            Optional<Guest> guestOptional = guestRepository.findByEmail(email);
-            if (guestOptional.isEmpty()) {
-                throw new GuestNotFoundByEmailException(email);
-            }
-            return guestOptional.get();
+        Optional<Guest> guestOptional = guestRepository.findByEmail(email);
+        if (guestOptional.isEmpty()) {
+            throw new GuestNotFoundByEmailException(email);
+        }
+        return guestOptional.get();
 
     }
 }
