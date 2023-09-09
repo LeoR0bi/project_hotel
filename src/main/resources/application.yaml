@@ -5,11 +5,7 @@ server:
       charset: UTF-8
       enabled: true
       force: true
-
-
 spring:
-#  main:
-#    log-startup-info: false
   mail:
     host: 127.0.0.1
     port: 1025
@@ -37,19 +33,15 @@ spring:
         dialect: org.hibernate.dialect.MySQL8Dialect
     generate-ddl: true
 
-logging:
-
-  file:
-    pattern:
-    name:  spring.log
-    dateformat: dd-MM-yyyy HH:mm:ss.SSS XXX
-    path: /home/milan/work/project_hotel/src/main/java/hu/progmasters/hotel/
-level:
-  root:
-  org.springframework: Info
-  logback:
-    rolling policy:
-
+#logging:
+#  level:
+#    root:
+#    org.springframework: Info
+#  file:
+#    name: myLogs.log
+#  logback:
+#    rolling policy:
+#      clean-history-on-start: true
 
 
 
