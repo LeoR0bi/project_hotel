@@ -1,7 +1,12 @@
 package hu.progmasters.hotel.service;
 
+import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.domain.Reservation;
-import hu.progmasters.hotel.dto.*;
+import hu.progmasters.hotel.domain.Room;
+import hu.progmasters.hotel.dto.ReservationCreateCommand;
+import hu.progmasters.hotel.dto.ReservationInfo;
+import hu.progmasters.hotel.dto.ReservationUpdateCommand;
+import hu.progmasters.hotel.dto.RoomInfo;
 import hu.progmasters.hotel.exception.ReservationAlreadyPresentException;
 import hu.progmasters.hotel.exception.ReservationNotFoundException;
 import hu.progmasters.hotel.repository.ReservationRepository;
@@ -33,7 +38,7 @@ public class ReservationService {
     public ReservationInfo update(Integer id, ReservationUpdateCommand command) {
         Reservation toUpdate = findReservationById(id);
         modelMapper.map(command, toUpdate);
-        emailService.notifyUser(findReservationById(id).getEmail(), "Reservation has been update", "We updating your reservation: " + "\nEmail: " + command.getEmail() + "\nStart date: " + command.getStartDate() + "\nEnd date: " + command.getEndDate());
+        emailService.notifyUser(findReservationById(id).getEmail(),"Reservation has been update", "We updating your reservation: " + "\nEmail: "+command.getEmail()+ "\nStart date: "+command.getStartDate()+"\nEnd date: "+command.getEndDate());
         return modelMapper.map(toUpdate, ReservationInfo.class);
     }
 
@@ -63,7 +68,7 @@ public class ReservationService {
 //        reservationToSave.setRoom(room);
 //        reservationToSave.setGuest(guest);
         Reservation saved = reservationRepository.saveReservation(reservationToSave);
-        emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us!" + "\nArrival: "+ command.getStartDate());
+        emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us!");
         return modelMapper.map(saved, ReservationInfo.class);
     }
 
@@ -88,14 +93,5 @@ public class ReservationService {
             reservationInfos.add(reservationInfo);
         }
         return reservationInfos;
-    }
-    public List<ReservationDiary> listAllReservationsForDiary() {
-        List<Reservation> reservations = reservationRepository.listAllReservations();
-        List<ReservationDiary> reservationForDiary = new ArrayList<>();
-        for (Reservation reservation : reservations) {
-            ReservationDiary reservationDiary = modelMapper.map(reservation, ReservationDiary.class);
-            reservationForDiary.add(reservationDiary);
-        }
-        return reservationForDiary;
     }
 }

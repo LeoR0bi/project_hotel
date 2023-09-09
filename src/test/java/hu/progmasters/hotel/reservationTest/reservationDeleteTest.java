@@ -1,7 +1,6 @@
 package hu.progmasters.hotel.reservationTest;
 
 import hu.progmasters.hotel.domain.Reservation;
-import org.junit.Before;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -9,18 +8,15 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 
 import java.util.Objects;
 
-import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -34,11 +30,10 @@ public class reservationDeleteTest {
     @Autowired
     private EntityManager entityManager;
 
-
     @Test
     void test_deleteSuccessful() throws Exception {
         saveTestReservation();
-        Reservation reservation = entityManager.find(Reservation.class,  1);
+        Reservation reservation = entityManager.find(Reservation.class, 1);
         assertTrue(reservation != null && !Objects.equals(reservation.getEmail(), ""));
         mockMvc.perform(delete("/api/reservation/1")
                         .accept(MediaType.APPLICATION_JSON_VALUE))
