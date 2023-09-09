@@ -1,8 +1,6 @@
 package hu.progmasters.hotel.service;
 
-import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.domain.Reservation;
-import hu.progmasters.hotel.domain.Room;
 import hu.progmasters.hotel.dto.ReservationCreateCommand;
 import hu.progmasters.hotel.dto.ReservationInfo;
 import hu.progmasters.hotel.dto.ReservationUpdateCommand;
