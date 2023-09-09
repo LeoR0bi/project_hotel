@@ -29,6 +29,4 @@ public class ReservationCreateCommand {
 //    @NotNull(message = "Must not be null!")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate endDate;
-
-
 }
