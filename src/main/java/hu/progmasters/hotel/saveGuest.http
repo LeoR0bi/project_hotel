@@ -16,7 +16,7 @@ Content-Type: application/json
 #Accept: application/json
 #
 ####
-POST http://localhost:8080/api/reservation/reservation
+POST http://localhost:8080/api/reservation
 Content-Type: application/json
 
 {
