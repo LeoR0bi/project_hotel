@@ -1,13 +1,13 @@
 package hu.progmasters.hotel.exception;
 
 public class ReservationNotFoundException extends RuntimeException{
-    private final Long id;
+    private final Integer id;
 
-    public ReservationNotFoundException(Long id){
+    public ReservationNotFoundException(Integer id){
         this.id=id;
     }
 
-    public Long getId(){
+    public Integer getId(){
         return id;
     }
 }

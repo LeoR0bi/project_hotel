@@ -12,7 +12,7 @@ import java.time.LocalDate;
 public class ReservationInfo {
 
     private Long id;
-    private String guestName;
+    private String email;
     private LocalDate startDate;
     private LocalDate endDate;
 

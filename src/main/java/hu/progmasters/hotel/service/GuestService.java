@@ -21,6 +21,7 @@ import java.util.Optional;
 public class GuestService {
     private GuestRepository guestRepository;
     private ModelMapper modelMapper;
+    private EmailService emailService;
 
     public GuestService(GuestRepository guestRepository, ModelMapper modelMapper) {
         this.guestRepository = guestRepository;

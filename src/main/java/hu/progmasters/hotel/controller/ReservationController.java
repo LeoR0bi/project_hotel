@@ -23,7 +23,7 @@ public class ReservationController {
     }
 
     @PostMapping
-    public ResponseEntity<ReservationInfo> saveReservation(@RequestBody ReservationCreateCommand command) {
+    public ResponseEntity<ReservationInfo> saveReservation(@Valid @RequestBody ReservationCreateCommand command) {
         log.info("Http request, POST /api/reservation command: " + command);
         ReservationInfo savedReseervation = reservationService.saveReservation(command);
         return new ResponseEntity<>(savedReseervation, HttpStatus.CREATED);
@@ -37,7 +37,7 @@ public class ReservationController {
     }
 
     @PutMapping("/{reservationId}")
-    public ResponseEntity<ReservationInfo> update(@PathVariable("reservationId") Long id,
+    public ResponseEntity<ReservationInfo> update(@PathVariable("reservationId") Integer id,
                                                   @Valid @RequestBody ReservationUpdate command) {
         log.info("Http request, PUT /api/reservation/{reservationId}" + command.toString() +
                 " with variable: " + id);
@@ -46,7 +46,7 @@ public class ReservationController {
     }
 
     @DeleteMapping("/{reservationId}")
-    public ResponseEntity<Void> delete(@PathVariable("reservationId") Long id) {
+    public ResponseEntity<Void> delete(@PathVariable("reservationId") Integer id) {
         log.info("Http request, DELETE /api/reservation/{reservationId} with variable: " + id);
         reservationService.delete(id);
         return new ResponseEntity<>(HttpStatus.OK);
