@@ -32,7 +32,8 @@ public class GuestCreateCommand {
     @Size(min = 1, max = 200)
     private String lastName;
 
-    @NotBlank(message = "must not be blank")
+    @NotBlank(message = "must not be null")
+//    @Pattern(regexp = "^[+][0-9]{1,3}[-][[(]{0,1}[0-9]+[-)\\s]{0,1}]*[0-9]{4}$")
     private String phoneNumber;
 
     @NotBlank(message = "must not be blank")

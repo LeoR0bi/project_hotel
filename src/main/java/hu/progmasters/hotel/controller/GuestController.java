@@ -1,7 +1,8 @@
 package hu.progmasters.hotel.controller;
 
 import hu.progmasters.hotel.dto.GuestCreateCommand;
-import hu.progmasters.hotel.dto.GuestInfoAfterRegistration;
+import hu.progmasters.hotel.dto.GuestInfo;
+import hu.progmasters.hotel.dto.GuestLoginCommand;
 import hu.progmasters.hotel.dto.GuestUpdateCommand;
 import hu.progmasters.hotel.service.GuestService;
 import lombok.extern.slf4j.Slf4j;
@@ -28,22 +29,24 @@ public class GuestController {
     }
 
     @PostMapping("/registration")
-    public ResponseEntity<GuestInfoAfterRegistration> saveGuestRegistration(@Valid @RequestBody GuestCreateCommand command) {
-        LOGGER.info("HTTP POST /api/guests, command: " + command.toString());
-        GuestInfoAfterRegistration saved = guestService.saveGuest(command);
-        return new ResponseEntity<>(saved, HttpStatus.CREATED);
+    public ResponseEntity<GuestInfo> saveGuestRegistration(@Valid @RequestBody GuestCreateCommand command) {
+        LOGGER.info("HTTP POST /api/guests/registration, command: " + command);
+        GuestInfo saveGuest = guestService.saveGuest(command);
+        return new ResponseEntity<>(saveGuest, HttpStatus.CREATED);
     }
 
-//    @GetMapping("sign_in")
-//    public ResponseEntity<GuestInfoAfterRegistration> signIn(@Valid @RequestBody String email, String password) {
-//
-//    }
+    @PostMapping("/login")
+    public ResponseEntity<GuestInfo> login(@Valid @RequestBody GuestLoginCommand command) {
+        LOGGER.info("HTTP POST /api/guests/login, command: " + command.toString());
+        GuestInfo info = guestService.loginGuest(command);
+        return new ResponseEntity<>(info, HttpStatus.OK);
+    }
 
     @PutMapping("/update/{guestId}")
-    public ResponseEntity<GuestInfoAfterRegistration> modifyGuestData(@PathVariable("guestId") Integer guestID,
-                                                                      @Valid @RequestBody GuestUpdateCommand command) {
-        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID + " data with: " + command);
-        GuestInfoAfterRegistration updatedGuestData = guestService.updateGuestData(guestID, command);
+    public ResponseEntity<GuestInfo> modifyGuestData(@PathVariable("guestId") Integer guestID,
+                                                     @Valid @RequestBody GuestUpdateCommand command) {
+        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID + " data with: " + command.toString());
+        GuestInfo updatedGuestData = guestService.updateGuestData(guestID, command);
         return new ResponseEntity<>(updatedGuestData, HttpStatus.OK);
     }
 

@@ -38,12 +38,13 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(ReservationNotFoundException.class)
-    public ResponseEntity<List<ValidationError>> handleBeeNotFound(ReservationNotFoundException exception) {
+    public ResponseEntity<List<ValidationError>> handleReservationNotFound(ReservationNotFoundException exception) {
         ValidationError validationError = new ValidationError("reservationId",
                 "Reservation not found by id: " + exception.getId());
         return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(RoomNotFoundException.class)
     public ResponseEntity<List<ValidationError>> handleRoomNotFound(RoomNotFoundException exception) {
         ValidationError validationError = new ValidationError("roomId",
                 "Room not found with id: " + exception.getRoomId());
@@ -54,6 +55,31 @@ public class GlobalExceptionHandler {
     public ResponseEntity<List<ValidationError>> handleReservationAlreadyPresent() {
         return new ResponseEntity<>(
                 List.of(new ValidationError("reservation", "Reservation already present.")),
+                HttpStatus.BAD_REQUEST);
+    }
+
+
+    @ExceptionHandler(GuestNotFoundByEmailException.class)
+    public ResponseEntity<List<ValidationError>> handleGuestNotFoundByEmail(GuestNotFoundByEmailException exception) {
+        return new ResponseEntity<>(
+                List.of(new ValidationError("email", "no guest found with this email address: "
+                        + exception.getEmail())),
+                HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(GuestNotFoundByIdException.class)
+    public ResponseEntity<List<ValidationError>> handleGuestNotFoundById(GuestNotFoundByIdException exception) {
+        return new ResponseEntity<>(
+                List.of(new ValidationError("guestId", "no guest found with id: "
+                        + exception.getGuestId())),
+                HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(EmailAddressAlreadyExistsExceprion.class)
+    public ResponseEntity<List<ValidationError>> handleEmailAddressAlreadyExists(EmailAddressAlreadyExistsExceprion exception) {
+        return new ResponseEntity<>(
+                List.of(new ValidationError("email", "this email address already exists"
+                        + exception.getEmail())),
                 HttpStatus.BAD_REQUEST);
     }
 }

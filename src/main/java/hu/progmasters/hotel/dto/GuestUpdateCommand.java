@@ -23,10 +23,8 @@ public class GuestUpdateCommand {
     @Size(min = 1, max = 200)
     private String lastName;
 
-    @NotNull(message = "must not be null")
-    @Min(1)
-    @Max(30)
-    private Integer phoneNumber;
+    @NotBlank(message = "must not be blank")
+    private String phoneNumber;
 
     @NotBlank(message = "must not be blank")
     @Size(max = 200)

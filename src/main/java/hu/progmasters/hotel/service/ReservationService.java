@@ -1,6 +1,8 @@
 package hu.progmasters.hotel.service;
 
+import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.domain.Reservation;
+import hu.progmasters.hotel.domain.Room;
 import hu.progmasters.hotel.dto.ReservationCreateCommand;
 import hu.progmasters.hotel.dto.ReservationInfo;
 import hu.progmasters.hotel.dto.ReservationUpdateCommand;
@@ -50,14 +52,21 @@ public class ReservationService {
 
     public void deleteReservation(Integer id) {
         Reservation reservation = findReservationById(id);
-        emailService.notifyUser(findReservationById(id).getEmail(),"Reservation has been deleted", "We sorry, that yours reservation deleted.");
+        emailService.notifyUser(findReservationById(id).getEmail(), "Reservation has been deleted", "We sorry, that yours reservation deleted.");
         reservationRepository.delete(reservation);
     }
 
     public ReservationInfo saveReservation(ReservationCreateCommand command) {
+        Room room = roomService.findRoomById(command.getRoomId());
+        Guest guest = guestService.findGuestById(command.getGuestId());
         List<RoomInfo> roomInfos = roomService.listRooms();
         checkReservation(roomInfos, command);
-        Reservation reservationToSave = modelMapper.map(command, Reservation.class);
+        Reservation reservationToSave = new Reservation();
+        reservationToSave.setEmail(command.getEmail());
+        reservationToSave.setStartDate(command.getStartDate());
+        reservationToSave.setEndDate(command.getEndDate());
+        reservationToSave.setRoom(room);
+        reservationToSave.setGuest(guest);
         Reservation saved = reservationRepository.saveReservation(reservationToSave);
         emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us!"+ "\nArrival: "+ command.getStartDate());
         return modelMapper.map(saved, ReservationInfo.class);

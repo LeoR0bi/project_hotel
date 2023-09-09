@@ -16,7 +16,8 @@ Content-Type: application/json
 #Accept: application/json
 #
 ####
-POST http://localhost:8080/api/reservation/reservation
+
+POST http://localhost:8080/api/reservation
 Content-Type: application/json
 
 {
@@ -27,19 +28,33 @@ Content-Type: application/json
 
 ####
 
-DELETE http://localhost:8080/api/reservation/2
-Content-Type: application/json
+#POST http://localhost:8080//api/rooms
+#Content-Type: application/json
+#
+#{
+#  "name": "Double bed",
+#  "numberOfBeds": "2",
+#  "pricePerNight": "123",
+#  "description": "Renovated"
+#}
 
-####
+###
+#GET http://localhost:8080/api/hive
+#Accept: application/json
+
+#DELETE http://localhost:8080/api/reservation/2
+#Content-Type: application/json
+#
+#####
 PUT http://localhost:8080/api/guests/update/1
 Content-Type: application/json
 
 {
 "email": "helyesvagy@email.hu",
   "password": "ddhhhhhhddddd445",
-  "firstName": "fvfvf",
-  "lastName": "fvbfbfb",
+  "firstName": "Gabor",
+  "lastName": "Nagy",
   "phoneNumber": 36301234567,
-  "address": "1171Budapest",
+  "address":"1171 Budapest",
   "birthDate": "1988-10-12"
 }
