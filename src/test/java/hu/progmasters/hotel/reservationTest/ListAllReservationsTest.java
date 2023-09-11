@@ -14,6 +14,7 @@ import javax.persistence.EntityManager;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -37,7 +38,7 @@ public class ListAllReservationsTest {
 
     @Test
     void testListAllReservationsSuccessful() throws Exception {
-        saveTestReservationData();
+        saveTestReservationDatas();
         mockMvc.perform(get("/api/reservation")
                         .accept(MediaType.APPLICATION_JSON_VALUE))
                 .andExpect(status().isOk())
@@ -47,19 +48,12 @@ public class ListAllReservationsTest {
                 .andExpect(jsonPath("$[3].email", is("otheremailaddress@gmail.com")));
     }
 
-    private void saveTestReservationData() {
+    private void saveTestReservationDatas() {
         entityManager.createNativeQuery(
-                "INSERT INTO reservation (email, start_date, end_date) VALUES " +
-                        "('myname@gmail.com', '2023-10-13', '2023-10-29'); ").executeUpdate();
-        entityManager.createNativeQuery(
-                "INSERT INTO reservation (email, start_date, end_date) VALUES " +
-                        "('example@email.com', '2023-11-01', '2023-11-11'); ").executeUpdate();
-        entityManager.createNativeQuery(
-
-                "INSERT INTO reservation (email, start_date, end_date) VALUES " +
-                        "('myemail@gmail.com', '2023-11-15', '2023-11-30'); ").executeUpdate();
-        entityManager.createNativeQuery(
-                "INSERT INTO reservation (email, start_date, end_date) VALUES " +
-                        "('otheremailaddress@gmail.com', '2023-12-03', '2023-12-18');").executeUpdate();
+                        "INSERT INTO reservation (email, start_date, end_date) VALUES ('myname@gmail.com', '2023-10-13', '2023-10-29'); " +
+                                "INSERT INTO reservation (email, start_date, end_date) VALUES ('example@gmail.com', '2023-11-01', '2023-11-11'); " +
+                                "INSERT INTO reservation (email, start_date, end_date) VALUES ('myemail@gmail.com', '2023-11-15', '2023-11-30'); " +
+                                "INSERT INTO reservation (email, start_date, end_date) VALUES ('otheremailaddress@gmail.com', '2023-12-03', '2023-12-18');")
+                .executeUpdate();
     }
 }
