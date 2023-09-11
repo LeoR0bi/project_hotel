@@ -25,8 +25,8 @@ public class ReservationController {
     @PostMapping
     public ResponseEntity<ReservationInfo> saveReservation(@Valid @RequestBody ReservationCreateCommand command) {
         log.info("Http request, POST /api/reservation command: " + command.toString());
-        ReservationInfo savedReseervation = reservationService.saveReservation(command);
-        return new ResponseEntity<>(savedReseervation, HttpStatus.CREATED);
+        ReservationInfo savedReservation = reservationService.saveReservation(command);
+        return new ResponseEntity<>(savedReservation, HttpStatus.CREATED);
     }
 
     @GetMapping
