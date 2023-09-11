@@ -75,8 +75,8 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler(EmailAddressAlreadyExistsExceprion.class)
-    public ResponseEntity<List<ValidationError>> handleEmailAddressAlreadyExists(EmailAddressAlreadyExistsExceprion exception) {
+    @ExceptionHandler(EmailAddressAlreadyExistsException.class)
+    public ResponseEntity<List<ValidationError>> handleEmailAddressAlreadyExists(EmailAddressAlreadyExistsException exception) {
         return new ResponseEntity<>(
                 List.of(new ValidationError("email", "this email address already exists"
                         + exception.getEmail())),
