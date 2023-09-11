@@ -1,0 +1,50 @@
+package hu.progmasters.hotel.reservationTest;
+
+import hu.progmasters.hotel.dto.ReservationCreateCommand;
+import hu.progmasters.hotel.dto.ReservationInfo;
+import hu.progmasters.hotel.dto.RoomInfo;
+import hu.progmasters.hotel.service.ReservationService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.hamcrest.Matchers.is;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+@Transactional
+public class ReservationSaveTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void saveReservationSuccessfulTest() throws Exception {
+        String inputCommand = "{\n" +
+                "    \"email\": \"example@mail.hu\",\n" +
+                "    \"startDate\": \"2023-11-13\",\n" +
+                "    \"endDate\": \"2023-11-23\",\n" +
+                "}";
+        mockMvc.perform(post("/api/reservation")
+                        .contentType(MediaType.valueOf(MediaType.APPLICATION_JSON_VALUE))
+                        .content(inputCommand))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id", is(1)))
+                .andExpect(jsonPath("$.email", is("example@mail.hu")))
+                .andExpect(jsonPath("$.startDate", is("2023-11-13")))
+                .andExpect(jsonPath("$.endDate", is("2023-11-23")));
+    }
+}
