@@ -1,5 +1,9 @@
 package hu.progmasters.hotel.reservationTest;
 
+import hu.progmasters.hotel.dto.ReservationCreateCommand;
+import hu.progmasters.hotel.dto.ReservationInfo;
+import hu.progmasters.hotel.dto.RoomInfo;
+import hu.progmasters.hotel.service.ReservationService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -9,7 +13,9 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.EntityManager;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import javax.persistence.EntityManager;
 
 import static org.hamcrest.Matchers.is;
@@ -31,37 +37,11 @@ public class ReservationSaveTest {
 
     @Test
     void saveReservationSuccessfulTest() throws Exception {
-        saveTestReservations();
-        String inputCommand = "{\n" +
-                "    \"email\":\"testemailaddress@mail.hu\",\n" +
-    @Autowired
-    private EntityManager entityManager;
-
-    @Test
-    void saveReservationSuccessfulTest() throws Exception {
 //        saveTestReservations();
         String inputCommand = "{\n" +
                 "    \"email\": \"testemailaddress@mail.hu\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
                 "    \"endDate\": \"2023-11-23\",\n" +
-                "}";
-        mockMvc.perform(post("/api/reservation")
-                        .contentType(MediaType.APPLICATION_JSON_VALUE)
-                        .content(inputCommand))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id", is(1)))
-                .andExpect(jsonPath("$.email", is("testemailaddress@mail.hu")))
-                .andExpect(jsonPath("$.startDate", is("2023-11-13")))
-                .andExpect(jsonPath("$.endDate", is("2023-11-23")));
-    }
-
-    @Test
-    void testEmailBlank() throws Exception {
-        saveTestReservations();
-        String inputCommand = "{\n" +
-//                "    \"email\": \"\",\n" +
-                "    \"startDate\":\"2023-11-13\",\n" +
-                "    \"endDate\":\"2023-11-23\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
