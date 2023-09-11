@@ -15,7 +15,6 @@ public class GuestCreateCommand {
 
 
     @NotBlank(message = "must not be blank")
-//    @Size(min = 3, max = 200)
     @Email
     @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
     private String email;
