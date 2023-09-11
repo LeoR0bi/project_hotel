@@ -69,7 +69,6 @@ public class GuestService {
 
     public GuestInfo loginGuest(GuestLoginCommand command) {
         Guest toLogin = findGuestByEmail(command.getEmail());
-        //TODO finish login
         return modelMapper.map(toLogin, GuestInfo.class);
     }
 
