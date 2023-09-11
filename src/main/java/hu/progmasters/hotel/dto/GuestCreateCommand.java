@@ -20,9 +20,16 @@ public class GuestCreateCommand {
     @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
     private String email;
 
+
     @NotBlank(message = "must not be blank")
-    @Size(min = 8, max = 50)
+    @Pattern(regexp= "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#_?!@$%^&*-]).{8,}$")
     private String password;
+
+//Has minimum 8 characters in length. Adjust it by modifying {8,}
+//At least one uppercase English letter. You can remove this condition by removing (?=.*?[A-Z])
+//At least one lowercase English letter.  You can remove this condition by removing (?=.*?[a-z])
+//At least one digit. You can remove this condition by removing (?=.*?[0-9])
+//At least one special character,  You can remove this condition by removing (?=.*?[#?!@$%^&*-])
 
     @NotBlank(message = "must not be blank")
     @Size(min = 1, max = 200)
