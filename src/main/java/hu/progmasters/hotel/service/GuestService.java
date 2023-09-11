@@ -5,7 +5,7 @@ import hu.progmasters.hotel.dto.GuestCreateCommand;
 import hu.progmasters.hotel.dto.GuestInfo;
 import hu.progmasters.hotel.dto.GuestLoginCommand;
 import hu.progmasters.hotel.dto.GuestUpdateCommand;
-import hu.progmasters.hotel.exception.EmailAddressAlreadyExistsExceprion;
+import hu.progmasters.hotel.exception.EmailAddressAlreadyExistsException;
 import hu.progmasters.hotel.exception.GuestNotFoundByEmailException;
 import hu.progmasters.hotel.exception.GuestNotFoundByIdException;
 import hu.progmasters.hotel.repository.GuestRepository;
@@ -31,21 +31,16 @@ public class GuestService {
     }
 
     public GuestInfo saveGuest(GuestCreateCommand command) {
-        if (isEmailExists(command.getEmail())) {
-            throw new EmailAddressAlreadyExistsExceprion(command.getEmail());
+        Optional<Guest> registrationEmail = guestRepository.findByEmail(command.getEmail());
+        boolean isEmailAlreadyExists = registrationEmail.equals(command.getEmail());
+        if (isEmailAlreadyExists) {
+            throw new EmailAddressAlreadyExistsException(command.getEmail());
         } else {
             Guest guestToSave = modelMapper.map(command, Guest.class);
             Guest savedGuest = guestRepository.save(guestToSave);
             emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!");
             return modelMapper.map(savedGuest, GuestInfo.class);
         }
-    }
-
-    private boolean isEmailExists(String email) {
-        boolean result = false;
-//        String email
-        //TODO
-        return result;
     }
 
     private List<Guest> getGuestList() {
