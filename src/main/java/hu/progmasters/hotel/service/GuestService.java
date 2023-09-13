@@ -38,7 +38,7 @@ public class GuestService {
 //        } else {
             Guest guestToSave = modelMapper.map(command, Guest.class);
             Guest savedGuest = guestRepository.save(guestToSave);
-            emailService.notifyUser(command.getEmail(), "Save guest", "Congratulástion " + command.getFirstName() + "! Your registration was successful!");
+            emailService.notifyUser(command.getEmail(), "Save guest", "Congratulation " + command.getFirstName() + "! Your registration was successful!");
             return modelMapper.map(savedGuest, GuestInfo.class);
 //        }
     }
