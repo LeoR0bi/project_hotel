@@ -68,4 +68,10 @@ public class RoomService {
     public RoomInfo findById(Integer id) {
         return modelMapper.map(findRoomById(id), RoomInfo.class);
     }
+
+    public RoomInfo update(Integer id, RoomCreateCommand command) {
+        Room toUpdate = findRoomById(id);
+        modelMapper.map(command, toUpdate);
+        return modelMapper.map(toUpdate, RoomInfo.class);
+    }
 }

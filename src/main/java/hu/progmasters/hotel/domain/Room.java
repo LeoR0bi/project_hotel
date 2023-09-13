@@ -20,6 +20,8 @@ import java.util.List;
 @Data
 public class Room {
 
+
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
