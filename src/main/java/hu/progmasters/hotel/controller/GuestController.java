@@ -1,6 +1,7 @@
 package hu.progmasters.hotel.controller;
 
 import com.lowagie.text.DocumentException;
+import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.dto.GuestCreateCommand;
 import hu.progmasters.hotel.dto.GuestInfo;
 import hu.progmasters.hotel.dto.GuestLoginCommand;
@@ -10,6 +11,7 @@ import hu.progmasters.hotel.service.UserPDFExporter;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -68,8 +70,15 @@ public class GuestController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
+
     @GetMapping("/listGuests") //Admin role
     public ResponseEntity<List<GuestInfo>> listAllGuests(){
+        LOGGER.info("Http request, GET /api/guests/listGuests");
+        List<GuestInfo> guestInfos = guestService.listGuests();
+        return new ResponseEntity<>(guestInfos, HttpStatus.OK);
+    }
+    @GetMapping("/listGuests") //Admin role
+    public ResponseEntity<List<GuestInfo>> listAllGuests() {
         LOGGER.info("Http request, GET /api/guests/listGuests");
         List<GuestInfo> guestInfos = guestService.listGuests();
         return new ResponseEntity<>(guestInfos, HttpStatus.OK);
