@@ -37,7 +37,7 @@ public class ReservationSaveTest {
 
     @Test
     void saveReservationSuccessfulTest() throws Exception {
-//        saveTestReservations();
+        saveTestReservations();
         String inputCommand = "{\n" +
                 "    \"email\": \"testemailaddress@mail.hu\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
@@ -66,7 +66,7 @@ public class ReservationSaveTest {
                         .content(inputCommand))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(1)))
-                .andExpect(jsonPath("$.email", is("example@mail.hu")))
+                .andExpect(jsonPath("$.email", is("testemailaddress@mail.hu")))
                 .andExpect(jsonPath("$.startDate", is("2023-11-13")))
                 .andExpect(jsonPath("$.endDate", is("2023-11-23")));
     }
