@@ -7,7 +7,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.EntityManager;
 
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -17,18 +18,19 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
-@Transactional
 public class GuestRegistrationTest {
 
     @Autowired
     private MockMvc mockMvc;
 
+    @Autowired
+    private EntityManager entityManager;
 
     @Test
     void test_saveGuestSuccessful() throws Exception {
         String inputCommand = "{\n" +
                 "    \"email\": \"jules.elise@email.hu\",\n" +
-                "    \"password\": 123456789\n" +
+                "    \"password\": Pipi6_890\n" +
                 "   \"firstName\": Jules\n" +
                 "   \"lastName\": Elise\n" +
                 "   \"phoneNumber\": +36301234567\n" +
@@ -43,7 +45,7 @@ public class GuestRegistrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(1)))
                 .andExpect(jsonPath("$.email", is("jules.elise@email.hu")))
-//                .andExpect(jsonPath("$.password", is("123456789")))
+//                .andExpect(jsonPath("$.password", is("Pipi6_890")))
                 .andExpect(jsonPath("$.firstName", is("Jules")))
                 .andExpect(jsonPath("$.lastName", is("Elise")))
                 .andExpect(jsonPath("$.phoneNumber", is("+36301234567")))
@@ -51,4 +53,10 @@ public class GuestRegistrationTest {
                 .andExpect(jsonPath("$.birthDate", is("1989.06.16")));
     }
 
+    private void saveTestGuest() {
+        entityManager.createNativeQuery(
+                        "INSERT INTO guest (email, password, firstName, lastName, phoneNumber, address, birthDate) " +
+                                "VALUES ('jules.elise@email.hu', '2023-11-12', '2023-11-24'); ")
+                .executeUpdate();
+    }
 }
