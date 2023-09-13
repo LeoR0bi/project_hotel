@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping("api/guests")
@@ -30,7 +31,7 @@ public class GuestController {
 
     @PostMapping("/registration")
     public ResponseEntity<GuestInfo> saveGuestRegistration(@Valid @RequestBody GuestCreateCommand command) {
-        LOGGER.info("HTTP POST /api/guests/registration, command: " + command);
+        LOGGER.info("HTTP POST /api/guests/registration, command: " + command.toString());
         GuestInfo saveGuest = guestService.saveGuest(command);
         return new ResponseEntity<>(saveGuest, HttpStatus.CREATED);
     }
@@ -58,4 +59,10 @@ public class GuestController {
     }
 
 
+    @GetMapping("/listGuests") //Admin role
+    public ResponseEntity<List<GuestInfo>> listAllGuests(){
+        LOGGER.info("Http request, GET /api/guests/listGuests");
+        List<GuestInfo> guestInfos = guestService.listGuests();
+        return new ResponseEntity<>(guestInfos, HttpStatus.OK);
+    }
 }

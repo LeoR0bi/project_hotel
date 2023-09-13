@@ -5,7 +5,7 @@ import hu.progmasters.hotel.dto.GuestCreateCommand;
 import hu.progmasters.hotel.dto.GuestInfo;
 import hu.progmasters.hotel.dto.GuestLoginCommand;
 import hu.progmasters.hotel.dto.GuestUpdateCommand;
-import hu.progmasters.hotel.exception.EmailAddressAlreadyExistsExceprion;
+import hu.progmasters.hotel.exception.EmailAddressAlreadyExistsException;
 import hu.progmasters.hotel.exception.GuestNotFoundByEmailException;
 import hu.progmasters.hotel.exception.GuestNotFoundByIdException;
 import hu.progmasters.hotel.repository.GuestRepository;
@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -30,24 +31,16 @@ public class GuestService {
     }
 
     public GuestInfo saveGuest(GuestCreateCommand command) {
-        if (isEmailExists(command.getEmail())) {
-            throw new EmailAddressAlreadyExistsExceprion(command.getEmail());
-        } else {
+//        Optional<Guest> registrationEmail = guestRepository.findByEmail(command.getEmail());
+//        boolean isEmailAlreadyExists = registrationEmail.equals(command.getEmail());
+//        if (isEmailAlreadyExists) {
+//            throw new EmailAddressAlreadyExistsException(command.getEmail());
+//        } else {
             Guest guestToSave = modelMapper.map(command, Guest.class);
             Guest savedGuest = guestRepository.save(guestToSave);
+            emailService.notifyUser(command.getEmail(), "Save guest", "Congratulástion " + command.getFirstName() + "! Your registration was successful!");
             return modelMapper.map(savedGuest, GuestInfo.class);
-        }
-    }
-
-    private boolean isEmailExists(String email) {
-        boolean result = false;
-//        String email
-        //TODO
-        return result;
-    }
-
-    private List<Guest> getGuestList() {
-        return guestRepository.getAllGuests();
+//        }
     }
 
     public GuestInfo updateGuestData(Integer guestID, GuestUpdateCommand command) {
@@ -72,17 +65,22 @@ public class GuestService {
 
     public GuestInfo loginGuest(GuestLoginCommand command) {
         Guest toLogin = findGuestByEmail(command.getEmail());
-        //TODO finish login
         return modelMapper.map(toLogin, GuestInfo.class);
     }
 
     private Guest findGuestByEmail(String email) {
 
-            Optional<Guest> guestOptional = guestRepository.findByEmail(email);
-            if (guestOptional.isEmpty()) {
-                throw new GuestNotFoundByEmailException(email);
-            }
-            return guestOptional.get();
+        Optional<Guest> guestOptional = guestRepository.findByEmail(email);
+        if (guestOptional.isEmpty()) {
+            throw new GuestNotFoundByEmailException(email);
+        }
+        return guestOptional.get();
 
+    }
+
+    public List<GuestInfo> listGuests() {
+        return guestRepository.getAllGuests().stream()
+                .map(guest -> modelMapper.map(guest, GuestInfo.class))
+                .collect(Collectors.toList());
     }
 }
