@@ -31,16 +31,16 @@ public class GuestService {
     }
 
     public GuestInfo saveGuest(GuestCreateCommand command) {
-        Optional<Guest> registrationEmail = guestRepository.findByEmail(command.getEmail());
+//        Optional<Guest> registrationEmail = guestRepository.findByEmail(command.getEmail());
 //        boolean isEmailAlreadyExists = registrationEmail.equals(command.getEmail());
-        if (registrationEmail.isPresent()) {
-            throw new EmailAddressAlreadyExistsException(command.getEmail());
-        } else {
+//        if (isEmailAlreadyExists) {
+//            throw new EmailAddressAlreadyExistsException(command.getEmail());
+//        } else {
             Guest guestToSave = modelMapper.map(command, Guest.class);
             Guest savedGuest = guestRepository.save(guestToSave);
-            emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!");
+            emailService.notifyUser(command.getEmail(), "Save guest", "Congratulation " + command.getFirstName() + "! Your registration was successful!");
             return modelMapper.map(savedGuest, GuestInfo.class);
-        }
+//        }
     }
 
     public GuestInfo updateGuestData(Integer guestID, GuestUpdateCommand command) {
