@@ -34,12 +34,12 @@ public class GuestService {
     public GuestInfo saveGuest(GuestCreateCommand command) {
         Optional<Guest> registrationEmail = guestRepository.findByEmail(command.getEmail());
         boolean isEmailAlreadyExists = registrationEmail.equals(command.getEmail());
-        if (isEmailAlreadyExists) {
+        if (registrationEmail.isPresent()) {
             throw new EmailAddressAlreadyExistsException(command.getEmail());
         } else {
             Guest guestToSave = modelMapper.map(command, Guest.class);
             Guest savedGuest = guestRepository.save(guestToSave);
-            emailService.notifyUser(command.getEmail(), "Save guest", "Congratulástion " + command.getFirstName() + "! Your registration was successful!");
+            emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!");
             return modelMapper.map(savedGuest, GuestInfo.class);
         }
     }
