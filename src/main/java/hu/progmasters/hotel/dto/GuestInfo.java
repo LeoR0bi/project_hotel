@@ -5,11 +5,13 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class GuestInfo {
+
 
     private String email;
 
@@ -22,5 +24,5 @@ public class GuestInfo {
     private String address;
 
     private LocalDate birthDate;
-//    private List<ReservationInfo> reservations;
+    private List<ReservationInfo> reservations;
 }

@@ -21,7 +21,6 @@ public class GuestRepository {
     }
 
     public Optional<Guest> findById(Integer id) {
-
         return Optional.ofNullable(entityManager.find(Guest.class, id));
     }
 
@@ -37,4 +36,5 @@ public class GuestRepository {
         return entityManager.createQuery("select g from Guest g", Guest.class)
                 .getResultList();
     }
+
 }
