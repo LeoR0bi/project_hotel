@@ -7,6 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 
@@ -32,13 +33,13 @@ public class GuestRegistrationTest {
         String inputCommand = "{\n" +
                 "    \"email\": \"jules.elise@email.hu\",\n" +
                 "    \"password\": Pipi6_890\n" +
-                "   \"firstName\": Jules\n" +
-                "   \"lastName\": Elise\n" +
-                "   \"phoneNumber\": +36301234567\n" +
+                "   \"first_name\": Jules\n" +
+                "   \"last_name\": Elise\n" +
+                "   \"phone_number\": +36301234567\n" +
                 "   \"address\": Budapest\n" +
-                "   \"birthDate\": 1989.06.16\n" +
+                "   \"birth_nate\": 1989-06-16\n" +
                 "}";
-
+        saveTestGuest();
         mockMvc.perform(post("/api/guests/registration")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(inputCommand)
@@ -46,7 +47,7 @@ public class GuestRegistrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(1)))
                 .andExpect(jsonPath("$.email", is("jules.elise@email.hu")))
-//                .andExpect(jsonPath("$.password", is("Pipi6_890")))
+                .andExpect(jsonPath("$.password", is("Pipi6_890")))
                 .andExpect(jsonPath("$.firstName", is("Jules")))
                 .andExpect(jsonPath("$.lastName", is("Elise")))
                 .andExpect(jsonPath("$.phoneNumber", is("+36301234567")))
@@ -77,9 +78,8 @@ public class GuestRegistrationTest {
 
     private void saveTestGuest() {
         entityManager.createNativeQuery(
-                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, birth_date) " +
-                                "VALUES ('jules.elise@email.hu', 'Pipi6_890', 'Jules', 'Elise', '+36301234567', " +
-                                "'Budapest', '1989-06-16'); ")
+                        "INSERT INTO guest (email, password, firstName, lastName, phoneNumber, address, birthDate) " +
+                                "VALUES ('jules.elise@email.hu', '2023-11-12', '2023-11-24'); ")
                 .executeUpdate();
     }
 }
