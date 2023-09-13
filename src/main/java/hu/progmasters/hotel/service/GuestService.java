@@ -11,8 +11,6 @@ import hu.progmasters.hotel.exception.GuestNotFoundByEmailException;
 import hu.progmasters.hotel.exception.GuestNotFoundByIdException;
 import hu.progmasters.hotel.repository.GuestRepository;
 import org.modelmapper.ModelMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,6 +24,7 @@ public class GuestService {
     private GuestRepository guestRepository;
     private ModelMapper modelMapper;
     private EmailService emailService;
+
     public GuestService(GuestRepository guestRepository, ModelMapper modelMapper, EmailService emailService) {
         this.guestRepository = guestRepository;
         this.modelMapper = modelMapper;
@@ -33,11 +32,11 @@ public class GuestService {
     }
 
     public GuestInfo saveGuest(GuestCreateCommand command) {
-//        Optional<Guest> registrationEmail = guestRepository.findByEmail(command.getEmail());
-//        boolean isEmailAlreadyExists = registrationEmail.equals(command.getEmail());
-//        if (isEmailAlreadyExists) {
-//            throw new EmailAddressAlreadyExistsException(command.getEmail());
-//        } else {
+        Optional<Guest> registrationEmail = guestRepository.findByEmail(command.getEmail());
+        boolean isEmailAlreadyExists = registrationEmail.equals(command.getEmail());
+        if (isEmailAlreadyExists) {
+            throw new EmailAddressAlreadyExistsException(command.getEmail());
+        } else {
             Guest guestToSave = modelMapper.map(command, Guest.class);
             Guest savedGuest = guestRepository.save(guestToSave);
             emailService.notifyUser(command.getEmail(), "Save guest", "Congratulástion " + command.getFirstName() + "! Your registration was successful!");
