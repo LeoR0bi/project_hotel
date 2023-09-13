@@ -7,6 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 
@@ -20,6 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+@Transactional
 public class GuestRegistrationTest {
 
     @Autowired
@@ -33,11 +35,11 @@ public class GuestRegistrationTest {
         String inputCommand = "{\n" +
                 "    \"email\": \"jules.elise@email.hu\",\n" +
                 "    \"password\": Pipi6_890\n" +
-                "   \"firstName\": Jules\n" +
-                "   \"lastName\": Elise\n" +
-                "   \"phoneNumber\": +36301234567\n" +
+                "   \"first_name\": Jules\n" +
+                "   \"last_name\": Elise\n" +
+                "   \"phone_number\": +36301234567\n" +
                 "   \"address\": Budapest\n" +
-                "   \"birthDate\": 1989.06.16\n" +
+                "   \"birth_nate\": 1989-06-16\n" +
                 "}";
         mockMvc.perform(post("/api/guests/registration")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -54,10 +56,12 @@ public class GuestRegistrationTest {
                 .andExpect(jsonPath("$.birthDate", is("1989-06-16")));
     }
 
+
     private void saveTestGuest() {
         entityManager.createNativeQuery(
-                        "INSERT INTO guest (email, password, firstName, lastName, phoneNumber, address, birthDate) " +
-                                "VALUES ('jules.elise@email.hu', '2023-11-12', '2023-11-24'); ")
+                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, birth_date) " +
+                                "VALUES ('jules.elise@email.hu', 'Pipi6_890', 'Jules', 'Elise', '+36301234567', " +
+                                "'Budapest', '1989-06-16'); ")
                 .executeUpdate();
     }
 }
