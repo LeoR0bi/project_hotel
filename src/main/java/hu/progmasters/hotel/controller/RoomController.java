@@ -1,5 +1,7 @@
 package hu.progmasters.hotel.controller;
 
+import hu.progmasters.hotel.dto.ReservationInfo;
+import hu.progmasters.hotel.dto.ReservationUpdateCommand;
 import hu.progmasters.hotel.dto.RoomInfo;
 import hu.progmasters.hotel.dto.RoomCreateCommand;
 import hu.progmasters.hotel.service.RoomService;
@@ -57,5 +59,13 @@ public class RoomController {
         RoomInfo roomInfo = roomService.saveRoom(roomCreateCommand);
         return new ResponseEntity<>(roomInfo, HttpStatus.CREATED);
     }
-
+    @PutMapping("/update/{roomId}")
+    @Operation(summary = "Update a room")
+    @ApiResponse(responseCode = "200", description = "Room has been updated")
+    public ResponseEntity<RoomInfo> update(@PathVariable("roomId") Integer id,
+                                           @Valid @RequestBody RoomCreateCommand command) {
+        log.info("Http request, Put /api/room/{roomId}" + command.toString() + "with variable: " + id);
+        RoomInfo roomInfo = roomService.update(id, command);
+        return new ResponseEntity<>(roomInfo, HttpStatus.OK);
+    }
 }

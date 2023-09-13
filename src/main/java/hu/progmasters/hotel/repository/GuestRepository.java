@@ -36,4 +36,5 @@ public class GuestRepository {
         return entityManager.createQuery("select g from Guest g", Guest.class)
                 .getResultList();
     }
+
 }
