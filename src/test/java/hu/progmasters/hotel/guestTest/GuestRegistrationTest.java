@@ -19,6 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+@Transactional
 public class GuestRegistrationTest {
 
     @Autowired
@@ -46,7 +47,7 @@ public class GuestRegistrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(1)))
                 .andExpect(jsonPath("$.email", is("jules.elise@email.hu")))
-//                .andExpect(jsonPath("$.password", is("Pipi6_890")))
+                .andExpect(jsonPath("$.password", is("Pipi6_890")))
                 .andExpect(jsonPath("$.firstName", is("Jules")))
                 .andExpect(jsonPath("$.lastName", is("Elise")))
                 .andExpect(jsonPath("$.phoneNumber", is("+36301234567")))
@@ -73,6 +74,7 @@ public class GuestRegistrationTest {
                 .andExpect(jsonPath("$[0].field", is("name")))
                 .andExpect(jsonPath("$[0].errorMessage", is("must not be blank")));
     }
+
 
     private void saveTestGuest() {
         entityManager.createNativeQuery(
