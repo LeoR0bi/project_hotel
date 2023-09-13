@@ -1,0 +1,42 @@
+POST http://localhost:8080/api/rooms
+Content-Type: application/json
+
+  {
+    "name": "101",
+    "numberOfBeds": "2",
+    "pricePerNight": "19000",
+    "description": "Páros szoba"
+  }
+###
+
+GET http://localhost:8080/api/rooms/1
+Content-Type: application/json
+
+###
+
+DELETE http://localhost:8080/api/rooms/1
+Content-Type: application/json
+
+###
+
+PUT http://localhost:8080/api/rooms/update/15
+Content-Type: application/json
+
+{
+"name": "102",
+"numberOfBeds": "3",
+"pricePerNight": "25000",
+"description": "Kis családos szoba"
+}
+
+###
+
+PUT http://localhost:8080/api/rooms/update/1
+Content-Type: application/json
+
+{
+"name": "101",
+"numberOfBeds": "2",
+"pricePerNight": "19000",
+"description": "páros szoba"
+}
