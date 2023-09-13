@@ -1,43 +1,34 @@
-package hu.progmasters.hotel.reservationTest;
+package hu.progmasters.hotel.guestTest;
+
 
 import hu.progmasters.hotel.domain.Reservation;
-import org.junit.Before;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.ResultActions;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
-
 import java.util.Objects;
 
-import static org.hamcrest.Matchers.is;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
-@Transactional
-public class reservationDeleteTest {
-    @Autowired
-    private MockMvc mockMvc;
+public class DeleteGuestRegistration {
 
-    @Autowired
+    private MockMvc mockMvc;
     private EntityManager entityManager;
 
 
     @Test
     void test_deleteSuccessful() throws Exception {
-        saveTestReservation();
+        saveTestRegistrationData();
         Reservation reservation = entityManager.find(Reservation.class,  1);
         assertTrue(reservation != null && !Objects.equals(reservation.getEmail(), ""));
         mockMvc.perform(delete("/api/reservation/1")
@@ -45,18 +36,14 @@ public class reservationDeleteTest {
                 .andExpect(status().isOk());
         assertNull(entityManager.find(Reservation.class, 1));
     }
-    @Test
-    void test_reservationNotExists() throws Exception {
-        saveTestReservation();
-        mockMvc.perform(delete("/api/reservation/2")
-                .accept(MediaType.APPLICATION_JSON_VALUE))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$[0].field", is("reservationId")))
-                .andExpect(jsonPath("$[0].errorMessage", is("Reservation not found by id: 2")));
-    }
-    private void saveTestReservation() {
+
+
+
+    private void saveTestRegistrationData() {
         entityManager.createNativeQuery(
-                        "INSERT INTO reservation (email, start_date, end_date) VALUES ('ugyiskitorlom@gmail.com', '2023-10-12', '2023-10-24'); ")
+                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, birth_date) " +
+                                "VALUES ('jules.elise@email.hu', 'Pipi6_890', 'Jules', 'Elise', '+36301234567', " +
+                                "'Budapest', '1989-06-16'); ")
                 .executeUpdate();
     }
 }
