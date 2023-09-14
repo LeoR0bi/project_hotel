@@ -27,10 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Transactional
 public class DeleteGuestRegistrationTest {
 
-    @Autowired
     private MockMvc mockMvc;
-
-    @Autowired
     private EntityManager entityManager;
 
 
