@@ -20,7 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
-public class DeleteGuestRegistration {
+public class DeleteGuestRegistrationTest {
 
     private MockMvc mockMvc;
     private EntityManager entityManager;
