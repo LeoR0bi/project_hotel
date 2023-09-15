@@ -64,7 +64,7 @@ public class ListGuestsTest {
                 .executeUpdate();
 //        entityManager.createNativeQuery(
 //                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, birth_date) " +
-//                                "VALUES ('monica.geller.elise@email.hu', 'Monika_1234', 'Monica', 'Geller', '+36304326567', " +
+//                                "VALUES ('monica.geller@email.hu', 'Monika_1234', 'Monica', 'Geller', '+36304326567', " +
 //                                "'New York', '1982-01-16'); ")
 //                .executeUpdate();
 //        entityManager.createNativeQuery(
