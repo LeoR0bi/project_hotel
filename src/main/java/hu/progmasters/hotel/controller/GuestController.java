@@ -60,9 +60,9 @@ public class GuestController {
         return new ResponseEntity<>(updatedGuestData, HttpStatus.OK);
     }
 
-    @DeleteMapping("/{guestId}")
+    @DeleteMapping("/delete/{guestId}")
     public ResponseEntity<Void> deleteGuestById(@PathVariable("guestId") Integer guestId) {
-        LOGGER.info("HTTP DELETE /api/guests, delete guest: {}", guestId);
+        LOGGER.info("HTTP DELETE /api/guests/delete, delete guest: {}", guestId);
         guestService.deleteGuest(guestId);
         return new ResponseEntity<>(HttpStatus.OK);
     }
