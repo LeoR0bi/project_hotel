@@ -18,4 +18,5 @@ public class HotelCoderApplication {
         ModelMapper modelMapper = new ModelMapper();
         return modelMapper;
     }
+
 }

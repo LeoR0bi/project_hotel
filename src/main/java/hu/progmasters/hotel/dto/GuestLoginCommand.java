@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
-import javax.validation.constraints.Size;
+
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,6 +20,6 @@ public class GuestLoginCommand {
     private String email;
 
     @NotBlank(message = "must not be blank")
-    @Size(min = 8, max = 50)
+    @Pattern(regexp= "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#_?!@$%^&*-]).{8,}$")
     private String password;
 }

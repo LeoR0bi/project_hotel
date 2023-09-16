@@ -31,14 +31,14 @@ public class GuestController {
 
     @PostMapping("/registration")
     public ResponseEntity<GuestInfo> saveGuestRegistration(@Valid @RequestBody GuestCreateCommand command) {
-        LOGGER.info("HTTP POST /api/guests/registration, command: " + command.toString());
+        LOGGER.info("Http request, POST /api/guests/registration, command: " + command.toString());
         GuestInfo saveGuest = guestService.saveGuest(command);
         return new ResponseEntity<>(saveGuest, HttpStatus.CREATED);
     }
 
     @PostMapping("/login")
     public ResponseEntity<GuestInfo> login(@Valid @RequestBody GuestLoginCommand command) {
-        LOGGER.info("HTTP POST /api/guests/login, command: " + command.toString());
+        LOGGER.info("Http request, POST /api/guests/login, body: " + command.toString());
         GuestInfo info = guestService.loginGuest(command);
         return new ResponseEntity<>(info, HttpStatus.OK);
     }
@@ -46,14 +46,14 @@ public class GuestController {
     @PutMapping("/update/{guestId}")
     public ResponseEntity<GuestInfo> modifyGuestData(@PathVariable("guestId") Integer guestID,
                                                      @Valid @RequestBody GuestUpdateCommand command) {
-        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID + " data with: " + command.toString());
+        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID);
         GuestInfo updatedGuestData = guestService.updateGuestData(guestID, command);
         return new ResponseEntity<>(updatedGuestData, HttpStatus.OK);
     }
 
     @DeleteMapping("/{guestId}")
     public ResponseEntity<Void> deleteGuestById(@PathVariable("guestId") Integer guestId) {
-        LOGGER.info("HTTP DELETE /api/guests, delete guest: {}", guestId);
+        LOGGER.info("Http request, DELETE /api/guests, delete guest: {}", guestId);
         guestService.deleteGuest(guestId);
         return new ResponseEntity<>(HttpStatus.OK);
     }

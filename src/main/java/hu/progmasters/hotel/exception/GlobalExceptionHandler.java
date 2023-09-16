@@ -9,6 +9,8 @@ package hu.progmasters.hotel.exception;/*
  * Any dispute or claim arising out of the breach of these provisions shall be governed by and construed in accordance with the laws of Hungary.
  */
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -20,6 +22,8 @@ import java.util.stream.Collectors;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<List<ValidationError>> handleValidationError(MethodArgumentNotValidException exception) {
@@ -81,5 +85,12 @@ public class GlobalExceptionHandler {
                 List.of(new ValidationError("email", "this email address already exists"
                         + exception.getEmail())),
                 HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(WrongPasswordException.class)
+    public ResponseEntity<List<ValidationError>> handleWrongPassword(WrongPasswordException exception) {
+        logger.error("Wrong password ", exception);
+        ValidationError validationError = new ValidationError("password", "Wrong password, please try again!");
+        return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
     }
 }
