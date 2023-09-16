@@ -32,9 +32,9 @@ public class ReservationSaveTest {
     void saveReservationSuccessfulTest() throws Exception {
 //        saveTestReservations();
         String inputCommand = "{\n" +
-                "    \"email\": \"testemailaddress@mail.hu\",\n" +
-                "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\",\n" +
+                "    \"email\":\"testemailaddress@mail.hu\",\n" +
+                "    \"startDate\":\"2023-11-13\",\n" +
+                "    \"endDate\":\"2023-11-23\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -51,7 +51,7 @@ public class ReservationSaveTest {
         String inputCommand = "{\n" +
 //                "    \"email\": \"\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\",\n" +
+                "    \"endDate\": \"2023-11-23\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
