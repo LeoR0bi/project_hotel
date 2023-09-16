@@ -73,7 +73,7 @@ public class GuestController {
     }
 
     @GetMapping("/listGuests") //Admin role
-    public ResponseEntity<List<GuestInfo>> listAllGuests() {
+    public ResponseEntity<List<GuestInfo>> listAllGuests(){
         LOGGER.info("Http request, GET /api/guests/listGuests");
         List<GuestInfo> guestInfos = guestService.listGuests();
         return new ResponseEntity<>(guestInfos, HttpStatus.OK);

@@ -1,6 +1,5 @@
 package hu.progmasters.hotel.service;
 
-import hu.progmasters.hotel.controller.GuestController;
 import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.dto.GuestCreateCommand;
 import hu.progmasters.hotel.dto.GuestInfo;
@@ -33,7 +32,7 @@ public class GuestService {
 
     public GuestInfo saveGuest(GuestCreateCommand command) {
         Optional<Guest> registrationEmail = guestRepository.findByEmail(command.getEmail());
-        boolean isEmailAlreadyExists = registrationEmail.equals(command.getEmail());
+//        boolean isEmailAlreadyExists = registrationEmail.equals(command.getEmail());
         if (registrationEmail.isPresent()) {
             throw new EmailAddressAlreadyExistsException(command.getEmail());
         } else {
@@ -42,11 +41,6 @@ public class GuestService {
             emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!");
             return modelMapper.map(savedGuest, GuestInfo.class);
         }
-    }
-
-    private List<Guest> getGuestList() {
-        return guestRepository.getAllGuests();
-//        }
     }
 
     public GuestInfo updateGuestData(Integer guestID, GuestUpdateCommand command) {

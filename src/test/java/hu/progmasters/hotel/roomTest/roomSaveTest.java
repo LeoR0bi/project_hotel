@@ -47,8 +47,7 @@ public class roomSaveTest {
                 .andExpect(jsonPath("$.numberOfBeds", is(3)))
                 .andExpect(jsonPath("$.pricePerNight", is(30000)))
                 .andExpect(jsonPath("$.description", is("ajándék aqua park belépő")));
-//                .andExpect(jsonPath("$.reservationInfos", is(0)))
-
+//                .andExpect(jsonPath("$.reservationInfos", is(1)));
     }
 
     private void saveTestReservation() {
