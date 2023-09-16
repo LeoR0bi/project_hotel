@@ -1,42 +1,38 @@
+//Hotel szoba létrehozása
 POST http://localhost:8080/api/rooms
 Content-Type: application/json
 
   {
-    "name": "101",
+    "name": "401",
     "numberOfBeds": "2",
     "pricePerNight": "19000",
     "description": "Páros szoba"
   }
+
 ###
 
-GET http://localhost:8080/api/rooms/1
+// Hotel szoba lekérdezése "id" alapján
+GET http://localhost:8080/api/rooms/30
 Content-Type: application/json
 
 ###
 
-DELETE http://localhost:8080/api/rooms/1
-Content-Type: application/json
-
-###
-
-PUT http://localhost:8080/api/rooms/update/15
+//Hotel szoba "update"-elése "id" alapján
+PUT http://localhost:8080/api/rooms/update/30
 Content-Type: application/json
 
 {
-"name": "102",
-"numberOfBeds": "3",
-"pricePerNight": "25000",
-"description": "Kis családos szoba"
+"name": "666",
+"numberOfBeds": "10",
+"pricePerNight": "666666",
+"description": "Focicsapat szoba"
 }
 
 ###
 
-PUT http://localhost:8080/api/rooms/update/1
+// Hotel szoba törlése
+DELETE http://localhost:8080/api/rooms/30
 Content-Type: application/json
 
-{
-"name": "101",
-"numberOfBeds": "2",
-"pricePerNight": "19000",
-"description": "páros szoba"
-}
+###
+

@@ -14,14 +14,14 @@ import java.time.LocalDate;
 public class GuestCreateCommand {
 
 
+    @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
     @NotNull
     @Email
-    @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
     private String email;
 
 
-    @NotNull
     @Pattern(regexp = "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#_?!@$%^&*-]).{8,}$")
+    @NotNull
     private String password;
 
 //Has minimum 8 characters in length. Adjust it by modifying {8,}
@@ -38,8 +38,8 @@ public class GuestCreateCommand {
     @Size(min = 1, max = 200)
     private String lastName;
 
-    @NotNull
     @Pattern(regexp = "^\\+\\d{8,15}$")
+    @NotNull
     private String phoneNumber;
 
     @NotBlank(message = "must not be blank")
@@ -48,7 +48,6 @@ public class GuestCreateCommand {
 
     @NotNull(message = "must not be null")
     @Past
-    @DateTimeFormat
     private LocalDate birthDate;
 
 }
