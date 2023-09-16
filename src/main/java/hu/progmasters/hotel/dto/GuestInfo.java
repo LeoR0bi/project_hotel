@@ -12,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 public class GuestInfo {
 
-
+    private Integer id;
     private String email;
 
     private String password;
