@@ -7,6 +7,7 @@ import hu.progmasters.hotel.dto.GuestInfo;
 import hu.progmasters.hotel.dto.GuestLoginCommand;
 import hu.progmasters.hotel.dto.GuestUpdateCommand;
 import hu.progmasters.hotel.service.GuestService;
+import hu.progmasters.hotel.service.UserPDFExporter;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import hu.progmasters.hotel.service.UserPDFExporter;
