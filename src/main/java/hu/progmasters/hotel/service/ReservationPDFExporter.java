@@ -69,7 +69,7 @@ public class ReservationPDFExporter {
         font.setSize(12);
         font.setColor(Color.BLUE);
 
-        Paragraph p = new Paragraph("List of Users", font);
+        Paragraph p = new Paragraph("List of Reservation", font);
         p.setAlignment(Paragraph.ALIGN_CENTER);
 
         document.add(p);

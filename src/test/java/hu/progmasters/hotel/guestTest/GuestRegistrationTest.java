@@ -31,15 +31,14 @@ public class GuestRegistrationTest {
     @Test
     void test_saveGuestSuccessful() throws Exception {
         String inputCommand = "{\n" +
-                "    \"email\": \"jules.elise@email.hu\",\n" +
-                "    \"password\": Pipi6_890\n" +
-                "   \"first_name\": Jules\n" +
-                "   \"last_name\": Elise\n" +
-                "   \"phone_number\": +36301234567\n" +
+                "   \"email\": \"jules.elise@email.hu\",\n" +
+                "   \"password\": Pipi6_890\n" +
+                "   \"firstName\": Jules\n" +
+                "   \"lastName\": Elise\n" +
+                "   \"phoneNumber\": +36301234567\n" +
                 "   \"address\": Budapest\n" +
-                "   \"birth_nate\": 1989-06-16\n" +
+                "   \"birthDate\": 1989-06-16\"\n" +
                 "}";
-        saveTestGuest();
         mockMvc.perform(post("/api/guests/registration")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(inputCommand)
@@ -74,7 +73,6 @@ public class GuestRegistrationTest {
                 .andExpect(jsonPath("$[0].field", is("email")))
                 .andExpect(jsonPath("$[0].errorMessage", is("must be a well-formed email address")));
     }
-
 
     private void saveTestGuest() {
         entityManager.createNativeQuery(
