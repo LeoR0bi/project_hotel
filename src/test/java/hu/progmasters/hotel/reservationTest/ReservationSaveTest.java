@@ -30,14 +30,14 @@ public class ReservationSaveTest {
 
     @Test
     void saveReservationSuccessfulTest() throws Exception {
-        saveTestReservations();
+//        saveTestReservations();
         String inputCommand = "{\n" +
                 "    \"email\": \"testemailaddress@mail.hu\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\",\n" +
-                "    \"roomId\": \"1\",\n" +
-                "    \"guestId\": \"1\",\n" +
-                "}";
+                "    \"endDate\": \"2023-11-23\"}";
+//                "    \"roomId\": \"1\",\n" +
+//                "    \"guestId\": \"1\",\n" +
+
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.valueOf(MediaType.APPLICATION_JSON_VALUE))
                         .content(inputCommand))
@@ -50,7 +50,6 @@ public class ReservationSaveTest {
 
     @Test
     void testEmailBlank() throws Exception {
-        saveTestReservations();
         String inputCommand = "{\n" +
                 "    \"email\": \"              \",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
@@ -59,7 +58,7 @@ public class ReservationSaveTest {
                 "    \"guestId\": \"1\",\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
-                        .contentType(MediaType.valueOf(MediaType.APPLICATION_JSON_VALUE))
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(inputCommand))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$[0].field", is("email")))
