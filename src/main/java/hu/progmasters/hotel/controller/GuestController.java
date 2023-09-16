@@ -8,6 +8,8 @@ import hu.progmasters.hotel.dto.GuestLoginCommand;
 import hu.progmasters.hotel.dto.GuestUpdateCommand;
 import hu.progmasters.hotel.service.GuestService;
 import hu.progmasters.hotel.service.UserPDFExporter;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
 
 import org.slf4j.Logger;
@@ -16,13 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
-import java.io.IOException;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
 import java.util.List;
 
 @RestController
@@ -53,6 +49,8 @@ public class GuestController {
     }
 
     @PutMapping("/update/{guestId}")
+    @Operation(summary = "Update a guest's data")
+    @ApiResponse(responseCode = "200", description = "Guest's data has been updated")
     public ResponseEntity<GuestInfo> modifyGuestData(@PathVariable("guestId") Integer guestID,
                                                      @Valid @RequestBody GuestUpdateCommand command) {
         LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID + " data with: " + command.toString());
