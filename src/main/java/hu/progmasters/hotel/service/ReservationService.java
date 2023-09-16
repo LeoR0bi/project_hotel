@@ -1,10 +1,7 @@
 package hu.progmasters.hotel.service;
 
 import hu.progmasters.hotel.domain.Reservation;
-import hu.progmasters.hotel.dto.ReservationCreateCommand;
-import hu.progmasters.hotel.dto.ReservationInfo;
-import hu.progmasters.hotel.dto.ReservationUpdateCommand;
-import hu.progmasters.hotel.dto.RoomInfo;
+import hu.progmasters.hotel.dto.*;
 import hu.progmasters.hotel.exception.ReservationAlreadyPresentException;
 import hu.progmasters.hotel.exception.ReservationNotFoundException;
 import hu.progmasters.hotel.repository.ReservationRepository;

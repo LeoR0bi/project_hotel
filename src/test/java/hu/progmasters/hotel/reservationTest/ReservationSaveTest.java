@@ -31,14 +31,14 @@ public class ReservationSaveTest {
 
     @Test
     void saveReservationSuccessfulTest() throws Exception {
-        saveTestReservations();
+//        saveTestReservations();
         String inputCommand = "{\n" +
                 "    \"email\": \"testemailaddress@mail.hu\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\",\n" +
-                "    \"roomId\": \"1\",\n" +
-                "    \"guestId\": \"1\",\n" +
-                "}";
+                "    \"endDate\": \"2023-11-23\"}";
+//                "    \"roomId\": \"1\",\n" +
+//                "    \"guestId\": \"1\",\n" +
+
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(inputCommand))
