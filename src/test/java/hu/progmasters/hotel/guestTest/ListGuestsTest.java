@@ -62,11 +62,11 @@ public class ListGuestsTest {
                                 "VALUES ('jules.elise@email.hu', 'Pipi6_890', 'Jules', 'Elise', '+36301234567', " +
                                 "'Budapest', '1989-06-16'); ")
                 .executeUpdate();
-//        entityManager.createNativeQuery(
-//                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, birth_date) " +
-//                                "VALUES ('monica.geller@email.hu', 'Monika_1234', 'Monica', 'Geller', '+36304326567', " +
-//                                "'New York', '1982-01-16'); ")
-//                .executeUpdate();
+        entityManager.createNativeQuery(
+                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, birth_date) " +
+                                "VALUES ('monica.geller@email.hu', 'Monika_1234', 'Monica', 'Geller', '+36304326567', " +
+                                "'New York', '1982-01-16'); ")
+                .executeUpdate();
 //        entityManager.createNativeQuery(
 //                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, birth_date) " +
 //                                "VALUES ('rachel.green@email.hu', 'Ross!7773', 'Rachel', 'Green', '+36701876543', " +

@@ -2,8 +2,6 @@ package hu.progmasters.hotel.guestTest;
 
 
 import hu.progmasters.hotel.domain.Guest;
-import hu.progmasters.hotel.domain.Reservation;
-import hu.progmasters.hotel.domain.Guest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -37,14 +35,13 @@ public class DeleteGuestRegistrationTest {
     @Test
     void test_deleteSuccessful() throws Exception {
         saveTestRegistrationData();
-        Guest guest = entityManager.find(Guest.class,  1);
+        Guest guest = entityManager.find(Guest.class, 1);
         assertTrue(guest != null && !Objects.equals(guest.getEmail(), ""));
         mockMvc.perform(delete("/api/guests/delete/{guestId}")
                         .accept(MediaType.APPLICATION_JSON_VALUE))
                 .andExpect(status().isOk());
         assertNull(entityManager.find(Guest.class, 1));
     }
-
 
 
     private void saveTestRegistrationData() {
