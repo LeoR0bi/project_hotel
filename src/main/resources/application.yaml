@@ -43,7 +43,7 @@ logging:
     pattern:
     name:  spring.log
     dateformat: dd-MM-yyyy HH:mm:ss.SSS XXX
-    path: /home/milan/work/project_hotel/src/main/java/hu/progmasters/hotel/log
+    path: /home/milan/work/project_hotel/src/main/java/hu/progmasters/hotel/
 level:
   root:
   org.springframework: Info
