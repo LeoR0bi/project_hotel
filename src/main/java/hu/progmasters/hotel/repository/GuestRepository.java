@@ -4,6 +4,7 @@ import hu.progmasters.hotel.domain.Guest;
 import org.springframework.stereotype.Repository;
 
 import javax.persistence.EntityManager;
+import javax.persistence.NoResultException;
 import javax.persistence.PersistenceContext;
 import java.util.List;
 import java.util.Optional;
@@ -29,7 +30,15 @@ public class GuestRepository {
     }
 
     public Optional<Guest> findByEmail(String email) {
-        return Optional.ofNullable(entityManager.find(Guest.class, email));
+        try {
+            return Optional.ofNullable(entityManager.createQuery("select g from Guest  g where  g.email=:email",Guest.class)
+                    .setParameter("email",email)
+                    .getSingleResult());
+        } catch (NoResultException e){
+            return Optional.empty();
+        }
+
+
     }
 
     public List<Guest> getAllGuests() {
