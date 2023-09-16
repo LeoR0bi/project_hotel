@@ -1,0 +1,15 @@
+POST http://localhost:8080/api/guests/registration
+
+Content-Type: application/json
+
+{
+"email": "helyesvagy@email.hu",
+"password": "ddhhhhhhddddd445",
+"firstName": "fvfvf",
+"lastName": "fvbfbfb",
+"phoneNumber": 36301234567,
+"address": "1171Budapest",
+"birthDate": "1988-10-12"
+}
+
+
