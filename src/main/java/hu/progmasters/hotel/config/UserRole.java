@@ -1,12 +1,11 @@
 package hu.progmasters.hotel.config;
 
 public enum UserRole {
-    ADMIN("admin"),
-    VISITOR("visitor"),
-    GUEST("guest");
+    ROLE_ADMIN("admin"),
+    ROLE_VISITOR("visitor"),
+    ROLE_USER("guest");
 
     private final String role;
-
 
     UserRole(String role) {
         this.role = role;

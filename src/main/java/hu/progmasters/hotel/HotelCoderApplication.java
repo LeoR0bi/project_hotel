@@ -1,7 +1,5 @@
 package hu.progmasters.hotel;
 
-import io.swagger.v3.oas.models.OpenAPI;
-import io.swagger.v3.oas.models.info.Info;
 import org.modelmapper.ModelMapper;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -21,12 +19,4 @@ public class HotelCoderApplication {
         return modelMapper;
     }
 
-    @Bean
-    public OpenAPI customOpenAPI() {
-        return new OpenAPI()
-                .info(new Info()
-                        .title("Hotel Coder Team")
-                        .version("1.0.1")
-                        .description("This is a Hotel reservation application"));
-    }
 }
