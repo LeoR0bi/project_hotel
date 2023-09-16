@@ -75,12 +75,6 @@ public class GuestController {
         List<GuestInfo> guestInfos = guestService.listGuests();
         return new ResponseEntity<>(guestInfos, HttpStatus.OK);
     }
-    @GetMapping("/listGuests") //Admin role
-    public ResponseEntity<List<GuestInfo>> listAllGuests() {
-        LOGGER.info("Http request, GET /api/guests/listGuests");
-        List<GuestInfo> guestInfos = guestService.listGuests();
-        return new ResponseEntity<>(guestInfos, HttpStatus.OK);
-    }
 
     @GetMapping("/export/pdf")
     public void exportToPDF(HttpServletResponse response) throws DocumentException, IOException {

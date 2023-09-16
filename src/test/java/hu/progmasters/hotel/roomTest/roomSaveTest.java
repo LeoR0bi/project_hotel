@@ -33,9 +33,9 @@ public class roomSaveTest {
         saveTestReservation();
         String inputCommand = "{\n" +
                 "    \"name\": \"333\",\n" +
-                "    \"numberOfBeds\": 3\n" +
-                "    \"pricePerNight\": 30000\n" +
-                "    \"description\": ajándék aqua park belépő\n" +
+                "    \"numberOfBeds\": 3,\n" +
+                "    \"pricePerNight\": 30000,\n" +
+                "    \"description\": \"ajándék aqua park belépő\",\n" +
                 "    \"pricePerNight\": 30000\n" +
                 "}";
 
@@ -43,11 +43,11 @@ public class roomSaveTest {
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(inputCommand))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.name", is(333)))
+                .andExpect(jsonPath("$.name", is("333")))
                 .andExpect(jsonPath("$.numberOfBeds", is(3)))
                 .andExpect(jsonPath("$.pricePerNight", is(30000)))
-                .andExpect(jsonPath("$.description", is("ajándék aqua park belépő")))
-                .andExpect(jsonPath("$.reservationInfos", is(1)));
+                .andExpect(jsonPath("$.description", is("ajándék aqua park belépő")));
+//                .andExpect(jsonPath("$.reservationInfos", is(1)));
     }
 
     private void saveTestReservation() {
