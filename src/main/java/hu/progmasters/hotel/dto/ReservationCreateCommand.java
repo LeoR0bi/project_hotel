@@ -16,9 +16,8 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class ReservationCreateCommand {
 
-//    @NotBlank(message = "Must not be blank!")
-//    @Size(min = 3, max = 100)
-    @NotNull
+    @NotBlank(message = "Must not be blank!")
+    @Size(min = 3, max = 100)
     private String email;
 
     @Future
