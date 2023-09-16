@@ -14,13 +14,12 @@ import java.time.LocalDate;
 public class GuestCreateCommand {
 
 
-    @NotBlank(message = "must not be blank")
-    @Email
-    @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
+    @NotNull
+    @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$", message = "must be a well-formed email address")
     private String email;
 
 
-    @NotBlank(message = "must not be blank")
+    @NotNull
     @Pattern(regexp= "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#_?!@$%^&*-]).{8,}$")
     private String password;
 
