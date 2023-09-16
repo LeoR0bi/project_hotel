@@ -10,7 +10,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
-import javax.persistence.EntityManager;
 
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -35,10 +34,8 @@ public class ReservationSaveTest {
         String inputCommand = "{\n" +
                 "    \"email\": \"testemailaddress@mail.hu\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\"}";
-//                "    \"roomId\": \"1\",\n" +
-//                "    \"guestId\": \"1\",\n" +
-
+                "    \"endDate\": \"2023-11-23\",\n" +
+                "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(inputCommand))
