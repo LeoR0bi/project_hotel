@@ -68,7 +68,7 @@ public class UserPDFExporter {
         font.setSize(12);
         font.setColor(Color.BLUE);
 
-        Paragraph p = new Paragraph("List of Users", font);
+        Paragraph p = new Paragraph("List of Guest", font);
         p.setAlignment(Paragraph.ALIGN_CENTER);
 
         document.add(p);

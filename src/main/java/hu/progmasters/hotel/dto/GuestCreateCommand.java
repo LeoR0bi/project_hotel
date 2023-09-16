@@ -20,7 +20,7 @@ public class GuestCreateCommand {
 
 
     @NotNull
-    @Pattern(regexp= "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#_?!@$%^&*-]).{8,}$")
+    @Pattern(regexp = "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#_?!@$%^&*-]).{8,}$")
     private String password;
 
 //Has minimum 8 characters in length. Adjust it by modifying {8,}
@@ -37,7 +37,7 @@ public class GuestCreateCommand {
     @Size(min = 1, max = 200)
     private String lastName;
 
-    @NotBlank(message = "must not be null")
+    @NotNull
     @Pattern(regexp = "^\\+\\d{8,15}$")
     private String phoneNumber;
 
