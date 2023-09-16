@@ -39,6 +39,7 @@ public class GuestRegistrationTest {
                 "   \"address\": \"Budapest\",\n" +
                 "   \"birthDate\": \"1989-06-16\"\n" +
                 "}";
+
         mockMvc.perform(post("/api/guests/registration")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(inputCommand)

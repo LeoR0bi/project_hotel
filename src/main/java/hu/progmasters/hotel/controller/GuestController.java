@@ -7,6 +7,8 @@ import hu.progmasters.hotel.dto.GuestInfo;
 import hu.progmasters.hotel.dto.GuestLoginCommand;
 import hu.progmasters.hotel.dto.GuestUpdateCommand;
 import hu.progmasters.hotel.service.GuestService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import hu.progmasters.hotel.service.UserPDFExporter;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -69,7 +71,6 @@ public class GuestController {
         guestService.deleteGuest(guestId);
         return new ResponseEntity<>(HttpStatus.OK);
     }
-
 
     @GetMapping("/listGuests") //Admin role
     public ResponseEntity<List<GuestInfo>> listAllGuests() {
