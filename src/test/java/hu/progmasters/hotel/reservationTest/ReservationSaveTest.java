@@ -48,6 +48,7 @@ public class ReservationSaveTest {
 
     @Test
     void testEmailBlank() throws Exception {
+        saveTestReservations();
         String inputCommand = "{\n" +
 //                "    \"email\": \"\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
