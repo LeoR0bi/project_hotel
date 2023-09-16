@@ -80,6 +80,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(
                 List.of(new ValidationError("email", "this email address already exists"
                         + exception.getEmail())),
-                HttpStatus.BAD_REQUEST);
+                HttpStatus.NOT_ACCEPTABLE);
     }
 }
