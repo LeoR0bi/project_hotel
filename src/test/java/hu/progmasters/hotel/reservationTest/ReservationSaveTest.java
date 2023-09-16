@@ -33,7 +33,7 @@ public class ReservationSaveTest {
     void saveReservationSuccessfulTest() throws Exception {
         saveTestReservations();
         String inputCommand = "{\n" +
-                "    \"email\": \"testemailaddress@mail.hu\",\n" +
+                "    \"email\":\"testemailaddress@mail.hu\",\n" +
     @Autowired
     private EntityManager entityManager;
 
@@ -60,8 +60,8 @@ public class ReservationSaveTest {
         saveTestReservations();
         String inputCommand = "{\n" +
 //                "    \"email\": \"\",\n" +
-                "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\",\n" +
+                "    \"startDate\":\"2023-11-13\",\n" +
+                "    \"endDate\":\"2023-11-23\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -78,7 +78,7 @@ public class ReservationSaveTest {
         String inputCommand = "{\n" +
 //                "    \"email\": \"\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\",\n" +
+                "    \"endDate\": \"2023-11-23\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)

@@ -7,7 +7,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.validation.constraints.Future;
 import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.time.LocalDate;
 
@@ -16,9 +15,8 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class ReservationCreateCommand {
 
-//    @NotBlank(message = "Must not be blank!")
-//    @Size(min = 3, max = 100)
-    @NotNull
+    @NotBlank(message = "Must not be blank!")
+    @Size(min = 3, max = 100)
     private String email;
 
     @Future
