@@ -35,7 +35,7 @@ public class ReservationSaveTest {
                 "    \"endDate\": \"2023-11-23\",\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
-                        .contentType(MediaType.valueOf(MediaType.APPLICATION_JSON_VALUE))
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(inputCommand))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(1)))

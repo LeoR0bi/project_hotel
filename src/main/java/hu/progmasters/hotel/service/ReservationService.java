@@ -58,7 +58,7 @@ public class ReservationService {
         checkReservation(roomInfos, command);
         Reservation reservationToSave = modelMapper.map(command, Reservation.class);
         Reservation saved = reservationRepository.saveReservation(reservationToSave);
-        emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us!" + "\nArrival: "+ command.getStartDate());
+        emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us!" + "\nArrival: " + command.getStartDate());
         return modelMapper.map(saved, ReservationInfo.class);
     }
 
