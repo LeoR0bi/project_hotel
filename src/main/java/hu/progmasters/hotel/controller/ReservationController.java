@@ -1,15 +1,21 @@
 package hu.progmasters.hotel.controller;
 
-import hu.progmasters.hotel.dto.ReservationCreateCommand;
-import hu.progmasters.hotel.dto.ReservationInfo;
-import hu.progmasters.hotel.dto.ReservationUpdateCommand;
+import com.lowagie.text.DocumentException;
+import hu.progmasters.hotel.dto.*;
+import hu.progmasters.hotel.service.ReservationPDFExporter;
 import hu.progmasters.hotel.service.ReservationService;
+import hu.progmasters.hotel.service.UserPDFExporter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
+import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 @RestController
@@ -51,4 +57,20 @@ public class ReservationController {
         reservationService.deleteReservation(id);
         return new ResponseEntity<>(HttpStatus.OK);
     }
+    @GetMapping("/export/pdf")
+    public void exportToPDF(HttpServletResponse response) throws DocumentException, IOException {
+        response.setContentType("application/pdf");
+        DateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd_HH:mm:ss");
+        String currentDateTime = dateFormatter.format(new Date());
+
+        String headerKey = "Content-Disposition";
+        String headerValue = "attachment; filename=users_" + currentDateTime + ".pdf";
+        response.setHeader(headerKey, headerValue);
+
+        List<ReservationDiary> listReservation = reservationService.listAllReservationsForDiary();
+
+        ReservationPDFExporter exporter = new ReservationPDFExporter(listReservation);
+        exporter.export(response);
+    }
+
 }

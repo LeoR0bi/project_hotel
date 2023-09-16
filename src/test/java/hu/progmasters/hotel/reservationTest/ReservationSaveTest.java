@@ -57,17 +57,36 @@ public class ReservationSaveTest {
     void testEmailBlank() throws Exception {
         saveTestReservations();
         String inputCommand = "{\n" +
-//                "    \"email\": \"\",\n" +
+                "    \"email\": \"              \",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
                 "    \"endDate\": \"2023-11-23\",\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
-                        .contentType(MediaType.valueOf(MediaType.APPLICATION_JSON_VALUE))
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(inputCommand))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id", is(1)))
-                .andExpect(jsonPath("$.email", is("testemailaddress@mail.hu")))
-                .andExpect(jsonPath("$.startDate", is("2023-11-13")))
-                .andExpect(jsonPath("$.endDate", is("2023-11-23")));
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$[0].field", is("email")))
+                .andExpect(jsonPath("$[0].errorMessage", is("Must not be blank!")));
     }
+
+    private void saveTestReservations() {
+        entityManager.createNativeQuery("INSERT INTO room (name,number_of_beds,price_per_night,description) VALUES " +
+                "('Double bed',2,57,'South view')").executeUpdate();
+        entityManager.createNativeQuery("INSERT INTO guest (email,password,first_name,last_name,phone_number,address,birth_date) VALUES " +
+                "('xyz@gmail.com','Abc1234','Bob', 'Hopper','+36305876547','1183 Budapest','1982-02-11')").executeUpdate();
+        entityManager.createNativeQuery(
+                "INSERT INTO reservation (email, start_date, end_date, room_id,guest_id) VALUES " +
+                        "('myname@gmail.com', '2023-10-13', '2023-10-29',1,1); ").executeUpdate();
+        entityManager.createNativeQuery(
+                "INSERT INTO reservation (email, start_date, end_date) VALUES " +
+                        "('example@email.com', '2023-11-01', '2023-11-11'); ").executeUpdate();
+        entityManager.createNativeQuery(
+
+                "INSERT INTO reservation (email, start_date, end_date) VALUES " +
+                        "('myemail@gmail.com', '2023-11-15', '2023-11-30'); ").executeUpdate();
+        entityManager.createNativeQuery(
+                "INSERT INTO reservation (email, start_date, end_date) VALUES " +
+                        "('otheremailaddress@gmail.com', '2023-12-03', '2023-12-18');").executeUpdate();
+    }
+
 }
