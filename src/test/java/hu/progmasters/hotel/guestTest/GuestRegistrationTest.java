@@ -25,8 +25,6 @@ public class GuestRegistrationTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @Autowired
-    private EntityManager entityManager;
 
     @Test
     void test_saveGuestSuccessful() throws Exception {
@@ -39,7 +37,7 @@ public class GuestRegistrationTest {
                 "   \"address\": Budapest\n" +
                 "   \"birthDate\": 1989-06-16\"\n" +
                 "}";
-        saveTestGuest();
+
         mockMvc.perform(post("/api/guests/registration")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(inputCommand)
@@ -73,12 +71,5 @@ public class GuestRegistrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$[0].field", is("email")))
                 .andExpect(jsonPath("$[0].errorMessage", is("must be a well-formed email address")));
-    }
-
-    private void saveTestGuest() {
-        entityManager.createNativeQuery(
-                        "INSERT INTO guest (email, password, firstName, lastName, phoneNumber, address, birthDate) " +
-                                "VALUES ('jules.elise@email.hu', '2023-11-12', '2023-11-24'); ")
-                .executeUpdate();
     }
 }

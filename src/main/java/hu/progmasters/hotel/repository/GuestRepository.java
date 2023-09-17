@@ -31,13 +31,12 @@ public class GuestRepository {
 
     public Optional<Guest> findByEmail(String email) {
         try {
-            return Optional.ofNullable(entityManager.createQuery("select g from Guest  g where  g.email=:email",Guest.class)
-                    .setParameter("email",email)
+            return Optional.ofNullable(entityManager.createQuery("select g from Guest  g where  g.email=:email", Guest.class)
+                    .setParameter("email", email)
                     .getSingleResult());
-        } catch (NoResultException e){
+        } catch (NoResultException e) {
             return Optional.empty();
         }
-
 
     }
 
