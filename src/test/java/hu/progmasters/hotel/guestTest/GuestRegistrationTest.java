@@ -41,7 +41,7 @@ public class GuestRegistrationTest {
                 "}";
 
         mockMvc.perform(post("/api/guests/registration")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(inputCommand)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isCreated())

@@ -1,5 +1,6 @@
 package hu.progmasters.hotel.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -17,14 +18,17 @@ public class ReservationUpdateCommand {
 
     @NotBlank
     @Size(min = 3, max = 100)
+    @Schema(description = "Email address provided when booking", example = "example@email.com")
     private String email;
 
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     @Future
+    @Schema(description = "Reservation's start date", example = "2023-10-11")
     private LocalDate startDate;
 
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     @Future
+    @Schema(description = "Reservation's end date", example = "2023-10-18")
     private LocalDate endDate;
 
 }
