@@ -1,8 +1,6 @@
 package hu.progmasters.hotel.service;
 
-import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.domain.Reservation;
-import hu.progmasters.hotel.domain.Room;
 import hu.progmasters.hotel.dto.*;
 import hu.progmasters.hotel.exception.ReservationAlreadyPresentException;
 import hu.progmasters.hotel.exception.ReservationNotFoundException;
@@ -86,6 +84,7 @@ public class ReservationService {
         }
         return reservationInfos;
     }
+
     public List<ReservationDiary> listAllReservationsForDiary() {
         List<Reservation> reservations = reservationRepository.listAllReservations();
         List<ReservationDiary> reservationForDiary = new ArrayList<>();

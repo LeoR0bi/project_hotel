@@ -16,7 +16,7 @@ public class UserPDFExporter {
     private List<GuestInfo> listUsers;
 
     public UserPDFExporter(List<GuestInfo> listUsers) {
-       this.listUsers=listUsers;
+        this.listUsers = listUsers;
     }
 
     private void writeTableHeader(PdfPTable table) {
@@ -24,7 +24,7 @@ public class UserPDFExporter {
         cell.setBackgroundColor(Color.BLUE);
         cell.setPadding(5);
 
-        Font font=FontFactory.getFont(FontFactory.HELVETICA);
+        Font font = FontFactory.getFont(FontFactory.HELVETICA);
         font.setColor(Color.WHITE);
 
         cell.setPhrase(new Phrase("Id", font));
@@ -64,7 +64,7 @@ public class UserPDFExporter {
         PdfWriter.getInstance(document, response.getOutputStream());
 
         document.open();
-        Font font=FontFactory.getFont(FontFactory.HELVETICA_BOLD);
+        Font font = FontFactory.getFont(FontFactory.HELVETICA_BOLD);
         font.setSize(12);
         font.setColor(Color.BLUE);
 
@@ -75,7 +75,7 @@ public class UserPDFExporter {
 
         PdfPTable table = new PdfPTable(7);
         table.setWidthPercentage(100f);
-        table.setWidths(new float[] {1.5f, 4.0f, 2.0f, 2.0f, 3.5f, 3.5f,3.5f});
+        table.setWidths(new float[]{1.5f, 4.0f, 2.0f, 2.0f, 3.5f, 3.5f, 3.5f});
         table.setSpacingBefore(10);
 
         writeTableHeader(table);

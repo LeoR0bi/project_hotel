@@ -22,7 +22,7 @@ public class GuestLoginCommand {
     private String email;
 
     @NotBlank(message = "must not be blank")
-    @Pattern(regexp= "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#_?!@$%^&*-]).{8,}$")
+    @Pattern(regexp = "^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#_?!@$%^&*-]).{8,}$")
     @Schema(description = "Guest's password", example = "Pg+gJ6/r72f%2=sA")
     private String password;
 }

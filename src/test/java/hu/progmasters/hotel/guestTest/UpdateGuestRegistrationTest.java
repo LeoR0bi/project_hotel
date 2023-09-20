@@ -59,6 +59,7 @@ public class UpdateGuestRegistrationTest {
                 .andExpect(jsonPath("$[0].field", is("guestId")))
                 .andExpect(jsonPath("$[0].errorMessage", is("no guest found with id: 4")));
     }
+
     private void saveTestGuestData() {
         entityManager.createNativeQuery(
                 "INSERT INTO guest (email,password,first_name, last_name, phone_number, address, birth_date) VALUES " +

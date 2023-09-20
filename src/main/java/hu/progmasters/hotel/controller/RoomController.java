@@ -1,9 +1,7 @@
 package hu.progmasters.hotel.controller;
 
-import hu.progmasters.hotel.dto.ReservationInfo;
-import hu.progmasters.hotel.dto.ReservationUpdateCommand;
-import hu.progmasters.hotel.dto.RoomInfo;
 import hu.progmasters.hotel.dto.RoomCreateCommand;
+import hu.progmasters.hotel.dto.RoomInfo;
 import hu.progmasters.hotel.service.RoomService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

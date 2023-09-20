@@ -5,15 +5,11 @@ import com.lowagie.text.*;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
-import hu.progmasters.hotel.domain.Guest;
-import hu.progmasters.hotel.domain.Room;
-import hu.progmasters.hotel.dto.GuestInfo;
 import hu.progmasters.hotel.dto.ReservationDiary;
 
 import javax.servlet.http.HttpServletResponse;
 import java.awt.*;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.List;
 
 public class ReservationPDFExporter {

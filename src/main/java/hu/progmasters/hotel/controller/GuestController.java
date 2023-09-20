@@ -1,7 +1,6 @@
 package hu.progmasters.hotel.controller;
 
 import com.lowagie.text.DocumentException;
-import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.dto.GuestCreateCommand;
 import hu.progmasters.hotel.dto.GuestInfo;
 import hu.progmasters.hotel.dto.GuestLoginCommand;
@@ -10,16 +9,10 @@ import hu.progmasters.hotel.service.GuestService;
 import hu.progmasters.hotel.service.UserPDFExporter;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import hu.progmasters.hotel.service.UserPDFExporter;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jdk.jfr.Name;
 import lombok.extern.slf4j.Slf4j;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,7 +28,7 @@ import java.util.List;
 @RestController
 @RequestMapping("api/guests")
 @Slf4j
-@Tag(name ="Guest queries")
+@Tag(name = "Guest queries")
 public class GuestController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(GuestController.class);
@@ -86,7 +79,7 @@ public class GuestController {
     @GetMapping("/listGuests")
     @Operation(summary = "List all guest")
     @ApiResponse(responseCode = "200", description = "Guests have been listed")
-    public ResponseEntity<List<GuestInfo>> listAllGuests(){
+    public ResponseEntity<List<GuestInfo>> listAllGuests() {
         LOGGER.info("Http request, GET /api/guests/listGuests");
         List<GuestInfo> guestInfos = guestService.listGuests();
         return new ResponseEntity<>(guestInfos, HttpStatus.OK);

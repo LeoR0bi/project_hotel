@@ -1,6 +1,6 @@
 package hu.progmasters.hotel.exception;
 
-public class EmailAddressAlreadyExistsException extends RuntimeException{
+public class EmailAddressAlreadyExistsException extends RuntimeException {
 
     private String email;
 

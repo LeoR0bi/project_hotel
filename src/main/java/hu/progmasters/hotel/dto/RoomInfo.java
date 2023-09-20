@@ -18,5 +18,5 @@ public class RoomInfo {
     private Integer pricePerNight;
 
     private String description;
-  private List<ReservationInfo> reservationInfos;
+    private List<ReservationInfo> reservationInfos;
 }
