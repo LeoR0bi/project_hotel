@@ -1,10 +1,12 @@
 package hu.progmasters.hotel.controller;
 
 import com.lowagie.text.DocumentException;
-import hu.progmasters.hotel.dto.*;
+import hu.progmasters.hotel.dto.ReservationCreateCommand;
+import hu.progmasters.hotel.dto.ReservationDiary;
+import hu.progmasters.hotel.dto.ReservationInfo;
+import hu.progmasters.hotel.dto.ReservationUpdateCommand;
 import hu.progmasters.hotel.service.ReservationPDFExporter;
 import hu.progmasters.hotel.service.ReservationService;
-import hu.progmasters.hotel.service.UserPDFExporter;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,7 +26,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/reservation")
 @Slf4j
-@Tag(name ="Reservation queries")
+@Tag(name = "Reservation queries")
 public class ReservationController {
     private ReservationService reservationService;
 
@@ -69,6 +71,7 @@ public class ReservationController {
         reservationService.deleteReservation(id);
         return new ResponseEntity<>(HttpStatus.OK);
     }
+
     @GetMapping("/export/pdf")
     @Operation(summary = "A PDF that lists all the reservations")
     @ApiResponse(responseCode = "200", description = "The PDF has been created")

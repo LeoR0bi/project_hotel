@@ -39,6 +39,7 @@ public class ReservationUpdateTest {
                 .andExpect(jsonPath("$[0].field", is("reservationId")))
                 .andExpect(jsonPath("$[0].errorMessage", is("Reservation not found by id: 220")));
     }
+
     @Test
     void test_reservationNotExistsWithOutContent() throws Exception {
         saveTestReservation();
@@ -46,6 +47,7 @@ public class ReservationUpdateTest {
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
     }
+
     @Test
     void test_reservationWithOutId() throws Exception {
         saveTestReservation();

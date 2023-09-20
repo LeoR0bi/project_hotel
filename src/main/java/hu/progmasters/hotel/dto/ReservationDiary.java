@@ -1,12 +1,9 @@
 package hu.progmasters.hotel.dto;
 
-import hu.progmasters.hotel.domain.Guest;
-import hu.progmasters.hotel.domain.Room;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import javax.persistence.ManyToOne;
 import java.time.LocalDate;
 
 @Data

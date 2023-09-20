@@ -2,7 +2,7 @@ package hu.progmasters.hotel.exception;
 
 import java.time.LocalDate;
 
-public class EndDayNotValidException extends RuntimeException{
+public class EndDayNotValidException extends RuntimeException {
 
     private final LocalDate endDay;
 
