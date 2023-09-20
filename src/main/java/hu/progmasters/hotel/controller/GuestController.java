@@ -1,6 +1,7 @@
 package hu.progmasters.hotel.controller;
 
 import com.lowagie.text.DocumentException;
+import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.dto.GuestCreateCommand;
 import hu.progmasters.hotel.dto.GuestInfo;
 import hu.progmasters.hotel.dto.GuestLoginCommand;
@@ -9,9 +10,16 @@ import hu.progmasters.hotel.service.GuestService;
 import hu.progmasters.hotel.service.UserPDFExporter;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import hu.progmasters.hotel.service.UserPDFExporter;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jdk.jfr.Name;
 import lombok.extern.slf4j.Slf4j;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,6 +35,7 @@ import java.util.List;
 @RestController
 @RequestMapping("api/guests")
 @Slf4j
+@Tag(name ="Guest queries")
 public class GuestController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(GuestController.class);
@@ -38,15 +47,19 @@ public class GuestController {
     }
 
     @PostMapping("/registration")
+    @Operation(summary = "Save a guest in a hotel")
+    @ApiResponse(responseCode = "201", description = "The guest has been saved")
     public ResponseEntity<GuestInfo> saveGuestRegistration(@Valid @RequestBody GuestCreateCommand command) {
-        LOGGER.info("HTTP POST /api/guests/registration, command: " + command.toString());
+        LOGGER.info("Http request, POST /api/guests/registration, command: " + command.toString());
         GuestInfo saveGuest = guestService.saveGuest(command);
         return new ResponseEntity<>(saveGuest, HttpStatus.CREATED);
     }
 
     @PostMapping("/login")
+    @Operation(summary = "Login the guest")
+    @ApiResponse(responseCode = "200", description = "The login successful")
     public ResponseEntity<GuestInfo> login(@Valid @RequestBody GuestLoginCommand command) {
-        LOGGER.info("HTTP POST /api/guests/login, command: " + command.toString());
+        LOGGER.info("Http request, POST /api/guests/login, body: " + command.toString());
         GuestInfo info = guestService.loginGuest(command);
         return new ResponseEntity<>(info, HttpStatus.OK);
     }
@@ -56,19 +69,23 @@ public class GuestController {
     @ApiResponse(responseCode = "200", description = "Guest's data has been updated")
     public ResponseEntity<GuestInfo> modifyGuestData(@PathVariable("guestId") Integer guestID,
                                                      @Valid @RequestBody GuestUpdateCommand command) {
-        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID + " data with: " + command.toString());
+        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID);
         GuestInfo updatedGuestData = guestService.updateGuestData(guestID, command);
         return new ResponseEntity<>(updatedGuestData, HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{guestId}")
+    @Operation(summary = "Delete a guest by id")
+    @ApiResponse(responseCode = "200", description = "The guest has been deleted")
     public ResponseEntity<Void> deleteGuestById(@PathVariable("guestId") Integer guestId) {
-        LOGGER.info("HTTP DELETE /api/guests/delete, delete guest: {}", guestId);
+        LOGGER.info("Http request, DELETE /api/guests/delete, delete guest: {}", guestId);
         guestService.deleteGuest(guestId);
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    @GetMapping("/listGuests") //Admin role
+    @GetMapping("/listGuests")
+    @Operation(summary = "List all guest")
+    @ApiResponse(responseCode = "200", description = "Guests have been listed")
     public ResponseEntity<List<GuestInfo>> listAllGuests(){
         LOGGER.info("Http request, GET /api/guests/listGuests");
         List<GuestInfo> guestInfos = guestService.listGuests();
@@ -76,6 +93,8 @@ public class GuestController {
     }
 
     @GetMapping("/export/pdf")
+    @Operation(summary = "A PDF that lists all the guests")
+    @ApiResponse(responseCode = "200", description = "The PDF has been created")
     public void exportToPDF(HttpServletResponse response) throws DocumentException, IOException {
         response.setContentType("application/pdf");
         DateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd_HH:mm:ss");

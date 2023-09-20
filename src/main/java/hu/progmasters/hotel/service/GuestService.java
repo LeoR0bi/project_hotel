@@ -8,8 +8,10 @@ import hu.progmasters.hotel.dto.GuestUpdateCommand;
 import hu.progmasters.hotel.exception.EmailAddressAlreadyExistsException;
 import hu.progmasters.hotel.exception.GuestNotFoundByEmailException;
 import hu.progmasters.hotel.exception.GuestNotFoundByIdException;
+import hu.progmasters.hotel.exception.WrongPasswordException;
 import hu.progmasters.hotel.repository.GuestRepository;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,11 +25,14 @@ public class GuestService {
     private GuestRepository guestRepository;
     private ModelMapper modelMapper;
     private EmailService emailService;
+    private PasswordEncoder passwordEncoder;
 
-    public GuestService(GuestRepository guestRepository, ModelMapper modelMapper, EmailService emailService) {
+    public GuestService(GuestRepository guestRepository, ModelMapper modelMapper, EmailService emailService,
+                        PasswordEncoder passwordEncoder) {
         this.guestRepository = guestRepository;
         this.modelMapper = modelMapper;
         this.emailService = emailService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public GuestInfo saveGuest(GuestCreateCommand command) {
@@ -64,8 +69,11 @@ public class GuestService {
     }
 
     public GuestInfo loginGuest(GuestLoginCommand command) {
-        Guest toLogin = findGuestByEmail(command.getEmail());
-        return modelMapper.map(toLogin, GuestInfo.class);
+        Guest guestToLogin = findGuestByEmail(command.getEmail());
+        if (!passwordEncoder.matches(command.getPassword(), guestToLogin.getPassword())) {
+            throw new WrongPasswordException();
+        }
+        return modelMapper.map(guestToLogin, GuestInfo.class);
     }
 
     private Guest findGuestByEmail(String email) {
