@@ -29,7 +29,7 @@ public class ListAllReservationsTest {
     private EntityManager entityManager;
 
     @Test
-    void testWithEmptyList() throws Exception {
+    void testWithEmptyReservationsList() throws Exception {
         mockMvc.perform(get("/api/reservation"))
                 .andExpect(status().isOk())
                 .andExpect(content().json("[]"));
