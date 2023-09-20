@@ -9,8 +9,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.EntityManager;
-
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -30,12 +28,12 @@ public class GuestRegistrationTest {
     void test_saveGuestSuccessful() throws Exception {
         String inputCommand = "{\n" +
                 "   \"email\": \"jules.elise@email.hu\",\n" +
-                "   \"password\": Pipi6_890\n" +
-                "   \"firstName\": Jules\n" +
-                "   \"lastName\": Elise\n" +
-                "   \"phoneNumber\": +36301234567\n" +
-                "   \"address\": Budapest\n" +
-                "   \"birthDate\": 1989-06-16\"\n" +
+                "   \"password\": \"Pipi6_890\",\n" +
+                "   \"firstName\": \"Jules\",\n" +
+                "   \"lastName\": \"Elise\",\n" +
+                "   \"phoneNumber\": \"+36301234567\",\n" +
+                "   \"address\": \"Budapest\",\n" +
+                "   \"birthDate\": \"1989-06-16\"\n" +
                 "}";
 
         mockMvc.perform(post("/api/guests/registration")
