@@ -5,17 +5,18 @@
     <include resource="org/springframework/boot/logging/logback/file-appender.xml" />
     <include resource="org/springframework/boot/logging/logback/console-appender.xml" />
 
-    <property name="LOG_FILE" value="HotelCoder" />
+    <property name="LOG_PATH" value="logs" />
     <timestamp key="timestamp" datePattern="yyyy-MM-dd'_'HH-mm"/>
     <appender name="ROLLING_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>logs/${LOG_FILE}-${timestamp}.log</file>
+        <file>${LOG_PATH}/HotelCoder-${timestamp}.log</file>
         <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
             <Pattern>
                 %d{dd-MM-yyyy HH:mm:ss.SSS} [%thread] %-5level %logger{36}.%M - %msg%n
             </Pattern>
+            <charset>UTF-8</charset>
         </encoder>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_FILE}-%d{yyyy-MM-dd-HH}.%i.log</fileNamePattern>
+            <fileNamePattern>HotelCoder-%d{yyyy-MM-dd-HH}.%i.log</fileNamePattern>
             <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
                 <maxFileSize>4MB</maxFileSize>
             </timeBasedFileNamingAndTriggeringPolicy>

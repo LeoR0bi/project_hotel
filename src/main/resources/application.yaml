@@ -42,5 +42,7 @@ logging:
     com:
       sparkathon:
         Application: INFO
+  file:
+    name:
 
 
