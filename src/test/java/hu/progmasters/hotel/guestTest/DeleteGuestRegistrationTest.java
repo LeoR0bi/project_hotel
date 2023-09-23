@@ -51,15 +51,15 @@ public class DeleteGuestRegistrationTest {
 
     private void saveTestRegistrationData() {
         entityManager.createNativeQuery(
-                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, " +
+                        "INSERT INTO guest (email, password, enabled, activation, first_name, last_name, phone_number, address, " +
                                 "birth_date)" +
-                                "VALUES ('jules.elise@email.hu', 'Pipi6_890', 'Jules', 'Elise', '+36301234567', " +
+                                "VALUES ('jules.elise@email.hu', 'Pipi6_890', true, '', 'Jules', 'Elise', '+36301234567', " +
                                 "'Budapest', '1989-06-16'); ")
                 .executeUpdate();
         entityManager.createNativeQuery(
-                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, " +
+                        "INSERT INTO guest (email, password, enabled, activation, first_name, last_name, phone_number, address, " +
                                 "birth_date) " +
-                                "VALUES ('monica.geller.elise@email.hu', 'Monika_1234', 'Monica', 'Geller', " +
+                                "VALUES ('monica.geller.elise@email.hu', 'Monika_1234', true, '', 'Monica', 'Geller', " +
                                 "'+36304326567', 'New York', '1982-01-16'); ")
                 .executeUpdate();
 

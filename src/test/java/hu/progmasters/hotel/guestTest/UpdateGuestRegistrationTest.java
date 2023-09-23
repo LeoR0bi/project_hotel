@@ -67,7 +67,7 @@ public class UpdateGuestRegistrationTest {
 
     private void saveTestGuestData() {
         entityManager.createNativeQuery(
-                "INSERT INTO guest (email,password,first_name, last_name, phone_number, address, birth_date) VALUES " +
-                        "('bobhope@gmail.com', 'Xdstr345(','Bob', 'Hopkins', '+36308546248', '1183 Budapest','1982-10-13'); ").executeUpdate();
+                "INSERT INTO guest (email,password, enabled, activation, first_name, last_name, phone_number, address, birth_date) VALUES " +
+                        "('bobhope@gmail.com', 'Xdstr345(', true, '', 'Bob', 'Hopkins', '+36308546248', '1183 Budapest','1982-10-13'); ").executeUpdate();
     }
 }
