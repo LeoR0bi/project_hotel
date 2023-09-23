@@ -7,9 +7,7 @@ import lombok.NoArgsConstructor;
 import javax.persistence.*;
 import java.time.LocalDate;
 
-/**
- * Created by szfilep.
- */
+
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,7 +15,6 @@ import java.time.LocalDate;
 public class Reservation {
 
     @Id
-    @Column
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 

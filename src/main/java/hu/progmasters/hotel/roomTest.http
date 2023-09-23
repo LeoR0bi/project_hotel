@@ -2,6 +2,14 @@
 POST http://localhost:8080/api/rooms
 Content-Type: application/json
 
+[
+  {
+    "name": "400",
+    "numberOfBeds": "2",
+    "pricePerNight": "19000",
+    "description": "Páros szoba"
+  },
+
   {
     "name": "401",
     "numberOfBeds": "2",
@@ -9,6 +17,7 @@ Content-Type: application/json
     "description": "Páros szoba"
   }
 
+]
 ###
 
 // Hotel szoba lekérdezése "id" alapján

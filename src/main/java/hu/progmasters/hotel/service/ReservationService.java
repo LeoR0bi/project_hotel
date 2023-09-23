@@ -1,15 +1,21 @@
 package hu.progmasters.hotel.service;
 
+import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.domain.Reservation;
+import hu.progmasters.hotel.domain.Room;
 import hu.progmasters.hotel.dto.*;
+import hu.progmasters.hotel.exception.GuestNotFoundException;
 import hu.progmasters.hotel.exception.ReservationAlreadyPresentException;
 import hu.progmasters.hotel.exception.ReservationNotFoundException;
+import hu.progmasters.hotel.exception.RoomNotFoundException;
 import hu.progmasters.hotel.repository.ReservationRepository;
+import lombok.Data;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -52,8 +58,14 @@ public class ReservationService {
     }
 
     public ReservationInfo saveReservation(ReservationCreateCommand command) {
-//        Room room = roomService.findRoomById(command);
+//        Room room = roomService.findRoomById(command.getRoomId());
 //        Guest guest = guestService.findGuestById(command.getGuestId());
+//        if (room == null) {
+//            throw new RoomNotFoundException(room.getId());
+//        }
+//        if (guest == null) {
+//            throw new GuestNotFoundException(guest.getId());
+//        }
         List<RoomInfo> roomInfos = roomService.listRooms();
         checkReservation(roomInfos, command);
         Reservation reservationToSave = modelMapper.map(command, Reservation.class);

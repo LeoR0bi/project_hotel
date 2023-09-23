@@ -19,7 +19,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/rooms")
 @Slf4j
-@Tag(name ="Room queries")
+@Tag(name = "Room queries")
 public class RoomController {
 
     private RoomService roomService;
@@ -27,6 +27,43 @@ public class RoomController {
     @Autowired
     public RoomController(RoomService roomService) {
         this.roomService = roomService;
+    }
+
+    @PostMapping
+    @Operation(summary = "Save a room")
+    @ApiResponse(responseCode = "201", description = "The room has been saved")
+    public ResponseEntity<RoomInfo> save(@RequestBody @Valid RoomCreateCommand roomCreateCommand) {
+        log.info("Http request, Post /api/rooms body: " + roomCreateCommand.toString());
+        RoomInfo roomInfo = roomService.saveRoom(roomCreateCommand);
+        return new ResponseEntity<>(roomInfo, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/{roomId}")
+    @Operation(summary = "Find a room by id")
+    @ApiResponse(responseCode = "200", description = "The room has been found")
+    public ResponseEntity<RoomInfo> findById(@PathVariable("roomId") Integer id) {
+        log.info("Http request, GET /api/room/{roomId} with variable: " + id);
+        RoomInfo roomInfo = roomService.findById(id);
+        return new ResponseEntity<>(roomInfo, HttpStatus.OK);
+    }
+
+    @PutMapping("/update/{roomId}")
+    @Operation(summary = "Update a room by id")
+    @ApiResponse(responseCode = "200", description = "The room has been updated")
+    public ResponseEntity<RoomInfo> update(@PathVariable("roomId") Integer id,
+                                           @Valid @RequestBody RoomCreateCommand command) {
+        log.info("Http request, Put /api/room/{roomId}" + command.toString() + "with variable: " + id);
+        RoomInfo roomInfo = roomService.update(id, command);
+        return new ResponseEntity<>(roomInfo, HttpStatus.OK);
+    }
+
+    @DeleteMapping("/{roomId}")
+    @Operation(summary = "Delete a room by id")
+    @ApiResponse(responseCode = "200", description = "The room has been deleted")
+    public ResponseEntity<Void> delete(@PathVariable("roomId") Integer id) {
+        log.info("Http request, DELETE /api/room/{roomId} with variable: " + id);
+        roomService.delete(id);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
     @GetMapping
@@ -38,37 +75,4 @@ public class RoomController {
         return new ResponseEntity<>(roomInfos, HttpStatus.OK);
     }
 
-    @GetMapping("/{roomId}")
-    @Operation(summary = "Find a room by id")
-    @ApiResponse(responseCode = "200", description = "The room has been found")
-    public ResponseEntity<RoomInfo> findById(@PathVariable("roomId") Integer id) {
-        log.info("Http request, GET /api/room/{roomId} with variable: " + id);
-        RoomInfo roomInfo = roomService.findById(id);
-        return new ResponseEntity<>(roomInfo, HttpStatus.OK);
-    }
-    @DeleteMapping("/{roomId}")
-    @Operation(summary = "Delete a room by id")
-    @ApiResponse(responseCode = "200", description = "The room has been deleted")
-    public ResponseEntity<Void> delete(@PathVariable("roomId") Integer id) {
-        log.info("Http request, DELETE /api/room/{roomId} with variable: " + id);
-        roomService.delete(id);
-        return new ResponseEntity<>(HttpStatus.OK);
-    }
-    @PostMapping
-    @Operation(summary = "Save a room")
-    @ApiResponse(responseCode = "201", description = "The room has been saved")
-    public ResponseEntity<RoomInfo> save(@RequestBody @Valid RoomCreateCommand roomCreateCommand) {
-        log.info("Http request, Post /api/rooms body: " + roomCreateCommand.toString());
-        RoomInfo roomInfo = roomService.saveRoom(roomCreateCommand);
-        return new ResponseEntity<>(roomInfo, HttpStatus.CREATED);
-    }
-    @PutMapping("/update/{roomId}")
-    @Operation(summary = "Update a room by id")
-    @ApiResponse(responseCode = "200", description = "The room has been updated")
-    public ResponseEntity<RoomInfo> update(@PathVariable("roomId") Integer id,
-                                           @Valid @RequestBody RoomCreateCommand command) {
-        log.info("Http request, Put /api/room/{roomId}" + command.toString() + "with variable: " + id);
-        RoomInfo roomInfo = roomService.update(id, command);
-        return new ResponseEntity<>(roomInfo, HttpStatus.OK);
-    }
 }

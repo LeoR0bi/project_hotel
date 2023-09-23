@@ -7,9 +7,7 @@ import lombok.NoArgsConstructor;
 import javax.persistence.*;
 import java.util.List;
 
-/**
- * Created by szfilep.
- */
+
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,6 +17,7 @@ public class Room {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @Column(name = "roomId")
     private Integer id;
 
     private String name;
