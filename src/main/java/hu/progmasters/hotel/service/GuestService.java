@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -42,10 +43,23 @@ public class GuestService {
             throw new EmailAddressAlreadyExistsException(command.getEmail());
         } else {
             Guest guestToSave = modelMapper.map(command, Guest.class);
+            guestToSave.setEnabled(false);
+            guestToSave.setActivation(UUID.randomUUID().toString());
             Guest savedGuest = guestRepository.save(guestToSave);
-            emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!");
+            emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!"+ " "+guestToSave.getActivation());
             return modelMapper.map(savedGuest, GuestInfo.class);
         }
+    }
+    public String guestActivation(String code) {
+        Optional<Guest> guest = guestRepository.findByActivation(code);
+        if (guest.isEmpty()) {
+            return "No result";
+        }
+        Guest guestToActivate = guest.get();
+        guestToActivate.setEnabled(true);
+        guestToActivate.setActivation("");
+        guestRepository.save(guestToActivate);
+        return "Activation successful";
     }
 
     public GuestInfo updateGuestData(Integer guestID, GuestUpdateCommand command) {

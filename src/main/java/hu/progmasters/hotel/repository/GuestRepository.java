@@ -40,6 +40,16 @@ public class GuestRepository {
 
 
     }
+    public Optional<Guest> findByActivation(String code) {
+        Guest guestByActivation = null;
+        try {
+            guestByActivation = entityManager.createQuery("SELECT g from Guest g where g.activation = :activation", Guest.class)
+                    .setParameter("activation", code)
+                    .getSingleResult();
+        } catch (Exception e) {
+        }
+        return Optional.ofNullable(guestByActivation);
+    }
 
     public List<Guest> getAllGuests() {
         return entityManager.createQuery("select g from Guest g", Guest.class)
