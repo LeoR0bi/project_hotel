@@ -42,6 +42,7 @@ public class GuestService {
             throw new EmailAddressAlreadyExistsException(command.getEmail());
         } else {
             Guest guestToSave = modelMapper.map(command, Guest.class);
+            guestToSave.setPassword(passwordEncoder.encode(command.getPassword()));
             Guest savedGuest = guestRepository.save(guestToSave);
             emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!");
             return modelMapper.map(savedGuest, GuestInfo.class);

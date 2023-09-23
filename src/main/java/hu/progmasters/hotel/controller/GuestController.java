@@ -48,7 +48,7 @@ public class GuestController {
     }
 
     @PostMapping("/login")
-    @Secured({"ROLE_USER", "ROLE_ADMIN"})
+//    @Secured({"ROLE_USER", "ROLE_ADMIN"})
     @Operation(summary = "Login the guest")
     @ApiResponse(responseCode = "200", description = "The login successful")
     public ResponseEntity<GuestInfo> login(@Valid @RequestBody GuestLoginCommand command) {
@@ -59,7 +59,7 @@ public class GuestController {
     }
 
     @PutMapping("/update/{guestId}")
-    @Secured({"ROLE_USER", "ROLE_ADMIN"})
+//    @Secured({"ROLE_USER", "ROLE_ADMIN"})
     @Operation(summary = "Update a guest's data")
     @ApiResponse(responseCode = "200", description = "Guest's data has been updated")
     public ResponseEntity<GuestInfo> modifyGuestData(@PathVariable("guestId") Integer guestID,
@@ -80,7 +80,7 @@ public class GuestController {
     }
 
     @GetMapping("/listGuests")
-    @Secured({"ROLE_ADMIN"})
+//    @Secured({"ROLE_ADMIN"})
     @Operation(summary = "List all guest")
     @ApiResponse(responseCode = "200", description = "Guests have been listed")
     public ResponseEntity<List<GuestInfo>> listAllGuests() {
