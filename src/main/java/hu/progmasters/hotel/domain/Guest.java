@@ -40,4 +40,5 @@ public class Guest {
     @ElementCollection(fetch = FetchType.EAGER)
     @JoinTable(name = "user_role")
     private List<UserRole> roles;
+
 }

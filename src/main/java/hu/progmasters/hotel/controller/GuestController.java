@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
@@ -47,6 +48,7 @@ public class GuestController {
     }
 
     @PostMapping("/login")
+    @Secured({"ROLE_USER", "ROLE_ADMIN"})
     @Operation(summary = "Login the guest")
     @ApiResponse(responseCode = "200", description = "The login successful")
     public ResponseEntity<GuestInfo> login(@Valid @RequestBody GuestLoginCommand command) {
@@ -57,11 +59,13 @@ public class GuestController {
     }
 
     @PutMapping("/update/{guestId}")
+    @Secured({"ROLE_USER", "ROLE_ADMIN"})
     @Operation(summary = "Update a guest's data")
     @ApiResponse(responseCode = "200", description = "Guest's data has been updated")
     public ResponseEntity<GuestInfo> modifyGuestData(@PathVariable("guestId") Integer guestID,
                                                      @Valid @RequestBody GuestUpdateCommand command) {
-        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID);
+        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID +
+                "with command: " + command.toString());
         GuestInfo updatedGuestData = guestService.updateGuestData(guestID, command);
         return new ResponseEntity<>(updatedGuestData, HttpStatus.OK);
     }
@@ -76,6 +80,7 @@ public class GuestController {
     }
 
     @GetMapping("/listGuests")
+    @Secured({"ROLE_ADMIN"})
     @Operation(summary = "List all guest")
     @ApiResponse(responseCode = "200", description = "Guests have been listed")
     public ResponseEntity<List<GuestInfo>> listAllGuests() {
