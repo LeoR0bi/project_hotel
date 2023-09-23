@@ -17,7 +17,6 @@ import java.time.LocalDate;
 public class Reservation {
 
     @Id
-    @Column
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
