@@ -11,6 +11,8 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.EntityManager;
+
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -27,6 +29,8 @@ public class GuestRegistrationTest {
 
     @MockBean
     private InitializeData initializeData;
+    @Autowired
+    private EntityManager entityManager;
     @Test
     void test_saveGuestSuccessful() throws Exception {
         String inputCommand = "{\n" +
@@ -51,6 +55,7 @@ public class GuestRegistrationTest {
                 .andExpect(jsonPath("$.lastName", is("Elise")))
                 .andExpect(jsonPath("$.phoneNumber", is("+36301234567")))
                 .andExpect(jsonPath("$.address", is("Budapest")))
+                .andExpect(jsonPath("$.enabled", is(false)))
                 .andExpect(jsonPath("$.birthDate", is("1989-06-16")));
     }
 
@@ -63,6 +68,8 @@ public class GuestRegistrationTest {
                 "   \"lastName\": \"Elise\",\n" +
                 "   \"phoneNumber\": \"+36301234567\",\n" +
                 "   \"address\": \"Budapest\",\n" +
+                "   \"enabled\": true,\n" +
+                "   \"activation\": \"\",\n" +
                 "   \"birthDate\": \"1989-06-16\"\n" +
                 "}";
 

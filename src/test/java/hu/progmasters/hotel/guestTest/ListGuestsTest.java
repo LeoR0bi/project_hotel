@@ -47,6 +47,8 @@ public class ListGuestsTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].email", is("jules.elise@email.hu")))
                 .andExpect(jsonPath("$[0].password", is("Pipi6_890")))
+                .andExpect(jsonPath("$[0].enabled", is(true)))
+                .andExpect(jsonPath("$[0].activation", is(" ")))
                 .andExpect(jsonPath("$[0].firstName", is("Jules")))
                 .andExpect(jsonPath("$[0].lastName", is("Elise")))
                 .andExpect(jsonPath("$[0].phoneNumber", is("+36301234567")))
@@ -54,6 +56,8 @@ public class ListGuestsTest {
                 .andExpect(jsonPath("$[0].birthDate", is("1989-06-16")))
                 .andExpect(jsonPath("$[1].email", is("monica.geller@email.hu")))
                 .andExpect(jsonPath("$[1].password", is("Monika_1234")))
+                .andExpect(jsonPath("$[1].enabled", is(true)))
+                .andExpect(jsonPath("$[1].activation", is(" ")))
                 .andExpect(jsonPath("$[1].firstName", is("Monica")))
                 .andExpect(jsonPath("$[1].lastName", is("Geller")))
                 .andExpect(jsonPath("$[1].phoneNumber", is("+36304326567")))
@@ -63,13 +67,13 @@ public class ListGuestsTest {
 
     private void saveTestRegistrationData() {
         entityManager.createNativeQuery(
-                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, birth_date) " +
-                                "VALUES ('jules.elise@email.hu', 'Pipi6_890', 'Jules', 'Elise', '+36301234567', " +
+                        "INSERT INTO guest (email, password, enabled, activation,first_name, last_name, phone_number, address, birth_date) " +
+                                "VALUES ('jules.elise@email.hu',  'Pipi6_890',true, ' ', 'Jules', 'Elise', '+36301234567', " +
                                 "'Budapest', '1989-06-16'); ")
                 .executeUpdate();
         entityManager.createNativeQuery(
-                        "INSERT INTO guest (email, password, first_name, last_name, phone_number, address, birth_date) " +
-                                "VALUES ('monica.geller@email.hu', 'Monika_1234', 'Monica', 'Geller', '+36304326567', " +
+                        "INSERT INTO guest (email, password, enabled, activation,first_name, last_name, phone_number, address, birth_date) " +
+                                "VALUES ('monica.geller@email.hu', 'Monika_1234', true, ' ','Monica', 'Geller', '+36304326567', " +
                                 "'New York', '1982-01-16'); ")
                 .executeUpdate();
 //        entityManager.createNativeQuery(

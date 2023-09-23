@@ -19,7 +19,8 @@ public class GuestInfo {
     private String lastName;
     private String phoneNumber;
     private String address;
-
+    private boolean enabled;
+    private String activation;
     private LocalDate birthDate;
     private List<ReservationInfo> reservations;
 }
