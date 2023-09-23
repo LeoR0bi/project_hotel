@@ -1,10 +1,7 @@
 package hu.progmasters.hotel.controller;
 
 import com.lowagie.text.DocumentException;
-import hu.progmasters.hotel.dto.GuestCreateCommand;
-import hu.progmasters.hotel.dto.GuestInfo;
-import hu.progmasters.hotel.dto.GuestLoginCommand;
-import hu.progmasters.hotel.dto.GuestUpdateCommand;
+import hu.progmasters.hotel.dto.*;
 import hu.progmasters.hotel.service.GuestService;
 import hu.progmasters.hotel.service.UserPDFExporter;
 import io.swagger.v3.oas.annotations.Operation;
@@ -45,6 +42,7 @@ public class GuestController {
     public ResponseEntity<GuestInfo> saveGuestRegistration(@Valid @RequestBody GuestCreateCommand command) {
         LOGGER.info("Http request, POST /api/guests/registration, command: " + command.toString());
         GuestInfo saveGuest = guestService.saveGuest(command);
+        LOGGER.info("Guest has been successfully saved");
         return new ResponseEntity<>(saveGuest, HttpStatus.CREATED);
     }
 
@@ -53,6 +51,7 @@ public class GuestController {
     @ApiResponse(responseCode = "200", description = "The login successful")
     public ResponseEntity<GuestInfo> login(@Valid @RequestBody GuestLoginCommand command) {
         LOGGER.info("Http request, POST /api/guests/login, body: " + command.toString());
+//        AuthenticatedGuestLoginData guestDetails = guestService
         GuestInfo info = guestService.loginGuest(command);
         return new ResponseEntity<>(info, HttpStatus.OK);
     }
