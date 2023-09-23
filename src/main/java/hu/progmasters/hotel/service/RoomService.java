@@ -26,7 +26,7 @@ public class RoomService {
     private RoomRepository roomRepository;
     private ModelMapper modelMapper;
 
-    public RoomService(RoomRepository roomRepository, ModelMapper modelMapper) {
+    public RoomService(RoomRepository roomRepository, ModelMapper modelMapper, ReservationService reservationService) {
         this.roomRepository = roomRepository;
         this.modelMapper = modelMapper;
     }
@@ -37,20 +37,20 @@ public class RoomService {
         return modelMapper.map(saved, RoomInfo.class);
     }
 
-    public List<RoomInfo> listRooms() {
-        List<Room> rooms = roomRepository.findAll();
-        List<RoomInfo> roomInfoList = new ArrayList<>();
-        for (Room room : rooms) {
-            RoomInfo roomInfo = modelMapper.map(room, RoomInfo.class);
-            List<ReservationInfo> reservationInfos = room.getReservations().stream()
-                    .map(reservation -> modelMapper.map(reservation, ReservationInfo.class))
-                    .collect(Collectors.toList());
-            roomInfo.setReservationInfos(reservationInfos);
-            roomInfoList.add(roomInfo);
-        }
-        return roomInfoList;
-
-    }
+//    public List<RoomInfo> listRooms() {
+//        List<Room> rooms = roomRepository.findAll();
+//        List<RoomInfo> roomInfoList = new ArrayList<>();
+//        for (Room room : rooms) {
+//            RoomInfo roomInfo = modelMapper.map(room, RoomInfo.class);
+//            List<ReservationInfo> reservationInfos = reservationService.listAllReservations().stream()
+//                    .map(reservation -> modelMapper.map(reservation, ReservationInfo.class))
+//                    .collect(Collectors.toList());
+//            roomInfo.setReservationInfos(reservationInfos);
+//            roomInfoList.add(roomInfo);
+//        }
+//        return roomInfoList;
+//
+//    }
 
     public void delete(Integer id) {
         Room toUpdate = findRoomById(id);
@@ -74,4 +74,18 @@ public class RoomService {
         modelMapper.map(command, toUpdate);
         return modelMapper.map(toUpdate, RoomInfo.class);
     }
+
+    public List<Room> checkFreeRoom(int numberOfPeople, int numberOfRequestedRooms) {
+        int numberNeedRoom = numberOfPeople / numberOfRequestedRooms;
+        if (numberOfPeople % numberOfRequestedRooms != 0) {
+            numberNeedRoom++;
+        }
+        List<Room> rooms = roomRepository.freeRooms(numberNeedRoom);
+        for (Room room:rooms){
+            room.setFree(false);
+        }
+        return rooms;
+
+    }
+
 }

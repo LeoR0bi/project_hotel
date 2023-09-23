@@ -58,18 +58,15 @@ public class ReservationService {
     }
 
     public ReservationInfo saveReservation(ReservationCreateCommand command) {
-//        Room room = roomService.findRoomById(command.getRoomId());
-//        Guest guest = guestService.findGuestById(command.getGuestId());
-//        if (room == null) {
-//            throw new RoomNotFoundException(room.getId());
-//        }
-//        if (guest == null) {
-//            throw new GuestNotFoundException(guest.getId());
-//        }
-        List<RoomInfo> roomInfos = roomService.listRooms();
-        checkReservation(roomInfos, command);
-        Reservation reservationToSave = modelMapper.map(command, Reservation.class);
-        Reservation saved = reservationRepository.saveReservation(reservationToSave);
+        Guest guest = guestService.findGuestByEmail(command.getEmail());
+        List<Room> needRooms=roomService.checkFreeRoom(command.getNumberOfPeople(), command.getNumberOfRequestedRooms());
+        Reservation reservation=new Reservation();
+        reservation.setEmail(command.getEmail());
+        reservation.setStartDate(command.getStartDate());
+        reservation.setEndDate(command.getEndDate());
+        reservation.setRooms(needRooms);
+        reservation.setGuest(guest);
+        Reservation saved = reservationRepository.saveReservation(reservation);
         emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us!" + "\nArrival: " + command.getStartDate());
         return modelMapper.map(saved, ReservationInfo.class);
     }

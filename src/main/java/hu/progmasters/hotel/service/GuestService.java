@@ -90,7 +90,7 @@ public class GuestService {
         return modelMapper.map(guestToLogin, GuestInfo.class);
     }
 
-    private Guest findGuestByEmail(String email) {
+    public Guest findGuestByEmail(String email) {
 
         Optional<Guest> guestOptional = guestRepository.findByEmail(email);
         if (guestOptional.isEmpty()) {
