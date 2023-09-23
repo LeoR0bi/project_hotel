@@ -33,8 +33,8 @@ public class Guest {
 
     private LocalDate birthDate;
 
-    @OneToMany(mappedBy = "guest")
-    private List<Reservation> reservations;
     private boolean enabled;
     private String activation;
+    @OneToMany(mappedBy = "guest")
+    private List<Reservation> reservations;
 }
