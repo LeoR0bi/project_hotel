@@ -45,6 +45,7 @@ public class GuestService {
             Guest guestToSave = modelMapper.map(command, Guest.class);
             guestToSave.setEnabled(false);
             guestToSave.setActivation(UUID.randomUUID().toString());
+            guestToSave.setPassword(passwordEncoder.encode(command.getPassword()));
             Guest savedGuest = guestRepository.save(guestToSave);
             emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!"+ " "+guestToSave.getActivation());
             return modelMapper.map(savedGuest, GuestInfo.class);

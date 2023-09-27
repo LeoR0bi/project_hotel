@@ -30,5 +30,4 @@ public class Reservation {
     @ManyToOne
     private Guest guest;
 
-
 }

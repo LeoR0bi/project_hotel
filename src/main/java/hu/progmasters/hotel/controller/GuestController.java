@@ -1,10 +1,7 @@
 package hu.progmasters.hotel.controller;
 
 import com.lowagie.text.DocumentException;
-import hu.progmasters.hotel.dto.GuestCreateCommand;
-import hu.progmasters.hotel.dto.GuestInfo;
-import hu.progmasters.hotel.dto.GuestLoginCommand;
-import hu.progmasters.hotel.dto.GuestUpdateCommand;
+import hu.progmasters.hotel.dto.*;
 import hu.progmasters.hotel.service.GuestService;
 import hu.progmasters.hotel.service.UserPDFExporter;
 import io.swagger.v3.oas.annotations.Operation;
@@ -15,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
@@ -45,6 +43,7 @@ public class GuestController {
     public ResponseEntity<GuestInfo> saveGuestRegistration(@Valid @RequestBody GuestCreateCommand command) {
         LOGGER.info("Http request, POST /api/guests/registration, command: " + command.toString());
         GuestInfo saveGuest = guestService.saveGuest(command);
+        LOGGER.info("Guest has been successfully saved");
         return new ResponseEntity<>(saveGuest, HttpStatus.CREATED);
     }
     @Operation(summary = "Activation code")
@@ -56,20 +55,24 @@ public class GuestController {
     }
 
     @PostMapping("/login")
+//    @Secured({"ROLE_USER", "ROLE_ADMIN"})
     @Operation(summary = "Login the guest")
     @ApiResponse(responseCode = "200", description = "The login successful")
     public ResponseEntity<GuestInfo> login(@Valid @RequestBody GuestLoginCommand command) {
         LOGGER.info("Http request, POST /api/guests/login, body: " + command.toString());
+//        AuthenticatedGuestLoginData guestDetails = guestService
         GuestInfo info = guestService.loginGuest(command);
         return new ResponseEntity<>(info, HttpStatus.OK);
     }
 
     @PutMapping("/update/{guestId}")
+//    @Secured({"ROLE_USER", "ROLE_ADMIN"})
     @Operation(summary = "Update a guest's data")
     @ApiResponse(responseCode = "200", description = "Guest's data has been updated")
     public ResponseEntity<GuestInfo> modifyGuestData(@PathVariable("guestId") Integer guestID,
                                                      @Valid @RequestBody GuestUpdateCommand command) {
-        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID);
+        LOGGER.info("Http request, PUT /api/guests/update/{guestId} update " + guestID +
+                "with command: " + command.toString());
         GuestInfo updatedGuestData = guestService.updateGuestData(guestID, command);
         return new ResponseEntity<>(updatedGuestData, HttpStatus.OK);
     }
@@ -84,6 +87,7 @@ public class GuestController {
     }
 
     @GetMapping("/listGuests")
+//    @Secured({"ROLE_ADMIN"})
     @Operation(summary = "List all guest")
     @ApiResponse(responseCode = "200", description = "Guests have been listed")
     public ResponseEntity<List<GuestInfo>> listAllGuests() {

@@ -3,8 +3,8 @@ package hu.progmasters.hotel.config;
 public enum UserRole {
     ROLE_ADMIN("admin"),
     ROLE_VISITOR("visitor"),
-    ROLE_USER("guest"),
-    ROLE_WORKERS("workers");
+    ROLE_USER("guest");
+
 
 
     private final String role;
