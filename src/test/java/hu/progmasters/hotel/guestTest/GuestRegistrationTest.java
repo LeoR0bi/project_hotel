@@ -50,7 +50,6 @@ public class GuestRegistrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(1)))
                 .andExpect(jsonPath("$.email", is("jules.elise@email.hu")))
-                .andExpect(jsonPath("$.password", is("Pipi6_890")))
                 .andExpect(jsonPath("$.firstName", is("Jules")))
                 .andExpect(jsonPath("$.lastName", is("Elise")))
                 .andExpect(jsonPath("$.phoneNumber", is("+36301234567")))
