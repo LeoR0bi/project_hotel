@@ -27,6 +27,7 @@ public class Room {
     private Integer pricePerNight;
 
     private String description;
+    @Column(columnDefinition = "boolean default true")
     private boolean free;
 
     @ManyToOne

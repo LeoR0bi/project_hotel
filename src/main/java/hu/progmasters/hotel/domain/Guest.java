@@ -39,9 +39,4 @@ public class Guest {
     @OneToMany(mappedBy = "guest")
     private List<Reservation> reservations;
 
-//    @Enumerated(EnumType.STRING)
-//    @ElementCollection(fetch = FetchType.EAGER)
-//    @JoinTable(name = "user_role")
-//    private List<UserRole> roles;
-
 }

@@ -26,7 +26,7 @@ public class RoomService {
     private RoomRepository roomRepository;
     private ModelMapper modelMapper;
 
-    public RoomService(RoomRepository roomRepository, ModelMapper modelMapper, ReservationService reservationService) {
+    public RoomService(RoomRepository roomRepository, ModelMapper modelMapper) {
         this.roomRepository = roomRepository;
         this.modelMapper = modelMapper;
     }
