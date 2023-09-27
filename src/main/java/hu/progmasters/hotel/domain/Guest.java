@@ -17,7 +17,6 @@ public class Guest {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    @Column(name = "guestId")
     private Integer id;
 
     private String email;
@@ -34,9 +33,8 @@ public class Guest {
 
     private LocalDate birthDate;
 
-    private boolean enabled;
-    private String activation;
     @OneToMany(mappedBy = "guest")
     private List<Reservation> reservations;
-
+    private boolean enabled;
+    private String activation;
 }

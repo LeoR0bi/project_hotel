@@ -46,6 +46,13 @@ public class GuestController {
         LOGGER.info("Guest has been successfully saved");
         return new ResponseEntity<>(saveGuest, HttpStatus.CREATED);
     }
+    @Operation(summary = "Activation code")
+    @ApiResponse(responseCode = "200", description = "Activation successful")
+    @GetMapping("/activation/{activationCode}")
+    public ResponseEntity<String> activate(@PathVariable("activationCode") String code) {
+        String result = guestService.guestActivation(code);
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
 
     @PostMapping("/login")
 //    @Secured({"ROLE_USER", "ROLE_ADMIN"})
