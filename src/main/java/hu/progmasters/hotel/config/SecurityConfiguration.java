@@ -39,22 +39,30 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                 .build();
         UserDetails adminUser = User.withUsername("admin")
                 .password(passwordEncoder.encode("admin"))
-                .roles(UserRole.ROLE_ADMIN.getRole())
+                .roles(UserRole.ROLE_ADMIN.getRole(), UserRole.ROLE_USER.getRole())
+                .build();
+        UserDetails employeeUser = User.withUsername("employee")
+                .password(passwordEncoder.encode("password"))
+                .roles(UserRole.ROLE_EMPLOYEE.getRole())
+                .build();
+        UserDetails visitorUser = User.withUsername("visitor")
+//                .password(passwordEncoder.encode("visitor"))
+                .roles(UserRole.ROLE_VISITOR.getRole())
                 .build();
 
         InMemoryUserDetailsManager manager = new InMemoryUserDetailsManager();
         manager.createUser(defaultUser);
         manager.createUser(adminUser);
+        manager.createUser(employeeUser);
+        manager.createUser(visitorUser);
         return manager;
     }
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http
-                .cors()
-                .and()
-                .csrf()
-                .disable()
+                .cors().and()
+                .csrf().disable()
                 .httpBasic()
                 .and().authorizeRequests()
                 .antMatchers("/v3/api-docs/**").permitAll()
