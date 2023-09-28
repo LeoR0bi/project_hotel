@@ -30,8 +30,8 @@ public class Employee {
 
     private String birthDate;
 
-    @Enumerated(EnumType.STRING)
-    @ElementCollection(fetch = FetchType.EAGER)
-    @JoinTable(name = "user_role")
-    private List<UserRole> roles;
+//    @Enumerated(EnumType.STRING)
+//    @ElementCollection(fetch = FetchType.EAGER)
+//    @JoinTable(name = "user_role")
+//    private List<UserRole> roles;
 }
