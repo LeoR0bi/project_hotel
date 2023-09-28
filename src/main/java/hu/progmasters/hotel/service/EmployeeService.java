@@ -34,16 +34,16 @@ public class EmployeeService {
     }
 
     public EmployeeInfo saveEmployee(EmployeeCreateCommand command) {
-        Optional<Employee> registrationEmail = employeeRepository.findByEmail(command.getEmail());
-        if (registrationEmail.isPresent()) {
-            throw new EmailAddressAlreadyExistsException(command.getEmail());
-        } else {
+//        Optional<Employee> registrationEmail = employeeRepository.findByEmail(command.getEmail());
+//        if (registrationEmail.isPresent()) {
+//            throw new EmailAddressAlreadyExistsException(command.getEmail());
+//        } else {
             Employee employeeToSave = modelMapper.map(command, Employee.class);
             employeeToSave.setPassword(passwordEncoder.encode(command.getPassword()));
             Employee savedEmployee = employeeRepository.save(employeeToSave);
 //            emailService.notifyUser(command.getEmail(), "Registration", "Your registration was successful. This is your id for logging in: " + EmployeeInfo.class);
             return modelMapper.map(savedEmployee, EmployeeInfo.class);
-        }
+//        }
     }
 
     public EmployeeInfo loginEmployee(EmployeeLoginCommand command) {
