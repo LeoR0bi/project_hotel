@@ -26,7 +26,6 @@ public class GuestRegistrationTest {
 
     @Autowired
     private MockMvc mockMvc;
-
     @MockBean
     private InitializeData initializeData;
     @Autowired

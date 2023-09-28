@@ -17,7 +17,6 @@ public class Guest {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    @Column(name = "guestId")
     private Integer id;
 
     private String email;
