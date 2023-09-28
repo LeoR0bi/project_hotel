@@ -62,7 +62,6 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST);
     }
 
-
     @ExceptionHandler(GuestNotFoundByEmailException.class)
     public ResponseEntity<List<ValidationError>> handleGuestNotFoundByEmail(GuestNotFoundByEmailException exception) {
         return new ResponseEntity<>(
@@ -76,6 +75,14 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(
                 List.of(new ValidationError("guestId", "no guest found with id: "
                         + exception.getGuestId())),
+                HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(EmployeeNotFoundByIdException.class)
+    public ResponseEntity<List<ValidationError>> handleEmployeeIdNotFoundById(EmployeeNotFoundByIdException exception) {
+        return new ResponseEntity<>(
+                List.of(new ValidationError("employeeId", "no employee found with id: "
+                        + exception.getEmployeeId())),
                 HttpStatus.BAD_REQUEST);
     }
 

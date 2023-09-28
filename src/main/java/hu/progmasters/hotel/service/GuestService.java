@@ -63,16 +63,16 @@ public class GuestService {
         return "Activation successful";
     }
 
-    public GuestInfo updateGuestData(Integer guestID, GuestUpdateCommand command) {
-        Guest guestToUpdate = findGuestById(guestID);
+    public GuestInfo updateGuestData(Integer guestId, GuestUpdateCommand command) {
+        Guest guestToUpdate = findGuestById(guestId);
         modelMapper.map(command, guestToUpdate);
         return modelMapper.map(guestToUpdate, GuestInfo.class);
     }
 
-    public Guest findGuestById(Integer guestID) {
-        Optional<Guest> guestOptional = guestRepository.findById(guestID);
+    public Guest findGuestById(Integer guestId) {
+        Optional<Guest> guestOptional = guestRepository.findById(guestId);
         if (guestOptional.isEmpty()) {
-            throw new GuestNotFoundByIdException(guestID);
+            throw new GuestNotFoundByIdException(guestId);
         }
         return guestOptional.get();
     }
