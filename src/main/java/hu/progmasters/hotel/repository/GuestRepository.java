@@ -31,7 +31,8 @@ public class GuestRepository {
 
     public Optional<Guest> findByEmail(String email) {
         try {
-            return Optional.ofNullable(entityManager.createQuery("select g from Guest  g where  g.email=:email", Guest.class)
+            return Optional.ofNullable(entityManager.createQuery("select g from Guest  g where  g.email=:email",
+                            Guest.class)
                     .setParameter("email", email)
                     .getSingleResult());
         } catch (NoResultException e) {
@@ -43,7 +44,8 @@ public class GuestRepository {
     public Optional<Guest> findByActivation(String code) {
         Guest guestByActivation = null;
         try {
-            guestByActivation = entityManager.createQuery("SELECT g from Guest g where g.activation = :activation", Guest.class)
+            guestByActivation = entityManager.createQuery("SELECT g from Guest g where g.activation = :activation",
+                            Guest.class)
                     .setParameter("activation", code)
                     .getSingleResult();
         } catch (Exception e) {

@@ -12,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
-public class Worker {
+public class Employee {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,9 +22,13 @@ public class Worker {
 
     private String password;
 
-    private String name;
+    private String firstName;
+
+    private String lastName;
 
     private String phoneNumber;
+
+    private String birthDate;
 
     @Enumerated(EnumType.STRING)
     @ElementCollection(fetch = FetchType.EAGER)
