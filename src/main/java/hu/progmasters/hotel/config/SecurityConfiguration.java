@@ -58,21 +58,23 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
         return manager;
     }
 
-    @Override
-    protected void configure(HttpSecurity http) throws Exception {
-        http
-                .cors().and()
-                .csrf().disable()
-                .httpBasic()
-                .and().authorizeRequests()
-                .antMatchers("/v3/api-docs/**").permitAll()
-                .antMatchers("/swagger-ui/**").permitAll()
-                .antMatchers("/swagger-ui.html").permitAll()
-                .antMatchers("/api/users/register").permitAll()
-                //.anyRequest().authenticated()
-                //.and().logout()
-                .anyRequest().permitAll();
-
-    }
+//    @Override
+//    protected void configure(HttpSecurity http) throws Exception {
+//        http
+//                .cors().and()
+//                .csrf().disable()
+//                .httpBasic()
+//                .and().authorizeRequests()
+//                .antMatchers("/v3/api-docs/**").permitAll()
+//                .antMatchers("/swagger-ui/**").permitAll()
+//                .antMatchers("/swagger-ui.html").permitAll()
+//                .antMatchers("/api/guests/register").permitAll()
+//                .antMatchers("/api/guests/get").hasRole(UserRole.ROLE_ADMIN.getRole())
+//                .antMatchers("/api/guests/delete").authenticated()
+//                .anyRequest().denyAll()
+//                .and().logout();
+//
+//
+//    }
 
 }
