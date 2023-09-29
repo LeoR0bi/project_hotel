@@ -64,6 +64,8 @@ public class ReservationService {
         reservation.setEmail(command.getEmail());
         reservation.setStartDate(command.getStartDate());
         reservation.setEndDate(command.getEndDate());
+        reservation.setNumberOfPeople(command.getNumberOfPeople());
+        reservation.setNumberOfRequestedRooms(command.getNumberOfRequestedRooms());
         reservation.setRooms(needRooms);
         reservation.setGuest(guest);
         Reservation saved = reservationRepository.saveReservation(reservation);

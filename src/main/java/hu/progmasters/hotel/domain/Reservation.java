@@ -24,8 +24,8 @@ public class Reservation {
     private LocalDate startDate;
 
     private LocalDate endDate;
-    private int numberOfPeople;
-    private int numberOfRequestedRooms;
+    private Integer numberOfPeople;
+    private Integer numberOfRequestedRooms;
 
     @OneToMany(mappedBy = "reservation")
     private List<Room> rooms;

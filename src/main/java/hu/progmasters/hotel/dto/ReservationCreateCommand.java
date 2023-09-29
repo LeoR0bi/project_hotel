@@ -38,11 +38,11 @@ public class ReservationCreateCommand {
     private LocalDate endDate;
 
     @NotNull
-    @Size(min = 1)
+//    @Size(min = 1)
     @Schema(description = "Please give me number of guest.")
-    private int numberOfPeople;
+    private Integer numberOfPeople;
     @NotNull
-    @Size(min = 1)
+//    @Size(min = 1)
     @Schema(description = "Please give me number of rooms.")
-    private int numberOfRequestedRooms;
+    private Integer numberOfRequestedRooms;
 }
