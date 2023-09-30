@@ -38,7 +38,7 @@ public class ReservationUpdateTest {
         saveTestReservation();
         mockMvc.perform(put("/api/reservation/220")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"email\": \"bebe@fafa.hu\", \"startDate\": \"2023-12-12\",\"endDate\": \"2023-12-24\"}")
+                        .content("{\"email\": \"bebe@fafa.hu\", \"startDate\": \"2023-12-12\",\"endDate\": \"2023-12-24\",\"numberOfPeople\": \"4\",\"numberOfRequestedRooms\": \"2\"}")
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$[0].field", is("reservationId")))
@@ -66,7 +66,7 @@ public class ReservationUpdateTest {
         saveTestReservation();
         mockMvc.perform(put("/api/reservation/1")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"email\": \"bebe@fafa.hu\", \"startDate\": \"2023-12-12\",\"endDate\": \"2023-12-24\"}")
+                        .content("{\"email\": \"bebe@fafa.hu\", \"startDate\": \"2023-12-12\",\"endDate\": \"2023-12-24\",\"numberOfPeople\": \"4\",\"numberOfRequestedRooms\": \"2\"}")
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.email", is("bebe@fafa.hu")))
@@ -76,7 +76,7 @@ public class ReservationUpdateTest {
 
     private void saveTestReservation() {
         entityManager.createNativeQuery(
-                        "INSERT INTO reservation (email, start_date, end_date) VALUES ('modositom@gmail.com', '2023-11-12', '2023-11-24'); ")
+                        "INSERT INTO reservation (email, start_date, end_date, number_of_people, number_of_requested_rooms) VALUES ('modositom@gmail.com', '2023-11-12', '2023-11-24', '4', '2'); ")
                 .executeUpdate();
     }
 }
