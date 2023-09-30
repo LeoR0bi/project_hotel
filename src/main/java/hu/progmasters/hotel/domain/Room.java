@@ -27,9 +27,11 @@ public class Room {
     private Integer pricePerNight;
 
     private String description;
+    @Column(columnDefinition = "boolean default true")
+    private boolean free;
 
-    @OneToMany(mappedBy = "room")
-    private List<Reservation> reservations;
+    @ManyToOne
+    private Reservation reservation;
 
 
 }

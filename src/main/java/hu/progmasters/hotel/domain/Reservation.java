@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.util.List;
 
 
 @Entity
@@ -23,9 +24,11 @@ public class Reservation {
     private LocalDate startDate;
 
     private LocalDate endDate;
+    private Integer numberOfPeople;
+    private Integer numberOfRequestedRooms;
 
-    @ManyToOne
-    private Room room;
+    @OneToMany(mappedBy = "reservation")
+    private List<Room> rooms;
 
     @ManyToOne
     private Guest guest;

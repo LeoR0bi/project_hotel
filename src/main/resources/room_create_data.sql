@@ -29,4 +29,3 @@ INSERT IGNORE INTO hotel_db.room (id, name, number_of_beds, price_per_night, des
 INSERT IGNORE INTO hotel_db.room (id, name, number_of_beds, price_per_night, description) VALUES (27, 307, 4, 30000, 'Nagy családos szoba');
 INSERT IGNORE INTO hotel_db.room (id, name, number_of_beds, price_per_night, description) VALUES (28, 308, 2, 19000, 'Páros szoba');
 INSERT IGNORE INTO hotel_db.room (id, name, number_of_beds, price_per_night, description) VALUES (29, 309, 2, 27500, 'Szerelmes lakosztály');
-

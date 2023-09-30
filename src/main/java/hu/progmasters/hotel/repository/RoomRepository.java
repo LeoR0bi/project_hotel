@@ -17,7 +17,12 @@ public class RoomRepository {
         entityManager.persist(toSave);
         return toSave;
     }
+public List<Room> freeRooms (Integer numberNeedRoom){
+    return entityManager.createQuery("SELECT r FROM Room r where r.free=true AND r.id IN (:numberNeedRoom)", Room.class)
+            .setParameter("numberNeedRoom", numberNeedRoom)
+            .getResultList();
 
+}
     public List<Room> findAll() {
         return entityManager.createQuery("SELECT r FROM Room r", Room.class)
                 .getResultList();

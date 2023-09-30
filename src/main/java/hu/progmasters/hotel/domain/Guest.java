@@ -33,14 +33,8 @@ public class Guest {
 
     private LocalDate birthDate;
 
-    private boolean enabled;
-    private String activation;
     @OneToMany(mappedBy = "guest")
     private List<Reservation> reservations;
-
-//    @Enumerated(EnumType.STRING)
-//    @ElementCollection(fetch = FetchType.EAGER)
-//    @JoinTable(name = "user_role")
-//    private List<UserRole> roles;
-
+    private boolean enabled;
+    private String activation;
 }
