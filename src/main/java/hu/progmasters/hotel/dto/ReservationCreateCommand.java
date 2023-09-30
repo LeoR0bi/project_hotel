@@ -39,10 +39,10 @@ public class ReservationCreateCommand {
 
     @NotNull
 //    @Size(min = 1)
-    @Schema(description = "Please give me number of guest.")
+    @Schema(description = "Please give me number of guest.", example = "2")
     private Integer numberOfPeople;
     @NotNull
 //    @Size(min = 1)
-    @Schema(description = "Please give me number of rooms.")
+    @Schema(description = "Please give me number of rooms.", example = "1")
     private Integer numberOfRequestedRooms;
 }
