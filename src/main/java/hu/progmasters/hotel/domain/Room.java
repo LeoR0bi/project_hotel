@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
+import java.util.List;
 
 
 @Entity
@@ -27,5 +28,7 @@ public class Room {
     @JoinColumn(name = "reservation_id")
     private Reservation reservation;
 
+    @OneToMany (mappedBy = "room")
+    private List<RoomImageUrl> roomImageUrlList;
 
 }
