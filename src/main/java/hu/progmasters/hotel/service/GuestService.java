@@ -10,6 +10,7 @@ import hu.progmasters.hotel.exception.GuestNotFoundByEmailException;
 import hu.progmasters.hotel.exception.GuestNotFoundByIdException;
 import hu.progmasters.hotel.exception.WrongPasswordException;
 import hu.progmasters.hotel.repository.GuestRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
 
 @Service
 @Transactional
+@Slf4j
 public class GuestService {
     private GuestRepository guestRepository;
     private ModelMapper modelMapper;
@@ -48,6 +50,7 @@ public class GuestService {
             guestToSave.setPassword(passwordEncoder.encode(command.getPassword()));
             Guest savedGuest = guestRepository.save(guestToSave);
             emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!"+ " "+guestToSave.getActivation());
+            log.info("Guest save successful.");
             return modelMapper.map(savedGuest, GuestInfo.class);
         }
     }
@@ -60,12 +63,14 @@ public class GuestService {
         guestToActivate.setEnabled(true);
         guestToActivate.setActivation("");
         guestRepository.save(guestToActivate);
+        log.info("Guest activation is successful.");
         return "Activation successful";
     }
 
     public GuestInfo updateGuestData(Integer guestId, GuestUpdateCommand command) {
         Guest guestToUpdate = findGuestById(guestId);
         modelMapper.map(command, guestToUpdate);
+        log.info("Guest data is update.");
         return modelMapper.map(guestToUpdate, GuestInfo.class);
     }
 
@@ -80,6 +85,7 @@ public class GuestService {
     public void deleteGuest(Integer id) {
         Guest toUpdate = findGuestById(id);
         emailService.notifyUser(findGuestById(id).getEmail(), "Sorry, I miss you", "We are sorry, that your deleted account.");
+        log.info("Guest is deleted.");
         guestRepository.delete(toUpdate);
     }
 

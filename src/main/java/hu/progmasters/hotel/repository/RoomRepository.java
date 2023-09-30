@@ -18,8 +18,8 @@ public class RoomRepository {
         return toSave;
     }
 public List<Room> freeRooms (Integer numberNeedRoom){
-    return entityManager.createQuery("SELECT r FROM Room r where r.free=true AND r.id IN (:numberNeedRoom)", Room.class)
-            .setParameter("numberNeedRoom", numberNeedRoom)
+    return entityManager.createQuery("SELECT r FROM Room r where r.free=true", Room.class)
+            .setMaxResults(numberNeedRoom)
             .getResultList();
 
 }

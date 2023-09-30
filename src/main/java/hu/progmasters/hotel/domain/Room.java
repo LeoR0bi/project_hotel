@@ -31,6 +31,7 @@ public class Room {
     private boolean free;
 
     @ManyToOne
+    @JoinColumn(name = "reservation_id")
     private Reservation reservation;
 
 

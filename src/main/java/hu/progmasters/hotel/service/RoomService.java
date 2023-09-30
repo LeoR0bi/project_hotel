@@ -6,6 +6,7 @@ import hu.progmasters.hotel.dto.RoomCreateCommand;
 import hu.progmasters.hotel.dto.RoomInfo;
 import hu.progmasters.hotel.exception.RoomNotFoundException;
 import hu.progmasters.hotel.repository.RoomRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
  */
 @Service
 @Transactional
+@Slf4j
 public class RoomService {
 
 
@@ -34,6 +36,7 @@ public class RoomService {
     public RoomInfo saveRoom(RoomCreateCommand roomCreateCommand) {
         Room toSave = modelMapper.map(roomCreateCommand, Room.class);
         Room saved = roomRepository.roomSave(toSave);
+        log.info("Room is save.");
         return modelMapper.map(saved, RoomInfo.class);
     }
 
@@ -54,6 +57,7 @@ public class RoomService {
 
     public void delete(Integer id) {
         Room toUpdate = findRoomById(id);
+        log.info("Room is deleted. ");
         roomRepository.delete(toUpdate);
     }
 
@@ -72,20 +76,20 @@ public class RoomService {
     public RoomInfo update(Integer id, RoomCreateCommand command) {
         Room toUpdate = findRoomById(id);
         modelMapper.map(command, toUpdate);
+        log.info("Room is update.");
         return modelMapper.map(toUpdate, RoomInfo.class);
     }
 
-    public List<Room> checkFreeRoom(int numberOfPeople, int numberOfRequestedRooms) {
-        int numberNeedRoom = numberOfPeople / numberOfRequestedRooms;
-        if (numberOfPeople % numberOfRequestedRooms != 0) {
-            numberNeedRoom++;
+    public List<Room> checkFreeRoom(int numberOfRequestedRooms) {
+        List<Room> rooms = roomRepository.freeRooms(numberOfRequestedRooms);
+            for (Room room : rooms) {
+                room.setFree(false);
+            }
+            return rooms;
         }
-        List<Room> rooms = roomRepository.freeRooms(numberNeedRoom);
-        for (Room room:rooms){
-            room.setFree(false);
-        }
-        return rooms;
 
+        public void changeFreeRoom (Integer id){
+            Room room = findRoomById(id);
+            room.setFree(true);
+        }
     }
-
-}
