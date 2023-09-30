@@ -76,8 +76,10 @@ public class ReservationService {
         Guest guest = guestService.findGuestByEmail(command.getEmail());
         List<Room> needRooms = roomService.checkFreeRoom(command.getNumberOfRequestedRooms());
         Reservation reservation = new Reservation();
+        int price=0;
         for (Room room : needRooms) {
             room.setReservation(reservation);
+            price=+room.getPricePerNight();
         }
         reservation.setEmail(command.getEmail());
         reservation.setStartDate(command.getStartDate());

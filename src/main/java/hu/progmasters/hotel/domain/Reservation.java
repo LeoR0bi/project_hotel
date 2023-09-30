@@ -31,6 +31,7 @@ public class Reservation {
     private List<Room> rooms;
 
     @ManyToOne
+    @JoinColumn(name = "guest_id")
     private Guest guest;
 
 }
