@@ -16,7 +16,7 @@ public class RoomImageUrl {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String ImageUrl;
+    private String imageUrl;
 
     @ManyToOne
     @JoinColumn(name = "room_id")
