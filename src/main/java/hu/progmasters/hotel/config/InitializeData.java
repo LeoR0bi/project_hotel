@@ -24,5 +24,7 @@ public class InitializeData {
         resourceDatabaseEmployee.execute(dataSource);
         ResourceDatabasePopulator resourceDatabaseRoomImageUrl = new ResourceDatabasePopulator(false, false, "UTF-8", new ClassPathResource("roomImageUrl_create_data.sql"));
         resourceDatabaseRoomImageUrl.execute(dataSource);
+        ResourceDatabasePopulator resourceDatabaseHotelImageUrl = new ResourceDatabasePopulator(false, false, "UTF-8", new ClassPathResource("hotelImageUrl_create_data.sql"));
+        resourceDatabaseHotelImageUrl.execute(dataSource);
     }
 }
