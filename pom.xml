@@ -10,9 +10,9 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>hu.progmasters</groupId>
-    <artifactId>angular-hotel</artifactId>
+    <artifactId>hotel-coder-application</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>angular-hotel</name>
+    <name>hotel-coder-application</name>
     <description>Book your holiday now</description>
 
     <properties>

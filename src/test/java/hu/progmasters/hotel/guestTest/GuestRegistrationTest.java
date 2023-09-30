@@ -30,6 +30,7 @@ public class GuestRegistrationTest {
     private InitializeData initializeData;
     @Autowired
     private EntityManager entityManager;
+
     @Test
     void test_saveGuestSuccessful() throws Exception {
         String inputCommand = "{\n" +

@@ -4,7 +4,6 @@ import hu.progmasters.hotel.domain.Reservation;
 import hu.progmasters.hotel.domain.Room;
 import hu.progmasters.hotel.dto.ReservationInfo;
 import org.modelmapper.Converter;
-import org.modelmapper.Converters;
 import org.modelmapper.spi.MappingContext;
 
 import java.util.ArrayList;
@@ -21,7 +20,7 @@ public class ReservationInfoConverter implements Converter<Reservation, Reservat
         reservationInfo.setStartDate(reservation.getStartDate());
         reservationInfo.setEndDate(reservation.getEndDate());
         List<Integer> roomIds = new ArrayList<>();
-        for (Room room: reservation.getRooms()){
+        for (Room room : reservation.getRooms()) {
             roomIds.add(room.getId());
         }
         reservationInfo.setRoomIds(roomIds);

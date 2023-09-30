@@ -3,22 +3,20 @@ package hu.progmasters.hotel.service;
 import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.domain.Reservation;
 import hu.progmasters.hotel.domain.Room;
-import hu.progmasters.hotel.dto.*;
-import hu.progmasters.hotel.dto.Converter.ReservationInfoConverter;
-import hu.progmasters.hotel.exception.GuestNotFoundException;
-import hu.progmasters.hotel.exception.ReservationAlreadyPresentException;
+import hu.progmasters.hotel.dto.ReservationCreateCommand;
+import hu.progmasters.hotel.dto.ReservationDiary;
+import hu.progmasters.hotel.dto.ReservationInfo;
+import hu.progmasters.hotel.dto.ReservationUpdateCommand;
 import hu.progmasters.hotel.exception.ReservationNotFoundException;
-import hu.progmasters.hotel.exception.RoomNotFoundException;
 import hu.progmasters.hotel.repository.ReservationRepository;
-import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.Converter;
-import org.modelmapper.Converters;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.TypeMap;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -83,7 +81,7 @@ public class ReservationService {
         Guest guest = guestService.findGuestByEmail(command.getEmail());
         List<Room> needRooms = roomService.checkFreeRoom(command.getNumberOfRequestedRooms());
         Reservation reservation = new Reservation();
-        int price=0;
+        int price = 0;
         for (Room room : needRooms) {
             room.setReservation(reservation);
             price+=room.getPricePerNight()*dayCalculator(command.getStartDate(),command.getEndDate());

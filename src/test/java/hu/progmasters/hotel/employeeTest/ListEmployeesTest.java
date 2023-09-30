@@ -16,7 +16,6 @@ import javax.persistence.EntityManager;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -69,6 +68,5 @@ public class ListEmployeesTest {
                         "INSERT INTO employee (id, email, first_name, last_name, phone_number, birth_date)" +
                                 "VALUES ('2', 'blesekd@google.cn', 'Benedetto', 'Lesek', '+36302675751', '1984-08-28'); ")
                 .executeUpdate();
-
     }
 }
