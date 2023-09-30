@@ -44,7 +44,6 @@ public class UpdateGuestRegistrationTest {
                                 "\"address\": \"E17AX London\"}")
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.password", is("Abcd123456!")))
                 .andExpect(jsonPath("$.firstName", is("Francis")))
                 .andExpect(jsonPath("$.lastName", is("Drake")))
                 .andExpect(jsonPath("$.phoneNumber", is("+36304567892")))

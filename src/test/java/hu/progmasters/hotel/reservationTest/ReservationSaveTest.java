@@ -11,6 +11,8 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.EntityManager;
+
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -25,22 +27,28 @@ public class ReservationSaveTest {
     @Autowired
     private MockMvc mockMvc;
 
+    @Autowired
+    private EntityManager entityManager;
+
     @MockBean
     private InitializeData initializeData;
 
     @Test
     void saveReservationSuccessfulTest() throws Exception {
+        saveTestGuestData();
         String inputCommand = "{\n" +
-                "    \"email\": \"testemailaddress@mail.hu\",\n" +
+                "    \"email\": \"bobhope@gmail.com\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\"\n" +
+                "    \"endDate\": \"2023-11-23\",\n" +
+                "    \"numberOfPeople\": \"4\",\n" +
+                "    \"numberOfRequestedRooms\": \"2\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(inputCommand))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(1)))
-                .andExpect(jsonPath("$.email", is("testemailaddress@mail.hu")))
+                .andExpect(jsonPath("$.email", is("bobhope@gmail.com")))
                 .andExpect(jsonPath("$.startDate", is("2023-11-13")))
                 .andExpect(jsonPath("$.endDate", is("2023-11-23")));
     }
@@ -50,7 +58,9 @@ public class ReservationSaveTest {
         String inputCommand = "{\n" +
 
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\"\n" +
+                "    \"endDate\": \"2023-11-23\",\n" +
+                "    \"numberOfPeople\": \"4\",\n" +
+                "    \"numberOfRequestedRooms\": \"2\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -65,7 +75,9 @@ public class ReservationSaveTest {
         String inputCommand = "{\n" +
                 "    \"email\": \"d0fgwqWRnmqdtiMhUspiY6tLhtprpErfd0fgwqWRnmqdtiMhUspiY6tLhtprpErfd0fgwqWRnmqdtiMhUspiY6tLhtprpErf@gmail.com\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\"\n" +
+                "    \"endDate\": \"2023-11-23\",\n" +
+                "    \"numberOfPeople\": \"4\",\n" +
+                "    \"numberOfRequestedRooms\": \"2\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -80,7 +92,9 @@ public class ReservationSaveTest {
         String inputCommand = "{\n" +
                 "    \"email\": \"incorrectEmailAddress.com\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\"\n" +
+                "    \"endDate\": \"2023-11-23\",\n" +
+                "    \"numberOfPeople\": \"4\",\n" +
+                "    \"numberOfRequestedRooms\": \"2\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -95,7 +109,9 @@ public class ReservationSaveTest {
         String inputCommand = "{\n" +
                 "    \"email\": \"testemailaddress@mail.hu\",\n" +
                 "    \"startDate\": \"2022-11-13\",\n" +
-                "    \"endDate\": \"2023-11-23\"\n" +
+                "    \"endDate\": \"2023-11-23\",\n" +
+                "    \"numberOfPeople\": \"4\",\n" +
+                "    \"numberOfRequestedRooms\": \"2\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -110,7 +126,9 @@ public class ReservationSaveTest {
         String inputCommand = "{\n" +
                 "    \"email\": \"testemailaddress@mail.hu\",\n" +
                 "    \"startDate\": \"2023-11-13\",\n" +
-                "    \"endDate\": \"2022-11-23\"\n" +
+                "    \"endDate\": \"2022-11-23\",\n" +
+                "    \"numberOfPeople\": \"4\",\n" +
+                "    \"numberOfRequestedRooms\": \"2\"\n" +
                 "}";
         mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -120,4 +138,9 @@ public class ReservationSaveTest {
                 .andExpect(jsonPath("$[0].errorMessage", is("Must be in the future!")));
     }
 
+    private void saveTestGuestData() {
+        entityManager.createNativeQuery(
+                "INSERT INTO guest (email,password, enabled, activation, first_name, last_name, phone_number, address, birth_date) VALUES " +
+                        "('bobhope@gmail.com', 'Xdstr345(', true, '', 'Bob', 'Hopkins', '+36308546248', '1183 Budapest','1982-10-13'); ").executeUpdate();
+    }
 }
