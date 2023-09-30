@@ -17,9 +17,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-import java.util.*;
 
 @Service
 @Transactional
@@ -40,7 +37,6 @@ public class ReservationService {
     }
 
     public ReservationInfo update(Integer id, ReservationUpdateCommand command) {
-        int price=0;
         Reservation toUpdate = findReservationById(id);
         if (toUpdate.getNumberOfRequestedRooms() < command.getNumberOfRequestedRooms() || toUpdate.getNumberOfRequestedRooms() > command.getNumberOfRequestedRooms()) {
             for (Room room : toUpdate.getRooms()) {
@@ -49,12 +45,11 @@ public class ReservationService {
             List<Room> needRooms = roomService.checkFreeRoom(command.getNumberOfRequestedRooms());
             for (Room room1 : needRooms) {
                 room1.setReservation(toUpdate);
-                price+=room1.getPricePerNight()*dayCalculator(command.getStartDate(),command.getEndDate());
             }
             toUpdate.setRooms(needRooms);
         }
         modelMapper.map(command, toUpdate);
-        emailService.notifyUser(findReservationById(id).getEmail(), "Reservation has been update", "We updating your reservation: " + "\nEmail: " + command.getEmail() + "\nStart date: " + command.getStartDate() + "\nEnd date: " + command.getEndDate() + "\nRequest room: " + command.getNumberOfRequestedRooms()+"\nRoom price: "+ price +",-Ft");
+        emailService.notifyUser(findReservationById(id).getEmail(), "Reservation has been update", "We updating your reservation: " + "\nEmail: " + command.getEmail() + "\nStart date: " + command.getStartDate() + "\nEnd date: " + command.getEndDate() + "\nRequest room: " + command.getNumberOfRequestedRooms());
         log.info("Reservation is update.");
         return modelMapper.map(toUpdate, ReservationInfo.class);
     }
@@ -84,7 +79,7 @@ public class ReservationService {
         int price = 0;
         for (Room room : needRooms) {
             room.setReservation(reservation);
-            price+=room.getPricePerNight()*dayCalculator(command.getStartDate(),command.getEndDate());
+            price += room.getPricePerNight();
         }
         reservation.setEmail(command.getEmail());
         reservation.setStartDate(command.getStartDate());
@@ -94,7 +89,7 @@ public class ReservationService {
         reservation.setRooms(needRooms);
         reservation.setGuest(guest);
         Reservation saved = reservationRepository.saveReservation(reservation);
-        emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us!" + "\nArrival: " + command.getStartDate()+"\n Room price: "+ price+",-Ft");
+        emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us!" + "\nArrival: " + command.getStartDate());
         log.info("Reservation save successful.");
         return modelMapper.map(saved, ReservationInfo.class);
     }
