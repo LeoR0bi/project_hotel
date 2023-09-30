@@ -71,7 +71,7 @@ public class ReservationService {
 
     public void deleteReservation(Integer id) {
         Reservation reservation = findReservationById(id);
-        emailService.notifyUser(findReservationById(id).getEmail(), "Reservation has been deleted", "Dear Guest, \nWe sorry, that yours reservation deleted.");
+        emailService.notifyUser(findReservationById(id).getEmail(), "Reservation has been deleted", "Dear Guest, \nWe sorry, that yours reservation deleted."+ "\nBest regards, \nHotel Coder Team");
         log.info("Reservation is delete.");
         reservationRepository.delete(reservation);
     }
