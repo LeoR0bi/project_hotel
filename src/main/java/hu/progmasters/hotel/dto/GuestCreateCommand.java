@@ -17,7 +17,7 @@ public class GuestCreateCommand {
 
     @NotNull
     @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$", message = "must be a well-formed email address")
-    @Schema(description = "Guest's email", example = "example@email.com")
+    @Schema(description = "Guest's email", example = "exadgfdgmple@email.com")
     private String email;
 
     @NotNull
