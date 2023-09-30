@@ -24,7 +24,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Transactional
 public class UpdateRoomTest {
 
-
     @Autowired
     private MockMvc mockMvc;
 

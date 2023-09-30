@@ -35,15 +35,15 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
     public UserDetailsService userDetailsService() {
         UserDetails defaultUser = User.withUsername("user")
                 .password(passwordEncoder.encode("password"))
-                .roles(UserRole.ROLE_USER.getRole())
+                .roles(UserRole.USER.toString())
                 .build();
         UserDetails adminUser = User.withUsername("admin")
                 .password(passwordEncoder.encode("admin"))
-                .roles(UserRole.ROLE_ADMIN.getRole(), UserRole.ROLE_USER.getRole())
+                .roles(UserRole.ADMIN.toString(), UserRole.USER.toString())
                 .build();
         UserDetails employeeUser = User.withUsername("employee")
                 .password(passwordEncoder.encode("password"))
-                .roles(UserRole.ROLE_EMPLOYEE.getRole())
+                .roles(UserRole.EMPLOYEE.toString())
                 .build();
 //        UserDetails visitorUser = User.withUsername("visitor")
 ////                .password(passwordEncoder.encode("visitor"))

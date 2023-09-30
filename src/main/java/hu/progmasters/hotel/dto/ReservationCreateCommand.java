@@ -1,6 +1,5 @@
 package hu.progmasters.hotel.dto;
 
-import hu.progmasters.hotel.domain.Room;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,7 +11,6 @@ import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import java.time.LocalDate;
-import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -38,11 +36,9 @@ public class ReservationCreateCommand {
     private LocalDate endDate;
 
     @NotNull
-//    @Size(min = 1)
     @Schema(description = "Please give me number of guest.", example = "2")
     private Integer numberOfPeople;
     @NotNull
-//    @Size(min = 1)
     @Schema(description = "Please give me number of rooms.", example = "1")
     private Integer numberOfRequestedRooms;
 }
