@@ -1,8 +1,5 @@
 package hu.progmasters.hotel.dto;
 
-/**
- * Created by szfilep.
- */
 public class RoomDetails {
 
     private Long id;

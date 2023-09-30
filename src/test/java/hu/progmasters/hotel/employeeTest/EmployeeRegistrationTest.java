@@ -26,8 +26,10 @@ public class EmployeeRegistrationTest {
 
     @Autowired
     private MockMvc mockMvc;
+
     @MockBean
     private InitializeData initializeData;
+
     @Autowired
     private EntityManager entityManager;
 
@@ -48,11 +50,6 @@ public class EmployeeRegistrationTest {
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id", is(1)));
-//                .andExpect(jsonPath("$.email", is("employee1@email.hu")))
-//                .andExpect(jsonPath("$.firstName", is("First")))
-//                .andExpect(jsonPath("$.lastName", is("Employee")))
-//                .andExpect(jsonPath("$.phoneNumber", is("+36301234567")))
-//                .andExpect(jsonPath("$.birthDate", is("1989-06-16")));
     }
 
     @Test

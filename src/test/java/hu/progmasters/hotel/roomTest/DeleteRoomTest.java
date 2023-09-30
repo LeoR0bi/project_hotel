@@ -36,7 +36,6 @@ public class DeleteRoomTest {
     @MockBean
     private InitializeData initializeData;
 
-
     @Test
     void testRoomNotExists() throws Exception {
         saveTestRoomData();

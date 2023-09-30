@@ -40,7 +40,6 @@ public class GuestService {
 
     public GuestInfo saveGuest(GuestCreateCommand command) {
         Optional<Guest> registrationEmail = guestRepository.findByEmail(command.getEmail());
-//        boolean isEmailAlreadyExists = registrationEmail.equals(command.getEmail());
         if (registrationEmail.isPresent()) {
             throw new EmailAddressAlreadyExistsException(command.getEmail());
         } else {
@@ -49,11 +48,12 @@ public class GuestService {
             guestToSave.setActivation(UUID.randomUUID().toString());
             guestToSave.setPassword(passwordEncoder.encode(command.getPassword()));
             Guest savedGuest = guestRepository.save(guestToSave);
-            emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!"+ " "+guestToSave.getActivation());
+            emailService.notifyUser(command.getEmail(), "Registered guest", "Congratulation! Your registration was successful!" + command.getFirstName() + "! Your registration was successful!" + " " + guestToSave.getActivation());
             log.info("Guest save successful.");
             return modelMapper.map(savedGuest, GuestInfo.class);
         }
     }
+
     public String guestActivation(String code) {
         Optional<Guest> guest = guestRepository.findByActivation(code);
         if (guest.isEmpty()) {

@@ -18,18 +18,13 @@ public class Reservation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
     private String email;
-
     private LocalDate startDate;
-
     private LocalDate endDate;
     private Integer numberOfPeople;
     private Integer numberOfRequestedRooms;
-
     @OneToMany(mappedBy = "reservation")
     private List<Room> rooms;
-
     @ManyToOne
     @JoinColumn(name = "guest_id")
     private Guest guest;

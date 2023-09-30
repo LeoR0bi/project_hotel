@@ -15,7 +15,6 @@ public class GuestRepository {
     @PersistenceContext
     private EntityManager entityManager;
 
-
     public Guest save(Guest guestToSave) {
         entityManager.persist(guestToSave);
         return guestToSave;
@@ -38,9 +37,8 @@ public class GuestRepository {
         } catch (NoResultException e) {
             return Optional.empty();
         }
-
-
     }
+
     public Optional<Guest> findByActivation(String code) {
         Guest guestByActivation = null;
         try {
@@ -57,5 +55,4 @@ public class GuestRepository {
         return entityManager.createQuery("select g from Guest g", Guest.class)
                 .getResultList();
     }
-
 }

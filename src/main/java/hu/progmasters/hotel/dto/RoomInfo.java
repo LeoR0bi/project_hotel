@@ -14,16 +14,11 @@ public class RoomInfo {
 
     @Schema(description = "Room's name", example = "401")
     private String name;
-
     @Schema(description = "Number of beds", example = "5")
     private Integer numberOfBeds;
-
     @Schema(description = "Price the room", example = "30000")
     private Integer pricePerNight;
-
     @Schema(description = "Description")
     private String description;
-
-
     private List<ReservationInfo> reservationInfos;
 }

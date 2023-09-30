@@ -8,8 +8,8 @@ server:
 
 
 spring:
-#  main:
-#    log-startup-info: false
+  #  main:
+  #    log-startup-info: false
   mail:
     host: 127.0.0.1
     port: 1025

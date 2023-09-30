@@ -66,13 +66,13 @@ public class RoomController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-//    @GetMapping
-//    @Operation(summary = "List all rooms with reservations")
-//    @ApiResponse(responseCode = "200", description = "The rooms have been listed")
-//    public ResponseEntity<List<RoomInfo>> findAll() {
-//        log.info("Http request, GET /api/rooms");
-//        List<RoomInfo> roomInfos = roomService.listRooms();
-//        return new ResponseEntity<>(roomInfos, HttpStatus.OK);
-//    }
+    @GetMapping
+    @Operation(summary = "List all rooms with reservations")
+    @ApiResponse(responseCode = "200", description = "The rooms have been listed")
+    public ResponseEntity<List<RoomInfo>> findAll() {
+        log.info("Http request, GET /api/rooms");
+        List<RoomInfo> roomInfos = roomService.listAllRooms();
+        return new ResponseEntity<>(roomInfos, HttpStatus.OK);
+    }
 
 }

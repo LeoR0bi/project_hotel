@@ -35,5 +35,4 @@ public class RoomCreateCommand {
     @Schema(description = "description for the room", example = "Luxus lakosztály")
     private String description;
 
-
 }
