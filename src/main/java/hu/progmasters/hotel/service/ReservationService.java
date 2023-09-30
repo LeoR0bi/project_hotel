@@ -71,7 +71,7 @@ public class ReservationService {
 
     public void deleteReservation(Integer id) {
         Reservation reservation = findReservationById(id);
-        emailService.notifyUser(findReservationById(id).getEmail(), "Reservation has been deleted", "We sorry, that yours reservation deleted.");
+        emailService.notifyUser(findReservationById(id).getEmail(), "Reservation has been deleted", "Dear Guest, \nWe sorry, that yours reservation deleted.");
         log.info("Reservation is delete.");
         reservationRepository.delete(reservation);
     }
@@ -96,7 +96,7 @@ public class ReservationService {
         reservation.setRooms(needRooms);
         reservation.setGuest(guest);
         Reservation saved = reservationRepository.saveReservation(reservation);
-        emailService.notifyUser(command.getEmail(), "We are waiting for you!", "We have accepted your reservation. Thank you for choosing us! \nPlease, if you have any question, contact us at one of our contact points." + "\nArrival: " + command.getStartDate()+"\n Room price: "+ price+",-Ft"+ "\nBest regards, \nHotel Coder Team");
+        emailService.notifyUser(command.getEmail(), "We are waiting for you!", "Dear " + guest.getLastName() +","+"\nWe have accepted your reservation. Thank you for choosing us! \nPlease, if you have any question, contact us at one of our contact points." + "\nArrival: " + command.getStartDate()+"\nRoom price: "+ price+",-Ft"+ "\nBest regards, \nHotel Coder Team");
         log.info("Reservation save successful.");
         return modelMapper.map(saved, ReservationInfo.class);
     }
