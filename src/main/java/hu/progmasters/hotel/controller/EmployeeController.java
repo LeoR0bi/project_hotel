@@ -62,7 +62,7 @@ public class EmployeeController {
 //    @Secured({"ROLE_ADMIN"})
     @Operation(summary = "List all employees")
     @ApiResponse(responseCode = "200", description = "Employees have been listed")
-    public ResponseEntity<List<EmployeeFullInfo>> listAllEmployess() {
+    public ResponseEntity<List<EmployeeFullInfo>> listAllEmployees() {
         log.info("Http request, GET /api/employees/listEmployees");
         List<EmployeeFullInfo> employeeData = employeeService.listEmployees();
         return new ResponseEntity<>(employeeData, HttpStatus.OK);
