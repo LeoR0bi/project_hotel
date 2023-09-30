@@ -15,19 +15,4 @@ public class HotelCoderApplication {
         SpringApplication.run(HotelCoderApplication.class, args);
     }
 
-    @Bean
-    public ModelMapper modelMapper() {
-        ModelMapper modelMapper = new ModelMapper();
-        modelMapper.addConverter(new ReservationInfoConverter());
-        return modelMapper;
-    }
-
-    @Bean
-    public OpenAPI customOpenAPI() {
-        return new OpenAPI()
-                .info(new Info()
-                        .title("Hotel Coder Team")
-                        .version("1.0.1")
-                        .description("This is a Hotel reservation application"));
-    }
 }
