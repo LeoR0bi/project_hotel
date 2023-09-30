@@ -31,29 +31,29 @@ public class EmployeeRegistrationTest {
     @Autowired
     private EntityManager entityManager;
 
-//    @Test
-//    void test_saveEmployeeSuccessful() throws Exception {
-//        String inputCommand = "{\n" +
-//                "   \"email\": \"employee1@email.hu\",\n" +
-//                "   \"password\": \"Qwerty_12\",\n" +
-//                "   \"firstName\": \"First\",\n" +
-//                "   \"lastName\": \"Employee\",\n" +
-//                "   \"phoneNumber\": \"+36301234567\",\n" +
-//                "   \"birthDate\": \"1989-06-16\"\n" +
-//                "}";
-//
-//        mockMvc.perform(post("/api/employees/registration")
-//                        .contentType(MediaType.APPLICATION_JSON_VALUE)
-//                        .content(inputCommand)
-//                        .accept(MediaType.APPLICATION_JSON))
-//                .andExpect(status().isCreated())
-//                .andExpect(jsonPath("$.id", is(1)));
-////                .andExpect(jsonPath("$.email", is("employee1@email.hu")))
-////                .andExpect(jsonPath("$.firstName", is("First")))
-////                .andExpect(jsonPath("$.lastName", is("Employee")))
-////                .andExpect(jsonPath("$.phoneNumber", is("+36301234567")))
-////                .andExpect(jsonPath("$.birthDate", is("1989-06-16")));
-//    }
+    @Test
+    void test_saveEmployeeSuccessful() throws Exception {
+        String inputCommand = "{\n" +
+                "   \"email\": \"employee1@email.hu\",\n" +
+                "   \"password\": \"Qwerty_12\",\n" +
+                "   \"firstName\": \"First\",\n" +
+                "   \"lastName\": \"Employee\",\n" +
+                "   \"phoneNumber\": \"+36301234567\",\n" +
+                "   \"birthDate\": \"1989-06-16\"\n" +
+                "}";
+
+        mockMvc.perform(post("/api/employees/registration")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(inputCommand)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id", is(1)));
+//                .andExpect(jsonPath("$.email", is("employee1@email.hu")))
+//                .andExpect(jsonPath("$.firstName", is("First")))
+//                .andExpect(jsonPath("$.lastName", is("Employee")))
+//                .andExpect(jsonPath("$.phoneNumber", is("+36301234567")))
+//                .andExpect(jsonPath("$.birthDate", is("1989-06-16")));
+    }
 
     @Test
     void test_EmailNotValid() throws Exception {

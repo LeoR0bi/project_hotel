@@ -81,7 +81,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(EmployeeNotFoundByIdException.class)
     public ResponseEntity<List<ValidationError>> handleEmployeeIdNotFoundById(EmployeeNotFoundByIdException exception) {
         return new ResponseEntity<>(
-                List.of(new ValidationError("employeeId", "no employee found with id: "
+                List.of(new ValidationError("employeeId", "no employee found with this id "
                         + exception.getEmployeeId())),
                 HttpStatus.BAD_REQUEST);
     }
