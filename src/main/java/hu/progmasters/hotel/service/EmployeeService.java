@@ -41,7 +41,7 @@ public class EmployeeService {
             Employee employeeToSave = modelMapper.map(command, Employee.class);
             employeeToSave.setPassword(passwordEncoder.encode(command.getPassword()));
             Employee savedEmployee = employeeRepository.save(employeeToSave);
-            emailService.notifyUser(command.getEmail(), "Registration", "Your registration was successful. This is your id for loggin in: " + savedEmployee.getId());
+            emailService.notifyUser(command.getEmail(), "Registration", "Your registration was successful. This is your id for logging in next time: " + savedEmployee.getId());
             return modelMapper.map(savedEmployee, EmployeeInfo.class);
         }
     }

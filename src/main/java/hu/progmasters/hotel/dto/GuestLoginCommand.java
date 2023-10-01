@@ -18,7 +18,7 @@ public class GuestLoginCommand {
     @NotBlank(message = "must not be blank")
     @Email
     @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
-    @Schema(description = "Guest's email", example = "example@email.com")
+    @Schema(description = "Guest's email", example = "guest@email.com")
     private String email;
 
     @NotBlank(message = "must not be blank")

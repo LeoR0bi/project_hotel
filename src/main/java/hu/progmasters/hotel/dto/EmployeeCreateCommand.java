@@ -17,7 +17,7 @@ public class EmployeeCreateCommand {
 
     @NotNull
     @Pattern(regexp = "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$", message = "must be a well-formed email address")
-    @Schema(description = "Employee's email", example = "example@email.com")
+    @Schema(description = "Employee's email", example = "employee@email.com")
     private String email;
 
     @NotNull
@@ -32,7 +32,7 @@ public class EmployeeCreateCommand {
 
     @NotBlank(message = "must not be blank")
     @Size(min = 1, max = 200)
-    @Schema(description = "Employee's last name", example = "János")
+    @Schema(description = "Employee's last name", example = "Tamás")
     private String lastName;
 
     @Pattern(regexp = "^\\+\\d{8,15}$")
