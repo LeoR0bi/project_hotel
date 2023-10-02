@@ -1,12 +1,14 @@
 package hu.progmasters.hotel.controller;
 
-import hu.progmasters.hotel.dto.CreateBillCommand;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.Base64;
@@ -17,9 +19,9 @@ import java.util.logging.Logger;
 public class PayPalController {
     private final String BASE = "https://api-m.sandbox.paypal.com";
 
-    @Value(value = "${paypal.clientId:Ae3mfhzw1X-OaLgOgieReye8u-vsQS1VstwBakAaKmOQe1JIJY9jwwwpVwM7AQEq0ASLeStLKlzPltnE}")
+    @Value(value = "Ae3mfhzw1X-OaLgOgieReye8u-vsQS1VstwBakAaKmOQe1JIJY9jwwwpVwM7AQEq0ASLeStLKlzPltnE")
     private String clientId;
-    @Value(value = "${paypal.clientSecret:EPbpaqOP3gzvAzwMWZgrsnBX5eGzY1U8yJu2TsYvsSuBnUwV3aYlq2baq07YasSL0oyBeMD8vl6w0drY}")
+    @Value(value = "EPbpaqOP3gzvAzwMWZgrsnBX5eGzY1U8yJu2TsYvsSuBnUwV3aYlq2baq07YasSL0oyBeMD8vl6w0drY")
     private String clientSecret;
     private final static Logger LOGGER = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
 
@@ -90,7 +92,7 @@ public class PayPalController {
 
     @PostMapping(value = "/api/paypal/bill")
     @CrossOrigin
-    public Object createBill(@RequestBody CreateBillCommand command) {
+    public Object createBill() {
         String accessToken = generateAccessToken();
         RestTemplate restTemplate = new RestTemplate();
 
@@ -99,9 +101,11 @@ public class PayPalController {
         headers.add("Content-Type", "application/json");
         headers.add("Accept", "application/json");
         headers.setContentType(MediaType.APPLICATION_JSON);
-        String requestJson = "{\"intent\":\"" + command.getIntent() + "\",\"purchase_units\":" +
-                "[{\"amount\":{\"currency_code\":\"" + command.getCurrencyCode() + "\",\"value\":" +
-                "\"" + command.getAmount() + "\"}}]}";
+        String intent = "CAPTURE";
+        String currencyCode = "HUF";
+        Integer value = 25000;
+        String requestJson = "{\"intent\":\"" + intent + "\",\"purchase_units\":" +
+                "[{\"amount\":{\"currency_code\":\"" + currencyCode + "\",\"value\":\"" + value + "\"}}]}";
         HttpEntity<String> entity = new HttpEntity<String>(requestJson, headers);
 
         ResponseEntity<Object> response = restTemplate.exchange(
