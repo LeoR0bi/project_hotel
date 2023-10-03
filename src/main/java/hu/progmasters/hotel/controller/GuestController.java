@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
@@ -26,6 +27,7 @@ import java.util.List;
 @RestController
 @RequestMapping("api/guests")
 @Slf4j
+@Secured({"ROLE_USER", "ROLE_ADMIN"})
 @Tag(name = "Guest queries")
 public class GuestController {
 
@@ -54,7 +56,6 @@ public class GuestController {
     }
 
     @PostMapping("/login")
-//    @Secured({"ROLE_USER", "ROLE_ADMIN"})
     @Operation(summary = "Login the guest")
     @ApiResponse(responseCode = "200", description = "The login successful")
     public ResponseEntity<GuestInfo> login(@Valid @RequestBody GuestLoginCommand command) {

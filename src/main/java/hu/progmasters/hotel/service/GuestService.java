@@ -1,5 +1,6 @@
 package hu.progmasters.hotel.service;
 
+import hu.progmasters.hotel.config.UserRole;
 import hu.progmasters.hotel.domain.Guest;
 import hu.progmasters.hotel.dto.GuestCreateCommand;
 import hu.progmasters.hotel.dto.GuestInfo;
@@ -12,6 +13,11 @@ import hu.progmasters.hotel.exception.WrongPasswordException;
 import hu.progmasters.hotel.repository.GuestRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.core.authority.AuthorityUtils;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,7 +30,7 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 @Slf4j
-public class GuestService {
+public class GuestService implements UserDetailsService {
     private GuestRepository guestRepository;
     private ModelMapper modelMapper;
     private EmailService emailService;
@@ -47,8 +53,9 @@ public class GuestService {
             guestToSave.setEnabled(false);
             guestToSave.setActivation(UUID.randomUUID().toString());
             guestToSave.setPassword(passwordEncoder.encode(command.getPassword()));
+            guestToSave.setRoles(List.of(UserRole.ROLE_GUESTUSER));
             Guest savedGuest = guestRepository.save(guestToSave);
-            emailService.notifyUser(command.getEmail(), "Registered guest", "Dear " + guestToSave.getLastName() +"," +"\nCongratulation! Your registration was successful!" + " " + "\nActivation code: " + guestToSave.getActivation()+"\nBest regards, \nHotel Coder Team");
+            emailService.notifyUser(command.getEmail(), "Registered guest", "Dear " + guestToSave.getLastName() + "," + "\nCongratulation! Your registration was successful!" + " " + "\nActivation code: " + guestToSave.getActivation() + "\nBest regards, \nHotel Coder Team");
             log.info("Guest save successful.");
             return modelMapper.map(savedGuest, GuestInfo.class);
         }
@@ -84,7 +91,7 @@ public class GuestService {
 
     public void deleteGuest(Integer id) {
         Guest toUpdate = findGuestById(id);
-        emailService.notifyUser(findGuestById(id).getEmail(), "Sorry, I miss you", "Dear " + toUpdate.getLastName() +"," +"We are sorry, that your deleted account."+"\nBest regards, \nHotel Coder Team");
+        emailService.notifyUser(findGuestById(id).getEmail(), "Sorry, I miss you", "Dear " + toUpdate.getLastName() + "," + "We are sorry, that your deleted account." + "\nBest regards, \nHotel Coder Team");
         log.info("Guest is deleted.");
         guestRepository.delete(toUpdate);
     }
@@ -111,5 +118,23 @@ public class GuestService {
         return guestRepository.getAllGuests().stream()
                 .map(guest -> modelMapper.map(guest, GuestInfo.class))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String email) throws EmailAddressAlreadyExistsException {
+
+        Guest guest = guestRepository.findById(Integer.valueOf(email))
+                .orElseThrow(() -> new EmailAddressAlreadyExistsException("email not found"));
+
+        String[] roles = guest.getRoles().stream()
+                .map(Enum::toString)
+                .toArray(String[]::new);
+
+        return User
+                .withUsername(guest.getEmail())
+                .authorities(AuthorityUtils.createAuthorityList(roles))
+                .password(guest.getPassword())
+                .build();
+
     }
 }
