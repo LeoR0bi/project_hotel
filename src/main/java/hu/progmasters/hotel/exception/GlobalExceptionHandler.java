@@ -55,13 +55,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler(ReservationAlreadyPresentException.class)
-    public ResponseEntity<List<ValidationError>> handleReservationAlreadyPresent() {
-        return new ResponseEntity<>(
-                List.of(new ValidationError("reservation", "Reservation already present.")),
-                HttpStatus.BAD_REQUEST);
-    }
-
     @ExceptionHandler(GuestNotFoundByEmailException.class)
     public ResponseEntity<List<ValidationError>> handleGuestNotFoundByEmail(GuestNotFoundByEmailException exception) {
         return new ResponseEntity<>(
