@@ -27,7 +27,7 @@ import java.util.List;
 @RestController
 @RequestMapping("api/guests")
 @Slf4j
-@Secured({"ROLE_USER", "ROLE_ADMIN"})
+
 @Tag(name = "Guest queries")
 public class GuestController {
 
@@ -58,6 +58,7 @@ public class GuestController {
     @PostMapping("/login")
     @Operation(summary = "Login the guest")
     @ApiResponse(responseCode = "200", description = "The login successful")
+    @Secured({"ROLE_GUEST_USER"})
     public ResponseEntity<GuestInfo> login(@Valid @RequestBody GuestLoginCommand command) {
         log.info("Http request, POST /api/guests/login, body: " + command.toString());
 //        AuthenticatedGuestLoginData guestDetails = guestService
@@ -66,7 +67,7 @@ public class GuestController {
     }
 
     @PutMapping("/update/{guestId}")
-//    @Secured({"ROLE_USER", "ROLE_ADMIN"})
+    @Secured({"ROLE_GUEST_USER", "ROLE_ADMIN"})
     @Operation(summary = "Update a guest's data")
     @ApiResponse(responseCode = "200", description = "Guest's data has been updated")
     public ResponseEntity<GuestInfo> modifyGuestData(@PathVariable("guestId") Integer guestID,
@@ -80,6 +81,7 @@ public class GuestController {
     @DeleteMapping("/delete/{guestId}")
     @Operation(summary = "Delete a guest by id")
     @ApiResponse(responseCode = "200", description = "The guest has been deleted")
+    @Secured({"ROLE_GUEST_USER"})
     public ResponseEntity<Void> deleteGuestById(@PathVariable("guestId") Integer guestId) {
         log.info("Http request, DELETE /api/guests/delete, delete guest: {}", guestId);
         guestService.deleteGuest(guestId);
@@ -87,9 +89,9 @@ public class GuestController {
     }
 
     @GetMapping("/listGuests")
-//    @Secured({"ROLE_ADMIN"})
     @Operation(summary = "List all guest")
     @ApiResponse(responseCode = "200", description = "Guests have been listed")
+    @Secured({"ROLE_ADMIN"})
     public ResponseEntity<List<GuestInfo>> listAllGuests() {
         log.info("Http request, GET /api/guests/listGuests");
         List<GuestInfo> guestInfos = guestService.listGuests();
