@@ -1,33 +1,23 @@
 package hu.progmasters.hotel.controller;
 
 
-import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-//import com.javawhizz.fileServer.service.FileUpload;
 import hu.progmasters.hotel.service.FileUpload;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+
 import java.io.IOException;
 
-@RestController
-@RequestMapping("api/file-upload")
-@Slf4j
-@Tag(name = "Uploading files")
-//@Controller
-//@RequiredArgsConstructor
-public class FileUploaderController {
 
+@Controller
+@RequiredArgsConstructor
+public class FileUploadController {
     private final FileUpload fileUpload;
-
-    public FileUploaderController(FileUpload fileUpload) {
-        this.fileUpload = fileUpload;
-    }
-
-    @RequestMapping("/")
+    @RequestMapping("/home")
     public String home(){
         return "home";
     }
@@ -38,5 +28,4 @@ public class FileUploaderController {
         model.addAttribute("imageURL",imageURL);
         return "gallery";
     }
-
 }
