@@ -87,4 +87,5 @@ public class GlobalExceptionHandler {
         ValidationError validationError = new ValidationError("password", "Wrong password, please try again!");
         return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
     }
+
 }

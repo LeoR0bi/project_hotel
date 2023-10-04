@@ -17,7 +17,6 @@ import java.util.List;
 @RestController
 @RequestMapping("api/employees")
 @Slf4j
-@Secured({"ROLE_EMPLOYEEUSER", "ROLE_ADMIN"})
 @Tag(name = "Employee queries")
 public class EmployeeController {
 
@@ -40,6 +39,7 @@ public class EmployeeController {
     @PostMapping("/login")
     @Operation(summary = "Login the employee")
     @ApiResponse(responseCode = "200", description = "The login successful")
+//    @Secured({"ROLE_EMPLOYEEUSER"})
     public ResponseEntity<EmployeeInfo> login(@Valid @RequestBody EmployeeLoginCommand command) {
         log.info("Http request, POST /api/employees/login, body: " + command.toString());
         EmployeeInfo info = employeeService.loginEmployee(command);
@@ -49,6 +49,7 @@ public class EmployeeController {
     @PutMapping("/update/{employeeId}")
     @Operation(summary = "Update an employee's data")
     @ApiResponse(responseCode = "200", description = "Employee's data has been updated")
+//    @Secured({"ROLE_EMPLOYEEUSER", "ROLE_ADMIN"})
     public ResponseEntity<EmployeeFullInfo> modifyEmployeeData(@PathVariable("employeeId") Integer employeeId,
                                                                @Valid @RequestBody EmployeeUpdateCommand command) {
         log.info("Http request, PUT /api/employees/update/{employeeId} update " + employeeId +
@@ -58,7 +59,7 @@ public class EmployeeController {
     }
 
     @GetMapping("/listEmployees")
-    @Secured({"ROLE_ADMIN"})
+//    @Secured({"ROLE_ADMIN"})
     @Operation(summary = "List all employees")
     @ApiResponse(responseCode = "200", description = "Employees have been listed")
     public ResponseEntity<List<EmployeeFullInfo>> listAllEmployees() {
@@ -68,9 +69,9 @@ public class EmployeeController {
     }
 
     @DeleteMapping("/delete/{employeeId}")
-    @Secured({"ROLE_ADMIN"})
     @Operation(summary = "Delete a employee by id")
     @ApiResponse(responseCode = "200", description = "The employee has been deleted")
+//    @Secured({"ROLE_ADMIN"})
     public ResponseEntity<Void> deleteEmployeeById(@PathVariable("employeeId") Integer employeeId) {
         log.info("Http request, DELETE /api/employees/delete, delete employee: {}", employeeId);
         employeeService.deleteEmployee(employeeId);

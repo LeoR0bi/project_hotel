@@ -67,22 +67,6 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-//        //@formatter:off
-//        http
-//                .cors().and()
-//                .csrf().disable()
-//                .httpBasic()
-//                .and().authorizeRequests()
-//                    .antMatchers("/v3/api-docs/**").permitAll()
-//                    .antMatchers("/swagger-ui/**").permitAll()
-//                    .antMatchers("/swagger-ui.html").permitAll()
-//                    .anyRequest().permitAll()
-//                .and().logout()
-//                .deleteCookies("JASSIONID")
-//                .invalidateHttpSession(true)
-//                .clearAuthentication(true);
-//        //@formatter:on
-
         http
                 .cors()
                 .and()
@@ -92,7 +76,8 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                 .antMatchers("/api/**").permitAll()
                 .antMatchers("/api/guests/registration").permitAll()
                 .antMatchers("/api/employees/registration").permitAll()
-                .antMatchers("/api/guests/delete/{guestId}").permitAll()
+                .antMatchers("/api/guests/delete/{guestId}").hasAnyRole(UserRole.ROLE_GUEST_USER.getRole(), UserRole.ROLE_ADMIN.getRole())
+                .antMatchers("/api/employees/delete/{employeeId}").hasRole(UserRole.ROLE_EMPLOYEE_USER.getRole())
                 .anyRequest().authenticated()
                 .and().logout()
                 .deleteCookies("JSESSIONID")
