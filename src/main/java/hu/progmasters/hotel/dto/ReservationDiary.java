@@ -15,5 +15,6 @@ public class ReservationDiary {
     private String email;
     private LocalDate startDate;
     private LocalDate endDate;
-
+    private Integer numberOfPeople;
+    private Integer numberOfRequestedRooms;
 }

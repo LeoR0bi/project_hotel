@@ -35,7 +35,7 @@ public class ReservationUpdateTest {
 
     @Test
     void test_reservationNotExists() throws Exception {
-        saveTestReservation();
+        saveTestData();
         mockMvc.perform(put("/api/reservation/220")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\": \"bebe@fafa.hu\", \"startDate\": \"2023-12-12\",\"endDate\": \"2023-12-24\",\"numberOfPeople\": \"4\",\"numberOfRequestedRooms\": \"2\"}")
@@ -47,7 +47,7 @@ public class ReservationUpdateTest {
 
     @Test
     void test_reservationNotExistsWithOutContent() throws Exception {
-        saveTestReservation();
+        saveTestData();
         mockMvc.perform(put("/api/reservation/220")
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
@@ -55,7 +55,7 @@ public class ReservationUpdateTest {
 
     @Test
     void test_reservationWithOutId() throws Exception {
-        saveTestReservation();
+        saveTestData();
         mockMvc.perform(put("/api/reservation/")
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isMethodNotAllowed());
@@ -63,7 +63,7 @@ public class ReservationUpdateTest {
 
     @Test
     void test_updateReservation() throws Exception {
-        saveTestReservation();
+        saveTestData();
         mockMvc.perform(put("/api/reservation/1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\": \"bebe@fafa.hu\", \"startDate\": \"2023-12-12\",\"endDate\": \"2023-12-24\",\"numberOfPeople\": \"4\",\"numberOfRequestedRooms\": \"2\"}")
@@ -74,7 +74,11 @@ public class ReservationUpdateTest {
                 .andExpect(jsonPath("$.endDate", is("2023-12-24")));
     }
 
-    private void saveTestReservation() {
+    private void saveTestData() {
+        entityManager.createNativeQuery(
+                "INSERT INTO guest (email,password, enabled, activation, first_name, last_name, phone_number, address, birth_date) VALUES " +
+                        "('bebe@fafa.hu', 'Xdstr345(', true, '', 'Bob', 'Hopkins', '+36308546248', '1183 Budapest','1982-10-13'); ").executeUpdate();
+
         entityManager.createNativeQuery(
                         "INSERT INTO reservation (email, start_date, end_date, number_of_people, number_of_requested_rooms) VALUES ('modositom@gmail.com', '2023-11-12', '2023-11-24', '4', '2'); ")
                 .executeUpdate();
