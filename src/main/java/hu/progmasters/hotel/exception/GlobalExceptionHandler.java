@@ -34,12 +34,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(validationErrors, HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler(EndDayNotValidException.class)
-    public ResponseEntity<List<ValidationError>> handleEndDayNotValid(EndDayNotValidException exception) {
-        return new ResponseEntity<>(
-                List.of(new ValidationError("endDay", "End day: " + exception.getEndDay()
-                        + " must be after start day!")), HttpStatus.BAD_REQUEST);
-    }
 
     @ExceptionHandler(ReservationNotFoundException.class)
     public ResponseEntity<List<ValidationError>> handleReservationNotFound(ReservationNotFoundException exception) {
@@ -53,13 +47,6 @@ public class GlobalExceptionHandler {
         ValidationError validationError = new ValidationError("roomId",
                 "Room not found with id: " + exception.getRoomId());
         return new ResponseEntity<>(List.of(validationError), HttpStatus.BAD_REQUEST);
-    }
-
-    @ExceptionHandler(ReservationAlreadyPresentException.class)
-    public ResponseEntity<List<ValidationError>> handleReservationAlreadyPresent() {
-        return new ResponseEntity<>(
-                List.of(new ValidationError("reservation", "Reservation already present.")),
-                HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(GuestNotFoundByEmailException.class)
