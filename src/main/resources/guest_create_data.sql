@@ -9,6 +9,6 @@ INSERT IGNORE INTO hotel_db.guest (id, email, password, enabled, activation, fir
 INSERT IGNORE INTO hotel_db.guest (id, email, password, enabled, activation, first_name, last_name, phone_number, address, birth_date) VALUES (7, 'fodor.mari@email.com', 'sdfg6A4g"4!', true,'','Fodor', 'Mária', '+36307239876', '4027, Debrecen', '1978-12-30');
 INSERT IGNORE INTO hotel_db.guest (id, email, password, enabled, activation, first_name, last_name, phone_number, address, birth_date) VALUES (8, 'kiss.alex@email.com', 'asdf1234!',true, '','Kiss', 'Alex', '+36308239876', '1017, Budapest', '1977-03-06');
 INSERT IGNORE INTO hotel_db.guest (id, email, password, enabled, activation, first_name, last_name, phone_number, address, birth_date) VALUES (9, 'farago.sandor@email.com', 'dh3x/s324G43+', true,'','Faragó', 'Sándor', '+36309239876', '1017, Budapest', '1980-11-11');
-INSERT IGNORE INTO hotel_db.guest (id, email, password, enabled, activation, first_name, last_name, phone_number, address, birth_date) VALUES (10, 'kecskes.roza@email.com', 'saf56"%%sg', true,'','Kecskés', 'Róza', '+36305839876', '9010, Győr', '1992-02-02');
+INSERT IGNORE INTO hotel_db.guest (id, email, password, enabled, activation, first_name, last_name, phone_number, address, birth_date) VALUES (10, 'kecskes.roza@email.com', 'saf56"%%sg', true,'','Kecskés', 'Róza', '+36305839876', '9010, Sopron', '1992-02-02');
 
 

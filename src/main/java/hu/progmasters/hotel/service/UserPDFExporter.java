@@ -21,6 +21,7 @@ public class UserPDFExporter {
 
     private void writeTableHeader(PdfPTable table) {
         PdfPCell cell = new PdfPCell();
+        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
         cell.setBackgroundColor(Color.BLUE);
         cell.setPadding(5);
 
@@ -29,16 +30,12 @@ public class UserPDFExporter {
 
         cell.setPhrase(new Phrase("Id", font));
         table.addCell(cell);
-
         cell.setPhrase(new Phrase("E-mail", font));
         table.addCell(cell);
-
         cell.setPhrase(new Phrase("firstName", font));
         table.addCell(cell);
-
         cell.setPhrase(new Phrase("lastName", font));
         table.addCell(cell);
-
         cell.setPhrase(new Phrase("phoneNumber", font));
         table.addCell(cell);
         cell.setPhrase(new Phrase("address", font));
@@ -48,14 +45,25 @@ public class UserPDFExporter {
     }
 
     private void writeTableData(PdfPTable table) {
+        PdfPCell cell = new PdfPCell();
+        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
+        Font font = FontFactory.getFont(FontFactory.HELVETICA);
+        font.setColor(Color.BLACK);
         for (GuestInfo guest : listUsers) {
-            table.addCell(String.valueOf(guest.getId()));
-            table.addCell(guest.getEmail());
-            table.addCell(guest.getFirstName());
-            table.addCell(guest.getLastName());
-            table.addCell(guest.getPhoneNumber());
-            table.addCell(guest.getAddress());
-            table.addCell(String.valueOf(guest.getBirthDate()));
+            cell.setPhrase(new Phrase(String.valueOf(guest.getId()), font));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(guest.getEmail(), font));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(guest.getFirstName(), font));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(guest.getLastName(), font));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(guest.getPhoneNumber(), font));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(guest.getAddress(), font));
+            table.addCell(cell);
+            cell.setPhrase(new Phrase(String.valueOf(guest.getBirthDate()), font));
+            table.addCell(cell);
         }
     }
 
@@ -69,7 +77,7 @@ public class UserPDFExporter {
         font.setColor(Color.BLUE);
 
         Paragraph p = new Paragraph("List of Guest", font);
-        p.setAlignment(Paragraph.ALIGN_CENTER);
+        p.setAlignment(Element.ALIGN_CENTER);
 
         document.add(p);
 
