@@ -17,15 +17,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
     private final PasswordEncoder passwordEncoder;
-//    private final GuestService userDetailsService;
-//    private final EmployeeService employeeDetailsService;
 
-
-//    @Autowired
-//    public SecurityConfiguration(PasswordEncoder passwordEncoder, UserDetailsService userDetailsService) {
-//        this.passwordEncoder = passwordEncoder;
-//        this.userDetailsService = userDetailsService;
-//    }
 
     @Autowired
     public SecurityConfiguration(PasswordEncoder passwordEncoder) {
@@ -87,7 +79,6 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                 .invalidateHttpSession(true)
                 .clearAuthentication(true);
 
-//        /api/guests/{guestId}
 
     }
 
