@@ -17,63 +17,74 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
     private final PasswordEncoder passwordEncoder;
-    private final UserDetailsService userDetailsService;
+//    private final GuestService userDetailsService;
+//    private final EmployeeService employeeDetailsService;
+
+
+//    @Autowired
+//    public SecurityConfiguration(PasswordEncoder passwordEncoder, UserDetailsService userDetailsService) {
+//        this.passwordEncoder = passwordEncoder;
+//        this.userDetailsService = userDetailsService;
+//    }
 
     @Autowired
-    public SecurityConfiguration(PasswordEncoder passwordEncoder, UserDetailsService userDetailsService) {
+    public SecurityConfiguration(PasswordEncoder passwordEncoder) {
         this.passwordEncoder = passwordEncoder;
-        this.userDetailsService = userDetailsService;
     }
 
     @Override
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-        auth.userDetailsService(userDetailsService)
+        auth.userDetailsService(userDetailsService())
                 .passwordEncoder(passwordEncoder);
     }
 
     @Override
     public UserDetailsService userDetailsService() {
-        UserDetails defaultUser = User.withUsername("user")
+        UserDetails guestUser = User.withUsername("GUEST")
                 .password(passwordEncoder.encode("password"))
-                .roles(UserRole.USER.toString())
+                .roles(UserRole.ROLE_GUEST_USER.getRole())
                 .build();
-        UserDetails adminUser = User.withUsername("admin")
-                .password(passwordEncoder.encode("admin"))
-                .roles(UserRole.ADMIN.toString(), UserRole.USER.toString())
-                .build();
-        UserDetails employeeUser = User.withUsername("employee")
+        UserDetails adminUser = User.withUsername("ADMIN")
                 .password(passwordEncoder.encode("password"))
-                .roles(UserRole.EMPLOYEE.toString())
+                .roles(UserRole.ROLE_ADMIN.getRole())
                 .build();
-//        UserDetails visitorUser = User.withUsername("visitor")
-////                .password(passwordEncoder.encode("visitor"))
-//                .roles(UserRole.ROLE_VISITOR.getRole())
-//                .build();
+        UserDetails employeeUser = User.withUsername("EMPLOYEE")
+                .password(passwordEncoder.encode("password"))
+                .roles(UserRole.ROLE_EMPLOYEE_USER.getRole())
+                .build();
+        UserDetails viewerUser = User.withUsername("VIEWER")
+                .password(passwordEncoder.encode("viewer"))
+                .roles(UserRole.ROLE_VIEWER.getRole())
+                .build();
 
         InMemoryUserDetailsManager manager = new InMemoryUserDetailsManager();
-        manager.createUser(defaultUser);
+        manager.createUser(guestUser);
         manager.createUser(adminUser);
         manager.createUser(employeeUser);
-//        manager.createUser(visitorUser);
+        manager.createUser(viewerUser);
         return manager;
     }
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http
-                .cors().and()
+                .cors()
+                .and()
                 .csrf().disable()
                 .httpBasic()
                 .and().authorizeRequests()
-                .antMatchers("/v3/api-docs/**").permitAll()
-                .antMatchers("/swagger-ui/**").permitAll()
-                .antMatchers("/swagger-ui.html").permitAll()
-//                .antMatchers("/api/guests/register").permitAll()
-//                .antMatchers("/api/guests/get").hasRole(UserRole.ROLE_ADMIN.getRole())
-//                .antMatchers("/api/guests/delete").authenticated()
-//                .anyRequest().denyAll()
-                .and().logout();
+                .antMatchers("/api/**").permitAll()
+                .antMatchers("/api/guests/registration").permitAll()
+                .antMatchers("/api/employees/registration").permitAll()
+                .antMatchers("/api/guests/delete/{guestId}").hasAnyRole(UserRole.ROLE_GUEST_USER.getRole(), UserRole.ROLE_ADMIN.getRole())
+                .antMatchers("/api/employees/delete/{employeeId}").hasRole(UserRole.ROLE_EMPLOYEE_USER.getRole())
+                .anyRequest().authenticated()
+                .and().logout()
+                .deleteCookies("JSESSIONID")
+                .invalidateHttpSession(true)
+                .clearAuthentication(true);
 
+//        /api/guests/{guestId}
 
     }
 

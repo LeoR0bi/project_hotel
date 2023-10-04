@@ -79,4 +79,5 @@ public class GuestRegistrationTest {
                 .andExpect(jsonPath("$[0].field", is("email")))
                 .andExpect(jsonPath("$[0].errorMessage", is("must be a well-formed email address")));
     }
+
 }

@@ -36,20 +36,19 @@ public class EmployeeController {
     }
 
     @PostMapping("/login")
-//    @Secured({"ROLE_USER", "ROLE_ADMIN"})
     @Operation(summary = "Login the employee")
     @ApiResponse(responseCode = "200", description = "The login successful")
+//    @Secured({"ROLE_EMPLOYEEUSER"})
     public ResponseEntity<EmployeeInfo> login(@Valid @RequestBody EmployeeLoginCommand command) {
         log.info("Http request, POST /api/employees/login, body: " + command.toString());
-//        AuthenticatedGuestLoginData guestDetails = guestService
         EmployeeInfo info = employeeService.loginEmployee(command);
         return new ResponseEntity<>(info, HttpStatus.OK);
     }
 
     @PutMapping("/update/{employeeId}")
-//    @Secured({"ROLE_USER", "ROLE_ADMIN"})
     @Operation(summary = "Update an employee's data")
     @ApiResponse(responseCode = "200", description = "Employee's data has been updated")
+//    @Secured({"ROLE_EMPLOYEEUSER", "ROLE_ADMIN"})
     public ResponseEntity<EmployeeFullInfo> modifyEmployeeData(@PathVariable("employeeId") Integer employeeId,
                                                                @Valid @RequestBody EmployeeUpdateCommand command) {
         log.info("Http request, PUT /api/employees/update/{employeeId} update " + employeeId +
@@ -71,6 +70,7 @@ public class EmployeeController {
     @DeleteMapping("/delete/{employeeId}")
     @Operation(summary = "Delete a employee by id")
     @ApiResponse(responseCode = "200", description = "The employee has been deleted")
+//    @Secured({"ROLE_ADMIN"})
     public ResponseEntity<Void> deleteEmployeeById(@PathVariable("employeeId") Integer employeeId) {
         log.info("Http request, DELETE /api/employees/delete, delete employee: {}", employeeId);
         employeeService.deleteEmployee(employeeId);
