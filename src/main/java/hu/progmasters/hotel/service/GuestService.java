@@ -30,7 +30,7 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 @Slf4j
-public class GuestService implements UserDetailsService {
+public class GuestService {
     private GuestRepository guestRepository;
     private ModelMapper modelMapper;
     private EmailService emailService;
@@ -53,7 +53,7 @@ public class GuestService implements UserDetailsService {
             guestToSave.setEnabled(false);
             guestToSave.setActivation(UUID.randomUUID().toString());
             guestToSave.setPassword(passwordEncoder.encode(command.getPassword()));
-            guestToSave.setRoles(List.of(UserRole.ROLE_GUESTUSER));
+            guestToSave.setRoles(List.of(UserRole.ROLE_GUEST_USER));
             Guest savedGuest = guestRepository.save(guestToSave);
             emailService.notifyUser(command.getEmail(), "Registered guest", "Dear " + guestToSave.getLastName() + "," + "\nCongratulation! Your registration was successful!" + " " + "\nActivation code: " + guestToSave.getActivation() + "\nBest regards, \nHotel Coder Team");
             log.info("Guest save successful.");
@@ -120,21 +120,21 @@ public class GuestService implements UserDetailsService {
                 .collect(Collectors.toList());
     }
 
-    @Override
-    public UserDetails loadUserByUsername(String email) throws EmailAddressAlreadyExistsException {
-
-        Guest guest = guestRepository.findById(Integer.valueOf(email))
-                .orElseThrow(() -> new EmailAddressAlreadyExistsException("email not found"));
-
-        String[] roles = guest.getRoles().stream()
-                .map(Enum::toString)
-                .toArray(String[]::new);
-
-        return User
-                .withUsername(guest.getEmail())
-                .authorities(AuthorityUtils.createAuthorityList(roles))
-                .password(guest.getPassword())
-                .build();
-
-    }
+//    @Override
+//    public UserDetails loadUserByUsername(String email) throws EmailAddressAlreadyExistsException {
+//
+//        Guest guest = guestRepository.findById(Integer.valueOf(email))
+//                .orElseThrow(() -> new EmailAddressAlreadyExistsException("email not found"));
+//
+//        String[] roles = guest.getRoles().stream()
+//                .map(Enum::toString)
+//                .toArray(String[]::new);
+//
+//        return User
+//                .withUsername(guest.getEmail())
+//                .authorities(AuthorityUtils.createAuthorityList(roles))
+//                .password(guest.getPassword())
+//                .build();
+//
+//    }
 }
